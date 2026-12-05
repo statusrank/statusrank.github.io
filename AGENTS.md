@@ -112,6 +112,25 @@ like a generic marketing landing page.
 - Keep News / 最新动态 as an independent reverse-chronological timeline; adding
   or regrouping an award must not remove its corresponding news item.
 
+## Temporarily Hidden Personal Honors (2026-12-05)
+
+- Until the user explicitly asks to restore them, keep all public mentions of
+  these six personal honors hidden on both language homepages: the 2026 CGS
+  Young Talent Support and Incentive Program; the 2025 ACM China Excellent
+  Doctoral Dissertation Award Nomination; the Beijing 2025 High Innovation Plan
+  Young Elite Scientists Sponsorship Program; the 2025 ACM China SIGMM
+  Excellent Doctoral Dissertation Award; the 2025 CAS Distinguished Dissertation
+  Award; and the 2024 BSIG Outstanding Doctoral Dissertation Award.
+- This applies to About/bios, News, Honors and Awards, and any other rendering
+  that reveals the user received these honors. It overrides the ordinary rule
+  requiring corresponding News entries to remain visible for these six items.
+- Preserve the original source with Liquid comments so it can be restored, but
+  do not emit it into generated HTML or search feeds as HTML comments. Do not
+  replace the hidden entries with public maintenance messages.
+- Keep unrelated scholarships, reviewer distinctions, competition awards,
+  grants, service appointments, and student honors unchanged. Future content
+  refreshes must not reintroduce the six hidden honors without authorization.
+
 ## Talks And Academic Service
 
 - In News / 最新动态, announce the user's academic-service appointments as

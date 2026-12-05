@@ -1,0 +1,57 @@
+- id: jev
+  topic_en: "Jev Decision Models"
+  topic_zh: "Jev 决策模型"
+  year: 2026
+  title: "A Survey of Jev-Style Decision Models: Foundations, Architectures, and Applications"
+  url: https://github.com/boyuh/Awesome-Jev
+  paper: https://github.com/boyuh/Awesome-Jev/blob/main/jev-survey.pdf
+  authors:
+    - Boyu Han
+    - Qianqian Xu
+    - Shilong Bao
+    - Zhiyong Yang
+    - Qingming Huang
+  image: /images/surveys/jev-decision-outputs.svg
+  image_full: /images/surveys/jev-decision-outputs.svg
+  image_width: 552
+  image_height: 200
+  image_style: banner
+  alt_en: "Jev decision outputs: Choice candidate probabilities, Score rating levels, and Noul event probability"
+  alt_zh: "Jev 决策输出：Choice 候选概率、Score 评分等级及 Noul 事件概率"
+  description_en: "Architectures, training methods, and probability reliability for models that select, score, and judge."
+  description_zh: "围绕选择、评分与真假判断，梳理决策模型的架构、训练及概率可靠性评测。"
+  figure_en: "Choice, Score & Noul"
+  figure_zh: "选择、评分与事件概率"
+  keywords_en:
+    - Decision Models
+    - Probability Calibration
+  keywords_zh:
+    - 决策模型
+    - 概率校准
+  source_checked: "2026-11-26"
+  image_source: https://github.com/boyuh/Awesome-Jev/blob/main/assets/awesome-jev/banner.svg
+
+- id: ar-image-acceleration
+  topic_en: "Efficient Autoregressive Image Generation"
+  topic_zh: "高效自回归图像生成"
+  title: "A Survey of Efficient Autoregressive Image Generation: Foundations, Methods, and Future Directions"
+  url: https://github.com/statusrank/awesome-ar-image-generation-acceleration
+  image: /images/surveys/ar-image-acceleration-timeline.png
+  image_full: /images/surveys/ar-image-acceleration-timeline.png
+  image_width: 6500
+  image_height: 2167
+  image_style: diagram
+  alt_en: "Timeline of autoregressive image-generation acceleration: sampling and decoding, conditional computation, and efficient generators"
+  alt_zh: "自回归图像生成加速时间线：采样与解码、条件计算及高效生成器"
+  description_en: "Decoding, conditional computation, and generator design for faster autoregressive image generation."
+  description_zh: "从解码、条件计算与生成器设计出发，梳理自回归图像生成的推理加速方法。"
+  figure_en: "Methods & timeline"
+  figure_zh: "加速方法与发展时间线"
+  keywords_en:
+    - Autoregressive Image Generation
+    - Efficient Inference
+  keywords_zh:
+    - 自回归图像生成
+    - 高效推理
+  source_checked: "2026-11-26"
+  image_source: https://github.com/statusrank/awesome-ar-image-generation-acceleration/blob/main/assets/ar-image-acceleration-timeline.png

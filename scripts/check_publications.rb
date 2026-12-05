@@ -11,11 +11,19 @@ def verify(condition, message)
 end
 
 expected_titles = {
+  "When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning" => "https://arxiv.org/abs/2611.22094",
   "Pairwise AUC Optimization Needs Corrective Power: A Unified View" => "https://arxiv.org/abs/2610.21743",
   "GoodDiffusion: Proactive Copyright Protection for Diffusion Bridge Models via Learnable Sample-specific Signatures" => "https://proceedings.mlr.press/v306/qin26k.html",
   "Rethinking Collaborative Metric Learning: Toward an Efficient Alternative without Negative Sampling" => "https://doi.org/10.1109/TPAMI.2022.3141095",
   "The Minority Matters: A Diversity-Promoting Collaborative Metric Learning Algorithm" => "https://proceedings.neurips.cc/paper_files/paper/2022/hash/109cf25cbc36037deecdbeabfa199956-Abstract-Conference.html",
   "When All We Need is a Piece of the Pie: A Generic Framework for Optimizing Two-way Partial AUC" => "https://proceedings.mlr.press/v139/yang21k.html"
+}
+
+expected_resources = {
+  "When AUC Meets Generative Reconstruction:" => ["https://arxiv.org/pdf/2611.22094"],
+  "Pairwise AUC Optimization Needs Corrective Power:" => ["https://github.com/JiaShen-tech/pairwise-auc-corrective-power"],
+  "Closing the Approximation Gap of Partial AUC Optimization:" => ["https://arxiv.org/pdf/2512.01213"],
+  "GoodDiffusion:" => ["https://arxiv.org/pdf/2606.29759"]
 }
 
 ["index.html", "zh/index.html"].each do |page|
@@ -53,6 +61,12 @@ expected_titles = {
   expected_titles.each do |title, url|
     links = doc.css(".highlight-paper-list a, .publication-catalog a").select { |a| a.text.strip.sub(/\.$/, "") == title }
     verify(!links.empty? && links.all? { |a| a["href"] == url }, "Wrong publication destination: #{title}, #{page}")
+  end
+
+  expected_resources.each do |title_prefix, urls|
+    entry = doc.css(".highlight-paper-list .paper-box-text, .publication-catalog li").find { |node| node.text.include?(title_prefix) }
+    verify(entry, "Missing publication for resource check: #{title_prefix}, #{page}")
+    urls.each { |url| verify(entry.css("a[href]").any? { |link| link["href"] == url }, "Missing verified resource: #{url}, #{page}") }
   end
 
   compact_text = doc.css(".highlight-paper-list, .publication-catalog").text

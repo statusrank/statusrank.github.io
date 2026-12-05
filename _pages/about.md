@@ -62,7 +62,9 @@ My research primarily focuses on machine learning and AI safety, with particular
 - *2026.09.26*: &nbsp;🎉🎉 Our team received the **<font color='red'>Meritorious Winner Award</font>** in the Embedding Aggregation Optimization Track (Vision-only Track) of the [CVPR Workshop Challenge on Foundation Models for General CT Image Diagnosis](https://www.codabench.org/competitions/12650/) for "Disease-Adaptive Multi-Representation Fusion for General CT Diagnosis."
 - *2026.09.17*: &nbsp;🎉🎉 I was invited to serve as an **<font color='red'>Area Chair</font>** for ICLR 2027.
 - *2026.09.08*: &nbsp;🎉🎉 Our team (MR-CAS) won the **<font color='red'>1st Place Award</font>** on the FishEye Traffic Violation (FETV) leaderboard of Track 3 at the [10th AI City Challenge](https://www.aicitychallenge.org/2026-track3/), held with ECCV.
+{% comment %}
 - *2026.08.25*: &nbsp;🎉🎉 I am honored to have been selected for the [Young Talent Support and Incentive Program of the China Graphics Society (CGS)](https://www.cgn.net.cn/cms/news/100000/0000000390/07c84df2fe9a41a886ebdbba464b5e0e.shtml) as one of four recipients nationwide.
+{% endcomment -%}
 - *2026.08.05*: &nbsp;🎉🎉 I was invited to **<font color='red'>chair</font>** the [Forum on Efficient Training and Inference of Large Models](http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x8.html) and give an invited talk, ["A Brief Discussion on Representation Reconcilement Learning in Multimodal Models"](http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x11.html), at the CSIG Young Scientists Conference.
 - *2026.08.05*: &nbsp;🎉🎉 I was invited to serve as an **<font color='red'>Area Chair</font>** for [GroundLM](https://groundlm.github.io/grouplm_emnlp2026/), an EMNLP Workshop.
 - *2026.07.16*: &nbsp;🎉🎉 I joined the Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS) as an Assistant Research Fellow.
@@ -72,12 +74,16 @@ My research primarily focuses on machine learning and AI safety, with particular
 - *2026.04.28*: &nbsp;🎉🎉 One paper has been accepted by ICML with **<font color='red'>Oral presentation (0.69%)</font>**. Congratulations to Shixi!
 - *2026.02.21*: &nbsp;🎉🎉 Two papers have been accepted by CVPR. Congratulations to Boyu and Feiran!
 - *2025.11.15*: One paper has been accepted by T-PAMI!
+{% comment %}
 - *2025.10.12*: &nbsp;🎉🎉 My PhD Thesis "Toward Efficient and Generalizable Collaborative Metric Learning Algorithms" (in Chinese) has been selected as the ACM China Excellent Doctoral Dissertation Award Nomination (totally 5 papers in China) (ACM China 优博奖提名)
+{% endcomment -%}
 - *2025.09.20*: &nbsp;🎉🎉 One paper has been accepted by NeurIPS!
 - *2025.09.15*: &nbsp;🎉🎉 One paper has been accepted by T-PAMI!
 - *2025.09.13*: &nbsp;🎉🎉 I was invited to **<font color='red'>co-chair</font>** the forum "Efficient Training and Inference of Large Models" at the [CSIG Young Scientists Conference](https://mp.weixin.qq.com/s/NYc2zJeq2iWjHNANvg8qiA).
 - *2025.08.01*: &nbsp;🎉🎉 Our team won the **<font color='red'> 1st Place Award </font>** in the ICCV Competition for High-Quality Face Dataset Generation (DataCV Challenge), with one paper accepted by the ICCV workshop!
+{% comment %}
 - *2025.06.30*: &nbsp;🎉🎉 My PhD Thesis "Toward Efficient and Generalizable Collaborative Metric Learning Algorithms" (in Chinese) has been selected as the Distinguished Dissertation Award of Chinese Academy of Sciences (totally 100 papers) (中国科学院百篇优博论文)
+{% endcomment -%}
 - *2025.06.18*: &nbsp;🎉🎉 Our team (MR-CAS) won the **<font color='red'> 1st Place Award </font>** in the CVPR Workshop on Compositional 3D Vision (C3DV 3DCoMPaT-200, Coarse-Grained GCR Track)
 - *2025.06.12*: &nbsp;🎉🎉 Our team (MR-CAS) won the **<font color='red'> 1st Place Award </font>** in the CVPR Competition for Fine-grained Video Understanding (EgoVis HoloAssist Challenges: Mistake Detection Track).
 - *2025.05.20*: &nbsp;🎉🎉 I have been nominated as an ICLR **<font color='red'>Notable Reviewer</font>**.
@@ -145,7 +151,7 @@ My research primarily focuses on machine learning and AI safety, with particular
 <div class='paper-box-text' markdown="1">
 [GoodDiffusion: Proactive Copyright Protection for Diffusion Bridge Models via Learnable Sample-specific Signatures](https://proceedings.mlr.press/v306/qin26k.html).
 
-Shixi Qin, Zhiyong Yang, **Shilong Bao**, Zitai Wang, Qianqian Xu, and Qingming Huang. **ICML**, pp. 101756–101784, 2026. **<font color='red'> (Oral, 0.69%) </font>** \| [\[Code\]](https://github.com/qsx830/GoodDiffusion)\|
+Shixi Qin, Zhiyong Yang, **Shilong Bao**, Zitai Wang, Qianqian Xu, and Qingming Huang. **ICML**, pp. 101756–101784, 2026. **<font color='red'> (Oral, 0.69%) </font>** \| [\[Code\]](https://github.com/qsx830/GoodDiffusion) \| [\[PDF\]](https://arxiv.org/pdf/2606.29759)
 </div>
 </div>
 
@@ -171,6 +177,10 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 </div>
 
 
+# 📚 Survey Papers {#surveys}
+
+{% include surveys.html lang="en" %}
+
 # 📝 Publications 
 
 <div class="publication-catalog" markdown="1">
@@ -186,10 +196,12 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
   <div class="publication-filter-group" role="group" aria-label="Filter by research topic">
     <span class="publication-filter-label">Topic</span>
     <button class="publication-filter is-active" type="button" data-filter-group="topic" data-filter-value="all" aria-pressed="true">All Topics</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="auc-ranking" aria-pressed="false">AUC &amp; Ranking</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="robust-imbalanced" aria-pressed="false">Robust &amp; Imbalanced Learning</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="auc-ranking" aria-pressed="false">AUC Optimization</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="visual-representation" aria-pressed="false">Visual Representation</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="visual-recognition" aria-pressed="false">Visual Recognition</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="multimodal-learning" aria-pressed="false">Multimodal Learning</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="trustworthy-genai" aria-pressed="false">Trustworthy GenAI</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="trustworthy-genai" aria-pressed="false">Generative AI Safety</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="recommendation" aria-pressed="false">Recommender Systems</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="llm-evaluation-reasoning" aria-pressed="false">LLM Evaluation &amp; Reasoning</button>
   </div>
 </div>
@@ -199,12 +211,12 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 {% include preprints.html lang="en" %}
 
 ## 2026
-- <span class="publication-title publication-title--static">When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning</span> Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 2026. (Accepted)
-- [Pairwise AUC Optimization Needs Corrective Power: A Unified View](https://arxiv.org/abs/2610.21743) Jia Chen, Zhiyong Yang, **Shilong Bao**, Qianqian Xu, and Qingming Huang. **NeurIPS**, 2026. \| [\[PDF\]](https://arxiv.org/pdf/2610.21743)
+- [When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning](https://arxiv.org/abs/2611.22094) Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 2026. (Accepted) \| [\[PDF\]](https://arxiv.org/pdf/2611.22094)
+- [Pairwise AUC Optimization Needs Corrective Power: A Unified View](https://arxiv.org/abs/2610.21743) Jia Chen, Zhiyong Yang, **Shilong Bao**, Qianqian Xu, and Qingming Huang. **NeurIPS**, 2026. \| [\[PDF\]](https://arxiv.org/pdf/2610.21743) \| [\[Code\]](https://github.com/JiaShen-tech/pairwise-auc-corrective-power)
 - [Guiding Diffusion-based Reconstruction with Contrastive Signals for Balanced Visual Representation](https://openaccess.thecvf.com/content/CVPR2026/html/Han_Guiding_Diffusion-based_Reconstruction_with_Contrastive_Signals_for_Balanced_Visual_Representation_CVPR_2026_paper.html)  Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Ruochen Cui, Xilin Zhao, and Qingming Huang.  **CVPR**, pp. 2369–2380, 2026. \|[\[Code\]](https://github.com/boyuh/DCR)\|
 - [BlackMirror: Black-Box Backdoor Detection for Text-to-Image Models via Instruction-Response Deviation](https://openaccess.thecvf.com/content/CVPR2026/html/Li_BlackMirror_Black-Box_Backdoor_Detection_for_Text-to-Image_Models_via_Instruction-Response_Deviation_CVPR_2026_paper.html)  Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Xilin Zhao, Xiaochun Cao, and Qingming Huang.  **CVPR**, pp. 30098–30109, 2026. \|[\[Code\]](https://github.com/Ferry-Li/BlackMirror)\|
 
-- [Closing the Approximation Gap of Partial AUC Optimization: A Tale of Two Formulations](https://doi.org/10.1109/TPAMI.2025.3637063)  Yangbangyan Jiang, Qianqian Xu, Huiyang Shao, Zhiyong Yang, **Shilong Bao**, Xiaochun Cao, and Qingming Huang.  IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 48(3): 3482–3498, Mar. 2026.
+- [Closing the Approximation Gap of Partial AUC Optimization: A Tale of Two Formulations](https://doi.org/10.1109/TPAMI.2025.3637063)  Yangbangyan Jiang, Qianqian Xu, Huiyang Shao, Zhiyong Yang, **Shilong Bao**, Xiaochun Cao, and Qingming Huang.  IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 48(3): 3482–3498, Mar. 2026. \| [\[PDF\]](https://arxiv.org/pdf/2512.01213)
 
 ## 2025
 
@@ -282,14 +294,26 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 
 # 🎖 Honors and Awards
 
+{% comment %}
 - *2026* [Young Talent Support and Incentive Program of the China Graphics Society (CGS)](https://www.cgn.net.cn/cms/news/100000/0000000390/07c84df2fe9a41a886ebdbba464b5e0e.shtml) (<font color='red'>4 recipients nationwide</font>)
+{% endcomment -%}
 - *2026* [ICML Gold Reviewer](https://icml.cc/Conferences/2026/ProgramCommittee)
+{% comment %}
 - *2025* [ACM China Excellent Doctoral Dissertation Award Nomination](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html) (ACM中国优博奖提名, <font color='red'>5 papers in China</font>)
+{% endcomment -%}
+{% comment %}
 - *2025* [ACM China SIGMM Excellent Doctoral Dissertation Award](https://tc.ccf.org.cn/tcmt/xsdt/zwhdt/2025-11-05/851652.shtml) (ACM中国SigMM优博, <font color='red'>3 papers in total</font>)
+{% endcomment -%}
+{% comment %}
 - *2025* [Distinguished Dissertation Award of Chinese Academy of Sciences](https://iie.cas.cn/xwdt/zhxw/202601/t20260130_8120818.html) (totally 100 papers) (中国科学院优秀博士学位论文，中科院<font color='red'>全学科100篇</font>)
+{% endcomment -%}
 - *2025* [ICLR Notable Reviewer](https://iclr.cc/Conferences/2025/Reviewers) (480/all)
+{% comment %}
 - *2025* [Young Elite Scientists Sponsorship Program of the Beijing High Innovation Plan](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html) (北京"高创计划"-青年人才托举工程)
+{% endcomment -%}
+{% comment %}
 - *2024* [Outstanding Doctoral Dissertation Award of Beijing Society of Image and Graphics (BSIG)](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html). (北京图象图形学学会优秀博士学位论文奖 (<font color='red'> 京津冀5篇 </font>))
+{% endcomment -%}
 - *2023* [Zhuliyuehua Scholarship for Excellent Doctoral Student, CAS](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html). (中国科学院朱李月华奖学金，中科院共300人)
 - *2022* [National Scholarship, Ministry of Education of the People’s Republic of China](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html). (国家奖学金)
 - *2021* [Director Special Scholarship Award, IIE, CAS](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html). (中科院信息工程研究所所长特别奖)

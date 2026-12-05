@@ -17,7 +17,7 @@ profile_location: "中国·北京"
 
 包世龙，**中国科学院计算技术研究所助理研究员（联系邮箱：baoshilong@ict.ac.cn）**，中国网络空间安全学会（CCSS）人工智能安全治理专委会委员、中国人工智能学会（CAAI）因果与不确定性人工智能专委会委员，北京图象图形学学会（BSIG）青年工作委员会委员，博士毕业于中国科学院信息工程研究所，导师为[黄庆明教授](https://qmhuang-ucas.github.io/)（IEEE Fellow）、[许倩倩研究员](https://qianqianxu010.github.io/)，此外还长期与[操晓春教授](https://scst.sysu.edu.cn/teacher/CaoXiaochun)及[杨智勇助理教授](https://joshuaas.github.io/)合作开展研究。长期聚焦机器学习与人工智能安全研究，包括排序学习、多模态表征学习、生成模型安全、大模型攻防等。已在 IEEE TPAMI、NeurIPS、ICML 等 CCF-A 类期刊和会议发表或获录用论文 20 余篇，其中 IEEE TPAMI 10 篇（影响因子：20.4）。
 
-先后入选/获得2026年度中国图学学会青年人才托举激励计划（全国共4人）、2025年度ACM China优秀博士学位论文奖提名（全国共5人）、北京市科协2025年度“高创计划”青年人才托举工程、2025年度ACM China SIGMM优秀博士学位论文奖（共3篇）、2025年度中国科学院优秀博士学位论文（中科院全学科100篇）、2024年度北京图象图形学学会优秀博士学位论文奖（京津冀5篇），获ICCV/CVPR/ECCV等CCF-A类国际会议竞赛冠军7项。先后主持国家自然科学基金青年基金C类、中国博士后科学基金面上项目、中国科学院特别研究助理资助项目、中国博士后科学基金会国家资助博士后研究人员计划项目；担任模式识别领域国际知名学术期刊《Pattern Recognition》（PR）副主编（Associate Editor，AE）、机器学习领域国际学术期刊《Transactions on Machine Learning Research》（TMLR）责任编辑（Action Editor），以及ICLR等CCF-A类国际顶级学术会议的领域主席（Area Chair）。
+{% comment %}先后入选/获得2026年度中国图学学会青年人才托举激励计划（全国共4人）、2025年度ACM China优秀博士学位论文奖提名（全国共5人）、北京市科协2025年度“高创计划”青年人才托举工程、2025年度ACM China SIGMM优秀博士学位论文奖（共3篇）、2025年度中国科学院优秀博士学位论文（中科院全学科100篇）、2024年度北京图象图形学学会优秀博士学位论文奖（京津冀5篇），{% endcomment %}获ICCV/CVPR/ECCV等CCF-A类国际会议竞赛冠军7项。先后主持国家自然科学基金青年基金C类、中国博士后科学基金面上项目、中国科学院特别研究助理资助项目、中国博士后科学基金会国家资助博士后研究人员计划项目；担任模式识别领域国际知名学术期刊《Pattern Recognition》（PR）副主编（Associate Editor，AE）、机器学习领域国际学术期刊《Transactions on Machine Learning Research》（TMLR）责任编辑（Action Editor），以及ICLR等CCF-A类国际顶级学术会议的领域主席（Area Chair）。
 
 </div>
 
@@ -40,10 +40,12 @@ profile_location: "中国·北京"
   <div class="publication-filter-group" role="group" aria-label="按研究主题筛选">
     <span class="publication-filter-label">研究方向</span>
     <button class="publication-filter is-active" type="button" data-filter-group="topic" data-filter-value="all" aria-pressed="true">全部</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="auc-ranking" aria-pressed="false">AUC 优化与排序学习</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="robust-imbalanced" aria-pressed="false">鲁棒学习与不平衡学习</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="auc-ranking" aria-pressed="false">AUC 优化</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="visual-representation" aria-pressed="false">视觉表征学习</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="visual-recognition" aria-pressed="false">视觉识别</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="multimodal-learning" aria-pressed="false">多模态学习</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="trustworthy-genai" aria-pressed="false">可信生成式人工智能</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="trustworthy-genai" aria-pressed="false">生成模型安全</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="recommendation" aria-pressed="false">推荐系统</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="llm-evaluation-reasoning" aria-pressed="false">大模型评测与推理</button>
   </div>
 </div>
@@ -54,11 +56,11 @@ profile_location: "中国·北京"
 
 ## 2026
 
-- <span class="publication-title publication-title--static">When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning</span> Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 2026（已录用）。
-- [Pairwise AUC Optimization Needs Corrective Power: A Unified View](https://arxiv.org/abs/2610.21743) Jia Chen, Zhiyong Yang, **Shilong Bao**, Qianqian Xu, and Qingming Huang. **NeurIPS**, 2026. \| [\[PDF\]](https://arxiv.org/pdf/2610.21743)
+- [When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning](https://arxiv.org/abs/2611.22094) Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 2026（已录用）。 \| [\[PDF\]](https://arxiv.org/pdf/2611.22094)
+- [Pairwise AUC Optimization Needs Corrective Power: A Unified View](https://arxiv.org/abs/2610.21743) Jia Chen, Zhiyong Yang, **Shilong Bao**, Qianqian Xu, and Qingming Huang. **NeurIPS**, 2026. \| [\[PDF\]](https://arxiv.org/pdf/2610.21743) \| [\[Code\]](https://github.com/JiaShen-tech/pairwise-auc-corrective-power)
 - [Guiding Diffusion-based Reconstruction with Contrastive Signals for Balanced Visual Representation](https://openaccess.thecvf.com/content/CVPR2026/html/Han_Guiding_Diffusion-based_Reconstruction_with_Contrastive_Signals_for_Balanced_Visual_Representation_CVPR_2026_paper.html)  Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Ruochen Cui, Xilin Zhao, and Qingming Huang. **CVPR**, pp. 2369–2380, 2026. \|[\[Code\]](https://github.com/boyuh/DCR)\|
 - [BlackMirror: Black-Box Backdoor Detection for Text-to-Image Models via Instruction-Response Deviation](https://openaccess.thecvf.com/content/CVPR2026/html/Li_BlackMirror_Black-Box_Backdoor_Detection_for_Text-to-Image_Models_via_Instruction-Response_Deviation_CVPR_2026_paper.html)  Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Xilin Zhao, Xiaochun Cao, and Qingming Huang. **CVPR**, pp. 30098–30109, 2026. \|[\[Code\]](https://github.com/Ferry-Li/BlackMirror)\|
-- [Closing the Approximation Gap of Partial AUC Optimization: A Tale of Two Formulations](https://doi.org/10.1109/TPAMI.2025.3637063)  Yangbangyan Jiang, Qianqian Xu, Huiyang Shao, Zhiyong Yang, **Shilong Bao**, Xiaochun Cao, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 48(3): 3482–3498, Mar. 2026.
+- [Closing the Approximation Gap of Partial AUC Optimization: A Tale of Two Formulations](https://doi.org/10.1109/TPAMI.2025.3637063)  Yangbangyan Jiang, Qianqian Xu, Huiyang Shao, Zhiyong Yang, **Shilong Bao**, Xiaochun Cao, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 48(3): 3482–3498, Mar. 2026. \| [\[PDF\]](https://arxiv.org/pdf/2512.01213)
 
 ## 2025
 
@@ -158,7 +160,9 @@ profile_location: "中国·北京"
 - *2026.09.26*: &nbsp;🎉🎉 团队凭“Disease-Adaptive Multi-Representation Fusion for General CT Diagnosis”在 [CVPR Foundation Models for General CT Image Diagnosis 竞赛](https://www.codabench.org/competitions/12650/)的 Embedding Aggregation Optimization Track（Vision-only Track）中获 **<font color='red'>冠军（Meritorious Winner Award）</font>**。
 - *2026.09.17*: &nbsp;🎉🎉 受邀担任 ICLR 2027 **<font color='red'>领域主席（Area Chair）</font>**。
 - *2026.09.08*: &nbsp;🎉🎉 团队（MR-CAS）在 ECCV [第十届 AI City Challenge Track 3](https://www.aicitychallenge.org/2026-track3/) 的 FishEye Traffic Violation（FETV）赛道中获 **<font color='red'>冠军</font>**。
+{% comment %}
 - *2026.08.25*: &nbsp;🎉🎉 入选[中国图学学会青年人才托举激励计划](https://www.cgn.net.cn/cms/news/100000/0000000390/07c84df2fe9a41a886ebdbba464b5e0e.shtml)（全国共4人）。
+{% endcomment -%}
 - *2026.08.05*: &nbsp;🎉🎉 受邀担任中国图象图形学学会青年科学家会议[“大模型的高效训练与推理”分论坛](http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x8.html)**<font color='red'>主席</font>**，并在“学术新星论坛”作题为[“浅谈多模态模型中的表征调和学习”](http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x11.html)的邀请报告。
 - *2026.08.05*: &nbsp;🎉🎉 受邀担任 EMNLP Workshop [GroundLM](https://groundlm.github.io/grouplm_emnlp2026/) **<font color='red'>领域主席（Area Chair）</font>**。
 - *2026.07.16*: &nbsp;🎉🎉 加入中国科学院计算技术研究所，任助理研究员。
@@ -168,12 +172,16 @@ profile_location: "中国·北京"
 - *2026.04.28*: &nbsp;🎉🎉 一篇论文入选 ICML **<font color='red'>Oral（0.69%）</font>**，祝贺秦世熙！
 - *2026.02.21*: &nbsp;🎉🎉 两篇论文获 CVPR 录用，祝贺韩博宇和李斐然！
 - *2025.11.15*: 一篇论文获 T-PAMI 录用。
+{% comment %}
 - *2025.10.12*: &nbsp;🎉🎉 博士学位论文《面向高效与可泛化的协同度量学习算法研究》获 ACM 中国优秀博士学位论文奖提名（全国共 5 篇）。
+{% endcomment -%}
 - *2025.09.20*: &nbsp;🎉🎉 一篇论文获 NeurIPS 录用。
 - *2025.09.15*: &nbsp;🎉🎉 一篇论文获 T-PAMI 录用。
 - *2025.09.13*: &nbsp;🎉🎉 受邀担任 [CSIG 青年科学家会议](https://mp.weixin.qq.com/s/NYc2zJeq2iWjHNANvg8qiA)“大模型的高效训练与推理”论坛**<font color='red'>共同主席</font>**。
 - *2025.08.01*: &nbsp;🎉🎉 团队在 ICCV Competition for High-Quality Face Dataset Generation（DataCV Challenge）中获 **<font color='red'>冠军</font>**；一篇论文获 ICCV Workshop 录用。
+{% comment %}
 - *2025.06.30*: &nbsp;🎉🎉 博士学位论文获评中国科学院优秀博士学位论文（全学科 100 篇）。
+{% endcomment -%}
 - *2025.06.18*: &nbsp;🎉🎉 团队（MR-CAS）在 CVPR Workshop on Compositional 3D Vision（C3DV 3DCoMPaT-200，Coarse-Grained GCR Track）中获 **<font color='red'>冠军</font>**。
 - *2025.06.12*: &nbsp;🎉🎉 团队（MR-CAS）在 CVPR EgoVis HoloAssist Challenges（Mistake Detection Track）中获 **<font color='red'>冠军</font>**。
 - *2025.05.20*: &nbsp;🎉🎉 获评 ICLR **<font color='red'>Notable Reviewer</font>**。
@@ -231,7 +239,7 @@ profile_location: "中国·北京"
 
 [GoodDiffusion: Proactive Copyright Protection for Diffusion Bridge Models via Learnable Sample-specific Signatures](https://proceedings.mlr.press/v306/qin26k.html).
 
-Shixi Qin, Zhiyong Yang, **Shilong Bao**, Zitai Wang, Qianqian Xu, and Qingming Huang. **ICML**, pp. 101756–101784, 2026. **<font color='red'>(Oral, 0.69%)</font>** \| [\[Code\]](https://github.com/qsx830/GoodDiffusion)\|
+Shixi Qin, Zhiyong Yang, **Shilong Bao**, Zitai Wang, Qianqian Xu, and Qingming Huang. **ICML**, pp. 101756–101784, 2026. **<font color='red'>(Oral, 0.69%)</font>** \| [\[Code\]](https://github.com/qsx830/GoodDiffusion) \| [\[PDF\]](https://arxiv.org/pdf/2606.29759)
 </div></div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICML 2021 (Long Talk)</div><img src='/images/tpauc_icml21.png' alt="Two-way Partial AUC" width="100%"></div></div>
@@ -252,20 +260,36 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 
 </div>
 
+# 📚 综述论文 {#surveys}
+
+{% include surveys.html lang="zh" %}
+
 {{ deferred_publications_services }}
 
 <span class='anchor' id='honors-awards'></span>
 
 # 🎖 荣誉与奖励
 
+{% comment %}
 - *2026* [中国图学学会青年人才托举激励计划](https://www.cgn.net.cn/cms/news/100000/0000000390/07c84df2fe9a41a886ebdbba464b5e0e.shtml)（<font color='red'>全国共4人</font>）
+{% endcomment -%}
 - *2026* [ICML Gold Reviewer](https://icml.cc/Conferences/2026/ProgramCommittee)
+{% comment %}
 - *2025* [ACM 中国优秀博士学位论文奖提名](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html)（全国 <font color='red'>5 篇</font>）
+{% endcomment -%}
+{% comment %}
 - *2025* [ACM China SIGMM 优秀博士学位论文奖](https://tc.ccf.org.cn/tcmt/xsdt/zwhdt/2025-11-05/851652.shtml)（共 <font color='red'>3 篇</font>）
+{% endcomment -%}
+{% comment %}
 - *2025* [中国科学院优秀博士学位论文](https://iie.cas.cn/xwdt/zhxw/202601/t20260130_8120818.html)（全学科 <font color='red'>100 篇</font>）
+{% endcomment -%}
 - *2025* [ICLR Notable Reviewer](https://iclr.cc/Conferences/2025/Reviewers)
+{% comment %}
 - *2025* [北京市“高创计划”青年人才托举工程](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html)
+{% endcomment -%}
+{% comment %}
 - *2024* [北京图象图形学学会优秀博士学位论文奖](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html)（京津冀 <font color='red'>5 篇</font>）
+{% endcomment -%}
 - *2023* [中国科学院朱李月华优秀博士生奖学金](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html)（中科院共 300 人）
 - *2022* [国家奖学金](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html)
 - *2021* [中国科学院信息工程研究所所长特别奖](https://iip.ict.ac.cn/rcdw/ry/zlyjy/202609/t20260918_857461.html)

@@ -385,7 +385,8 @@
 
 /* Selected publications: equal-height editorial cards inspired by the
    reference layout, while retaining this site's blue-violet palette. */
-.highlight-paper-list {
+.highlight-paper-list,
+.survey-paper-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-auto-rows: auto;
@@ -511,6 +512,107 @@
       color: #173f9e;
       font-weight: 850;
     }
+  }
+}
+
+/* Surveys share the selected-paper card, typography, resources, and themes. */
+#surveys {
+  scroll-margin-top: 5rem;
+}
+
+.survey-paper-list {
+  .paper-box {
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    gap: 0.9rem;
+    padding: 0.75rem;
+  }
+
+  .paper-box-image > div {
+    height: auto;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .survey-paper__image-link {
+    display: block;
+    width: 100%;
+    line-height: 0;
+  }
+
+  .paper-box-image img {
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    transform: none;
+  }
+
+  .paper-box-image:hover img {
+    transform: none;
+  }
+
+  .survey-paper__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.5rem;
+  }
+
+  .survey-paper__title {
+    margin: 0 0 0.45rem;
+    padding: 0;
+    border: 0;
+    font-size: var(--homepage-type-content-title);
+    font-weight: 750;
+    line-height: 1.35;
+  }
+
+  .survey-paper__title a {
+    color: var(--homepage-blue-deep);
+    text-decoration: none;
+  }
+
+  .survey-paper__title a:hover {
+    color: var(--homepage-violet);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .survey-paper__authors {
+    margin-bottom: 0.45rem;
+    font-size: var(--homepage-type-meta);
+    line-height: 1.5;
+  }
+
+  .survey-paper__resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+  }
+
+  .survey-paper__resources .resource-link {
+    margin: 0;
+  }
+
+  .publication-meta {
+    margin: 0;
+  }
+}
+
+html[data-theme="dark"] .survey-paper-list .survey-paper__title a {
+  color: #9bbcff;
+}
+
+@media (max-width: 767px) {
+  .survey-paper-list .paper-box-image > div {
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .survey-paper-list .paper-box {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
   }
 }
 
@@ -735,13 +837,14 @@ html[data-theme="dark"] .publication-empty-state {
   color: #2948a5;
 }
 
-.publication-topic[data-topic="robust-imbalanced"] {
+.publication-topic[data-topic="visual-recognition"] {
   border-color: #e6b86e;
   background: #fff3df;
   color: #8a4b12;
 }
 
-.publication-topic[data-topic="multimodal-learning"] {
+.publication-topic[data-topic="multimodal-learning"],
+.publication-topic[data-topic="visual-representation"] {
   border-color: #84c9bd;
   background: #eaf8f5;
   color: #176d62;
@@ -2071,10 +2174,6 @@ a.alumni-card__portrait:focus-visible {
       padding: 0.9rem;
     }
 
-    .paper-box-image > div {
-      height: 178px;
-    }
-
     .paper-box-image .badge {
       max-width: calc(100% - 1.1rem);
       padding: 0.38rem 0.72rem;
@@ -2088,6 +2187,10 @@ a.alumni-card__portrait:focus-visible {
         font-size: var(--homepage-type-content-title);
       }
     }
+  }
+
+  .highlight-paper-list .paper-box-image > div {
+    height: 178px;
   }
 
   .publication-catalog > ul > li {
@@ -2510,6 +2613,7 @@ html[data-theme="dark"] .news-scroll::-webkit-scrollbar-thumb {
 }
 
 html[data-theme="dark"] .highlight-paper-list .paper-box,
+html[data-theme="dark"] .survey-paper-list .paper-box,
 html[data-theme="dark"] .page-section-body--invited-talks.paper-box,
 html[data-theme="dark"] .page-section-body--projects.paper-box,
 html[data-theme="dark"] .alumni-card {
@@ -2519,6 +2623,7 @@ html[data-theme="dark"] .alumni-card {
 }
 
 html[data-theme="dark"] .highlight-paper-list .paper-box:hover,
+html[data-theme="dark"] .survey-paper-list .paper-box:hover,
 html[data-theme="dark"] .alumni-card:hover {
   border-color: #52618b;
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
@@ -2534,11 +2639,14 @@ html[data-theme="dark"] .page-section-body--projects.paper-box:hover {
 }
 
 html[data-theme="dark"] .highlight-paper-list .paper-box-image > div,
-html[data-theme="dark"] .highlight-paper-list .paper-box-image img {
+html[data-theme="dark"] .survey-paper-list .paper-box-image > div,
+html[data-theme="dark"] .highlight-paper-list .paper-box-image img,
+html[data-theme="dark"] .survey-paper-list .paper-box-image img {
   background: #eef2fa;
 }
 
 html[data-theme="dark"] .highlight-paper-list .paper-box-text,
+html[data-theme="dark"] .survey-paper-list .paper-box-text,
 html[data-theme="dark"] .publication-catalog > ul > li,
 html[data-theme="dark"] .page-section-body,
 html[data-theme="dark"] ul.page-section-body--services > li,
@@ -2550,6 +2658,7 @@ html[data-theme="dark"] ul.page-section-body--students > li {
 }
 
 html[data-theme="dark"] .highlight-paper-list .paper-box-text p:first-child a,
+html[data-theme="dark"] .survey-paper-list .paper-box-text p:first-child a,
 html[data-theme="dark"] .publication-catalog .publication-title,
 html[data-theme="dark"] .publication-catalog li > a:first-child,
 html[data-theme="dark"] .publication-catalog li > p:first-child > a:first-child {
@@ -2557,6 +2666,7 @@ html[data-theme="dark"] .publication-catalog li > p:first-child > a:first-child 
 }
 
 html[data-theme="dark"] .highlight-paper-list .paper-box-text strong:first-of-type,
+html[data-theme="dark"] .survey-paper-list .paper-box-text strong:first-of-type,
 html[data-theme="dark"] .publication-catalog li strong:first-of-type {
   background: #1b2a4a;
   color: #b9ccff;
@@ -2611,13 +2721,14 @@ html[data-theme="dark"] .alumni-card__honors span {
   color: #b7c7ef !important;
 }
 
-html[data-theme="dark"] .publication-topic[data-topic="robust-imbalanced"] {
+html[data-theme="dark"] .publication-topic[data-topic="visual-recognition"] {
   border-color: #6f5a35 !important;
   background: #2d2418;
   color: #efc989 !important;
 }
 
-html[data-theme="dark"] .publication-topic[data-topic="multimodal-learning"] {
+html[data-theme="dark"] .publication-topic[data-topic="multimodal-learning"],
+html[data-theme="dark"] .publication-topic[data-topic="visual-representation"] {
   border-color: #35655f !important;
   background: #142b2a;
   color: #8dd8cc !important;
@@ -2731,6 +2842,7 @@ html[data-theme="dark"] .alumni-card__portrait--placeholder {
 @media (prefers-reduced-motion: reduce) {
   .site-control,
   .highlight-paper-list .paper-box,
+  .survey-paper-list .paper-box,
   .collaborator-card,
   .alumni-card,
   .student-card .collaborator-avatar,

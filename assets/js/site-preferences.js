@@ -7,7 +7,7 @@
   var themeColor = document.querySelector("#theme-color-meta");
 
   function currentTheme() {
-    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
   }
 
   function updateControl(theme) {
