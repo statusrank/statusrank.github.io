@@ -12,6 +12,7 @@ url                      : "https://statusrank.github.io"
 repository               : "statusrank/statusrank.github.io"
 google_scholar_stats_use_cdn : true
 chinese_homepage_enabled  : false
+surveys_enabled           : false
 
 # google analytics
 google_analytics_id      :  4696968638 # get google_analytics_id from https://analytics.google.com/analytics/

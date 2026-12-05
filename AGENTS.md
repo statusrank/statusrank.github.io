@@ -220,6 +220,9 @@ like a generic marketing landing page.
 
 ## Design Direction
 
+- Survey Papers is temporarily unpublished (`surveys_enabled: false`). Preserve
+  its source, data, and figures; keep both language section includes gated by
+  this flag. Do not enable the module without explicit user approval.
 - Use the installed Taste Skill (`design-taste-frontend`) for substantial visual
   design work after restarting Codex so the new skill is loaded.
 - Aim for a modern academic homepage: restrained, crisp, professional, and easy

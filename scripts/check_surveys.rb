@@ -32,6 +32,18 @@ homepage_pages.each do |page|
   language = page.start_with?("zh/") ? "zh" : "en"
   content = doc.at_css(".page__content")
   verify(content, "Missing homepage content: #{page}")
+  if config["surveys_enabled"] == false
+    verify(doc.css("#surveys, .survey-paper-list, .survey-paper").empty?, "Disabled survey section still published: #{page}")
+    surveys.each do |survey|
+      verify(!html.include?(survey.fetch("title")), "Disabled survey title leaked: #{page}")
+      verify(File.file?(survey.fetch("image").delete_prefix("/")), "Survey figure must remain recoverable")
+    end
+    verify(File.file?("_includes/surveys.html"), "Survey template must remain recoverable")
+    verify(content.css(".highlight-paper-list .paper-box").length == 8, "Hiding surveys must not affect highlights: #{page}")
+    verify(content.at_css(".publication-catalog"), "Hiding surveys must not remove publications: #{page}")
+    puts "#{page}: PASS (survey section hidden, original data/template/figures retained, highlights and publications preserved)"
+    next
+  end
   survey_heading = content.at_css("h1#surveys")
   verify(doc.css("#surveys").length == 1 && survey_heading, "Missing unique surveys anchor: #{page}")
   highlights = content.at_css(".highlight-paper-list")

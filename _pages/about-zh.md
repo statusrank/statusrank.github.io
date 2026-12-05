@@ -260,9 +260,11 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 
 </div>
 
+{% if site.surveys_enabled != false %}
 # 📚 综述论文 {#surveys}
 
 {% include surveys.html lang="zh" %}
+{% endif %}
 
 {{ deferred_publications_services }}
 

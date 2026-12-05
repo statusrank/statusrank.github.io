@@ -178,9 +178,11 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 </div>
 
 
+{% if site.surveys_enabled != false %}
 # 📚 Survey Papers {#surveys}
 
 {% include surveys.html lang="en" %}
+{% endif %}
 
 # 📝 Publications 
 
