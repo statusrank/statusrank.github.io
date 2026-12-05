@@ -11,6 +11,7 @@ description              : ""
 url                      : "https://statusrank.github.io"
 repository               : "statusrank/statusrank.github.io"
 google_scholar_stats_use_cdn : true
+chinese_homepage_enabled  : false
 
 # google analytics
 google_analytics_id      :  4696968638 # get google_analytics_id from https://analytics.google.com/analytics/
@@ -67,6 +68,7 @@ include:
   - files
 exclude:
   - docs
+  - _pages/about-zh.md
   - google_scholar_crawler
   - "*.sublime-project"
   - "*.sublime-workspace"
@@ -156,6 +158,7 @@ whitelist:
   - jekyll-gist
   - jekyll-feed
   - jemoji
+  - jekyll-redirect-from
 
 
 # HTML Compression

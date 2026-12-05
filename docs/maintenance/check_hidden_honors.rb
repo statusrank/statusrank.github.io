@@ -1,6 +1,7 @@
 # Run from repository root after Jekyll builds.
 # Kept under excluded docs/ so hidden honor names are not copied to the site.
 require "nokogiri"
+require "yaml"
 
 def verify(condition, message)
   raise message unless condition
@@ -24,6 +25,10 @@ hidden.each do |id, names|
   verify(names.any? { |name| sources.include?(name) }, "Original honor missing from recoverable source: #{id}")
 end
 
+config = YAML.safe_load_file("_config.yml")
+homepage_pages = ["index.html"]
+homepage_pages << "zh/index.html" if config["chinese_homepage_enabled"] != false
+
 Dir.glob("_site/**/*.{html,xml,json,txt,md,yml,js,css,rb}").each do |path|
   data = normalize(File.read(path, encoding: "UTF-8"))
   hidden.each do |id, names|
@@ -31,7 +36,7 @@ Dir.glob("_site/**/*.{html,xml,json,txt,md,yml,js,css,rb}").each do |path|
   end
 end
 
-%w[index.html zh/index.html].each do |page|
+homepage_pages.each do |page|
   doc = Nokogiri::HTML(File.read(File.join("_site", page), encoding: "UTF-8"))
   news_lists = doc.css(".news-scroll > ul")
   verify(news_lists.length == 1, "News list split by comments: #{page}")

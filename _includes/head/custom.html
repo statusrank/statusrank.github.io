@@ -1,5 +1,7 @@
 <link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
+{% if site.chinese_homepage_enabled != false %}
 <link rel="alternate" hreflang="zh-CN" href="{{ '/zh/' | absolute_url }}">
+{% endif %}
 <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
 
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon.png' | relative_url }}">

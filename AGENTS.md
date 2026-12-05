@@ -36,6 +36,19 @@ like a generic marketing landing page.
 - This site includes Chinese and English text. Preserve file encoding and verify
   rendered output after editing multilingual content.
 
+## English-Only Publication (2026-12-05)
+
+- The public site is temporarily English-only. Keep the Chinese homepage source
+  for recovery, but do not publish its content or a language-switch control.
+- `_config.yml` sets `chinese_homepage_enabled: false` and excludes
+  `_pages/about-zh.md`; the English homepage's `redirect_from` includes `/zh/`
+  so the existing redirect plugin publishes only an English redirect stub at
+  that address. It is noindex and excluded from the sitemap by the plugin.
+- Do not restore Chinese without explicit user approval. Restoration requires
+  enabling the flag, removing the Chinese source exclusion, and removing `/zh/`
+  from the English page's redirect aliases. The six hidden honors must remain
+  hidden even if Chinese publication is later restored.
+
 ## Independent Chinese And English Profiles
 
 - Write the Chinese and English homepage profiles independently for their own

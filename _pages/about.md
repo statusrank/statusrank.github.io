@@ -7,6 +7,7 @@ lang: en
 redirect_from: 
   - /about/
   - /about.html
+  - /zh/
 ---
 
 {% if site.google_scholar_stats_use_cdn %}

@@ -19,11 +19,14 @@ rescue URI::InvalidURIError
 end
 
 surveys = YAML.safe_load_file("_data/surveys.yml")
+config = YAML.safe_load_file("_config.yml")
+homepage_pages = ["index.html"]
+homepage_pages << "zh/index.html" if config["chinese_homepage_enabled"] != false
 verify(surveys.is_a?(Array) && surveys.length == 2, "Expected the two user-specified surveys")
 verify(surveys.map { |survey| survey["id"] }.uniq.length == surveys.length, "Duplicate survey IDs")
 verify(!File.file?("assets/js/survey-explorer.js"), "Removed survey explorer script remains in the source")
 
-["index.html", "zh/index.html"].each do |page|
+homepage_pages.each do |page|
   html = File.read(File.join("_site", page), encoding: "UTF-8")
   doc = Nokogiri::HTML(html)
   language = page.start_with?("zh/") ? "zh" : "en"
@@ -111,5 +114,5 @@ verify(!File.file?("assets/js/survey-explorer.js"), "Removed survey explorer scr
 
   verify(catalog.css(".survey-paper, .survey-paper-list").empty?, "Surveys must not become filtered catalog papers: #{page}")
   verify(highlights.css(".paper-box").length == 8, "Highlight group must remain unchanged: #{page}")
-  puts "#{page}: PASS (standard survey paper boxes, bilingual content, authors, real resources, tags, no explorer, unchanged publications)"
+  puts "#{page}: PASS (standard survey paper boxes, localized content, authors, real resources, tags, no explorer, unchanged publications)"
 end

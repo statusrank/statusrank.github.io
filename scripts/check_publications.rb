@@ -5,6 +5,9 @@ require "uri"
 
 root = "." # Run from the repository root; avoid Windows locale conversion of the CJK path.
 preprints = YAML.safe_load_file(File.join(root, "_data", "preprints.yml"))
+config = YAML.safe_load_file(File.join(root, "_config.yml"))
+homepage_pages = ["index.html"]
+homepage_pages << "zh/index.html" if config["chinese_homepage_enabled"] != false
 
 def verify(condition, message)
   raise message unless condition
@@ -26,7 +29,7 @@ expected_resources = {
   "GoodDiffusion:" => ["https://arxiv.org/pdf/2606.29759"]
 }
 
-["index.html", "zh/index.html"].each do |page|
+homepage_pages.each do |page|
   doc = Nokogiri::HTML(File.read(File.join(root, "_site", page), encoding: "UTF-8"))
   catalog = doc.at_css(".publication-catalog")
   verify(catalog, "Missing publication catalog: #{page}")
@@ -78,5 +81,5 @@ expected_resources = {
     verify(catalog.css("button[data-filter-value='#{value}']").length == 1, "Missing filter: #{value}, #{page}")
   end
   catalog.css("a[href]").each { |a| verify(URI.parse(a["href"]).is_a?(URI::HTTPS), "Invalid publication URL: #{page}") }
-  puts "#{page}: PASS (preprints, authors, keywords, resources, compact citations, bilingual destinations)"
+  puts "#{page}: PASS (preprints, authors, keywords, resources, compact citations, localized destinations)"
 end

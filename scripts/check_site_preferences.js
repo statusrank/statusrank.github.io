@@ -4,6 +4,10 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
+const configSource = fs.readFileSync("_config.yml", "utf8");
+const chineseHomepageFlag = configSource.match(/^\s*chinese_homepage_enabled\s*:\s*(true|false)\s*(?:#.*)?$/m);
+assert.ok(chineseHomepageFlag, "Expected an explicit chinese_homepage_enabled boolean in _config.yml");
+const chineseHomepageEnabled = chineseHomepageFlag[1] === "true";
 const head = fs.readFileSync("_includes/head.html", "utf8");
 const bootstrap = head.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const preferences = fs.readFileSync("assets/js/site-preferences.js", "utf8");
@@ -79,8 +83,12 @@ assert.match(englishPage, /^lang: en\r?$/m);
 assert.match(chinesePage, /^permalink: \/zh\/\r?$/m);
 assert.match(chinesePage, /^lang: zh-CN\r?$/m);
 assert.match(layout, /page\.lang \| default: 'en'/);
+assert.match(masthead, /\{% if site\.chinese_homepage_enabled != false %\}/);
 assert.match(masthead, /href="\{\{ '\/' \| relative_url \}\}" hreflang="en"/);
 assert.match(masthead, /href="\{\{ '\/zh\/' \| relative_url \}\}" hreflang="zh-CN"/);
 assert.doesNotMatch(bootstrap + preferences, /navigator\.|location\.(?:replace|assign)|prefers-color-scheme/);
 
-console.log("PASS: English root, explicit Chinese route, dark first visit, manual theme persistence, storage fallback");
+const chineseMode = chineseHomepageEnabled
+  ? "Chinese source enabled for publication"
+  : "Chinese source preserved with publication disabled";
+console.log(`PASS: English root, ${chineseMode}, dark first visit, manual theme persistence, storage fallback`);

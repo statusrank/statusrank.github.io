@@ -6,6 +6,10 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 
 const source = fs.readFileSync("assets/js/homepage-interactions.js", "utf8");
+const configSource = fs.readFileSync("_config.yml", "utf8");
+const chineseHomepageFlag = configSource.match(/^\s*chinese_homepage_enabled\s*:\s*(true|false)\s*(?:#.*)?$/m);
+assert.ok(chineseHomepageFlag, "Expected an explicit chinese_homepage_enabled boolean in _config.yml");
+const chineseHomepageEnabled = chineseHomepageFlag[1] === "true";
 const hook = '  document.addEventListener("DOMContentLoaded", function () {';
 assert.equal(source.split(hook).length, 2, "Expected one initialization hook");
 const inspectedSource = source.replace(
@@ -15,7 +19,9 @@ const inspectedSource = source.replace(
 
 const focusTitle = "When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning";
 
-for (const language of ["en", "zh-CN"]) {
+const languages = chineseHomepageEnabled ? ["en", "zh-CN"] : ["en"];
+
+for (const language of languages) {
   const sandbox = {
     document: { documentElement: { lang: language }, addEventListener() {} }
   };
@@ -53,5 +59,5 @@ for (const language of ["en", "zh-CN"]) {
     "Compare to Correct: Pairwise-Guided Logit Adjustment for LLM Test-Time Scaling"
   ];
   nonAucTitles.forEach(title => assert.ok(!papers[title].topics.includes("auc-ranking"), title + ": spurious AUC category"));
-  console.log(page + ": PASS (bilingual taxonomy, metadata coverage, keyword definitions, and category regressions)");
+  console.log(page + ": PASS (localized taxonomy, metadata coverage, keyword definitions, and category regressions)");
 }
