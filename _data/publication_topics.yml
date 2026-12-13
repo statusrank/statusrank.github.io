@@ -1,0 +1,15 @@
+# Shared labels for publication filters and paper tags, in display order.
+auc-ranking:          { en: AUC Optimization, zh: AUC 优化 }
+visual-understanding: { en: Visual Understanding, zh: 视觉理解 }
+representation:       { en: Representation Learning, zh: 表征学习 }
+multimodal-learning:  { en: Multimodal Learning, zh: 多模态学习 }
+llm-reasoning:        { en: LLM Reasoning, zh: 大模型推理 }
+llm-evaluation:       { en: LLM Evaluation, zh: 大模型评测 }
+efficient-inference:  { en: "Efficient Inference & Generation", zh: 高效推理与生成 }
+ai-safety:            { en: AI Safety, zh: 人工智能安全 }
+trustworthy-genai:    { en: Trustworthy Generation, zh: 可信生成 }
+recommendation:       { en: Recommender Systems, zh: 推荐系统 }
+
+# Survey-only topics have no matches in the chronological catalog.
+llm-agents:           { en: LLM Agents, zh: 大模型智能体, filter: false }
+decision-making:      { en: Decision Making, zh: 决策学习, filter: false }

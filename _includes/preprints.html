@@ -9,10 +9,7 @@
     <a class="resource-link resource-link--pdf" data-icon="▤" href="https://arxiv.org/pdf/{{ paper.arxiv }}" aria-label="{{ paper.title | escape }} PDF">PDF</a>
     {% if paper.code %}<a class="resource-link resource-link--code" data-icon="&lt;/&gt;" href="{{ paper.code }}" aria-label="{{ paper.title | escape }} {% if preprint_is_zh %}代码{% else %}code{% endif %}">{% if preprint_is_zh %}代码{% else %}Code{% endif %}</a>{% endif %}
     {% if paper.dataset %}<a class="resource-link resource-link--dataset" data-icon="↗" href="{{ paper.dataset }}" aria-label="{{ paper.title | escape }} {% if preprint_is_zh %}数据集{% else %}dataset{% endif %}">{% if preprint_is_zh %}数据集{% else %}Dataset{% endif %}</a>{% endif %}
-    <span class="publication-meta publication-keywords" aria-label="{% if preprint_is_zh %}关键词{% else %}Keywords{% endif %}">
-      {% if preprint_is_zh %}{% assign keywords = paper.keywords_zh %}{% else %}{% assign keywords = paper.keywords_en %}{% endif %}
-      {% for keyword in keywords %}<span class="publication-topic publication-keyword">{{ keyword | escape }}</span>{% endfor %}
-    </span>
+    {% include publication-topics.html topics=paper.topics lang=include.lang %}
   </li>
 {% endfor %}
 </ul>

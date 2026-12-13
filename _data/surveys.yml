@@ -1,7 +1,6 @@
 # Only explicitly published entries appear on the homepage.
 - id: lm-agents
   published: true
-  venue: Preprints.org
   year: 2026
   title: "A Survey of LM Agents with Test-Time Improvements"
   url: https://github.com/Ferry-Li/Awesome-Test-time-Agent
@@ -20,14 +19,12 @@
   image_height: 1367
   alt_en: "How LM agents improve decisions, adapt from experience, and allocate resources at test time"
   alt_zh: "语言模型智能体在测试时改进决策、利用经验与分配资源的三类方法"
-  keywords_en: ["LLM Agents", "Agentic Reasoning", "Test-time Scaling"]
-  keywords_zh: ["大模型智能体", "智能体推理", "测试时扩展"]
+  topics: [llm-agents, llm-reasoning]
   source_checked: "2026-12-13"
   image_source: https://github.com/Ferry-Li/Awesome-Test-time-Agent/blob/main/assets/survey-overview.png
 
 - id: jev
   published: true
-  venue: Preprints.org
   topic_en: "Jev Decision Models"
   topic_zh: "Jev 决策模型"
   year: 2026
@@ -40,25 +37,20 @@
     - Shilong Bao
     - Zhiyong Yang
     - Qingming Huang
-  image: /images/surveys/jev-decision-outputs.svg
-  image_full: /images/surveys/jev-decision-outputs.svg
-  image_width: 552
-  image_height: 200
-  image_style: banner
-  alt_en: "Jev decision outputs: Choice candidate probabilities, Score rating levels, and Noul event probability"
-  alt_zh: "Jev 决策输出：Choice 候选概率、Score 评分等级及 Noul 事件概率"
+  image: /images/surveys/jev-figure-2.png
+  image_full: /images/surveys/jev-figure-2.png
+  image_width: 5065
+  image_height: 2552
+  image_style: diagram
+  alt_en: "Figure 2. Jev-style scoring architectures: language probability readout, candidate-based scoring, and decision-native modeling."
+  alt_zh: "图 2：Jev 类决策模型的三种评分架构，分别为语言概率读出、基于候选项的评分和决策原生建模。"
   description_en: "Architectures, training methods, and probability reliability for models that select, score, and judge."
   description_zh: "围绕选择、评分与真假判断，梳理决策模型的架构、训练及概率可靠性评测。"
-  figure_en: "Choice, Score & Noul"
-  figure_zh: "选择、评分与事件概率"
-  keywords_en:
-    - Decision Models
-    - Probability Calibration
-  keywords_zh:
-    - 决策模型
-    - 概率校准
+  figure_en: "Figure 2. Scoring architectures of Jev-style decision models"
+  figure_zh: "图 2：Jev 类决策模型的评分架构"
+  topics: [decision-making, multimodal-learning]
   source_checked: "2026-12-13"
-  image_source: https://github.com/boyuh/Awesome-Jev/blob/main/assets/awesome-jev/banner.svg
+  image_source: "https://github.com/boyuh/Awesome-Jev/blob/f41239f59959a793df7ed19fea7c519916ff1206/jev-survey.pdf#page=6"
 
 - id: ar-image-acceleration
   published: false
@@ -77,11 +69,6 @@
   description_zh: "从解码、条件计算与生成器设计出发，梳理自回归图像生成的推理加速方法。"
   figure_en: "Methods & timeline"
   figure_zh: "加速方法与发展时间线"
-  keywords_en:
-    - Autoregressive Image Generation
-    - Efficient Inference
-  keywords_zh:
-    - 自回归图像生成
-    - 高效推理
+  topics: [efficient-inference]
   source_checked: "2026-11-26"
   image_source: https://github.com/statusrank/awesome-ar-image-generation-acceleration/blob/main/assets/ar-image-acceleration-timeline.png

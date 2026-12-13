@@ -1,0 +1,5 @@
+{% for entry in site.data.publication_topics %}
+  {% unless entry[1].filter == false %}
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="{{ entry[0] }}" aria-pressed="false">{{ entry[1][include.lang] | escape }}</button>
+  {% endunless %}
+{% endfor %}

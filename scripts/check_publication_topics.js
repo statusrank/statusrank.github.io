@@ -14,7 +14,7 @@ const hook = '  document.addEventListener("DOMContentLoaded", function () {';
 assert.equal(source.split(hook).length, 2, "Expected one initialization hook");
 const inspectedSource = source.replace(
   hook,
-  "  globalThis.taxonomy = { topics: TOPIC_LABELS, keywords: KEYWORD_LABELS, papers: PUBLICATION_METADATA };\n" + hook
+  "  globalThis.papers = PUBLICATION_METADATA;\n" + hook
 );
 
 const focusTitle = "When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning";
@@ -26,30 +26,31 @@ for (const language of languages) {
     document: { documentElement: { lang: language }, addEventListener() {} }
   };
   vm.runInNewContext(inspectedSource, sandbox);
-  const { topics, keywords, papers } = sandbox.taxonomy;
+  const { papers } = sandbox;
   const page = language === "en" ? "_site/index.html" : "_site/zh/index.html";
   const html = fs.readFileSync(page, "utf8");
   const readable = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const controls = [...html.matchAll(/data-filter-group="topic" data-filter-value="([^"]+)"/g)]
     .map(match => match[1]).filter(value => value !== "all");
-  assert.deepEqual(controls.sort(), Object.keys(topics).sort(), page + ": topic controls drifted");
+  assert.equal(new Set(controls).size, controls.length, page + ": duplicate controls");
+  const catalog = html.slice(html.indexOf('<div class="publication-catalog"')).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const usedTopics = new Set([...html.matchAll(/data-topics="([^"]+)"/g)].flatMap(m => m[1].split(" ")));
 
   for (const [title, data] of Object.entries(papers)) {
     assert.ok(readable.includes(title), page + ": stale or missing title: " + title);
     assert.ok(["journal", "conference"].includes(data.kind), title + ": unknown kind");
-    assert.ok(data.topics.length, title + ": missing filter topic");
+    assert.ok(data.topics.length, title + ": missing topic");
     assert.equal(new Set(data.topics).size, data.topics.length, title + ": repeated topics");
-    data.topics.forEach(topic => assert.ok(topics[topic], title + ": unknown topic " + topic));
-    assert.ok(data.keywords.length, title + ": missing keywords");
-    assert.equal(new Set(data.keywords).size, data.keywords.length, title + ": repeated keywords");
-    data.keywords.forEach(keyword => {
-      assert.ok(keywords[keyword]?.en && keywords[keyword]?.zh, title + ": missing bilingual keyword");
-      assert.ok(topics[keywords[keyword].topic], keyword + ": unknown color family");
-    });
+    data.topics.forEach(topic => assert.ok(controls.includes(topic), title + ": unknown topic " + topic));
+    if (catalog.includes(title)) data.topics.forEach(topic => usedTopics.add(topic));
   }
+  assert.deepEqual(controls.sort(), [...usedTopics].sort(), page + ": topic filter without matching publications");
 
-  assert.equal(papers[focusTitle].keywords.join("|"), "visual-representation|auc-optimization");
-  assert.equal(papers[focusTitle].topics.join("|"), "visual-representation|auc-ranking");
+  const tpami = "Towards Size-invariant Salient Object Detection: A Generic Evaluation and Optimization Approach";
+  const icml = "Size-invariance Matters: Rethinking Metrics and Losses for Imbalanced Multi-object Salient Object Detection";
+  assert.equal(papers[tpami].topics.join("|"), "visual-understanding");
+  assert.equal(papers[icml].topics.join("|"), "visual-understanding");
+  assert.equal(papers[focusTitle].topics.join("|"), "representation|auc-ranking");
   const nonAucTitles = [
     "Guiding Diffusion-based Reconstruction with Contrastive Signals for Balanced Visual Representation",
     "Bidirectional Logits Tree: Pursuing Granularity Reconcilement in Fine-Grained Classification",
@@ -57,5 +58,5 @@ for (const language of languages) {
     "Collaborative Preference Embedding against Sparse Labels"
   ];
   nonAucTitles.forEach(title => assert.ok(!papers[title].topics.includes("auc-ranking"), title + ": spurious AUC category"));
-  console.log(page + ": PASS (localized taxonomy, metadata coverage, keyword definitions, and category regressions)");
+  console.log(page + ": PASS (topic coverage, filter matches, and classification regressions)");
 }

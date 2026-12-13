@@ -581,6 +581,7 @@
     margin-bottom: 0.45rem;
     font-size: var(--homepage-type-meta);
     line-height: 1.5;
+    text-wrap: pretty;
   }
 
   .survey-paper__resources {
@@ -749,11 +750,22 @@ html[data-theme="dark"] .survey-paper-list .survey-paper__title a {
 
 .publication-filter-label {
   min-width: 3.1rem;
-  color: #7a8499;
+  color: #626e86;
   font-size: 0.76rem;
   font-weight: 850;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+@media (min-width: 641px) {
+  // Keep wrapped filters aligned with the first button, not the row label.
+  .publication-filter-group {
+    padding-inline-start: 3.55rem;
+  }
+
+  .publication-filter-label {
+    margin-inline-start: -3.55rem;
+  }
 }
 
 .publication-filter {
@@ -802,6 +814,7 @@ html[data-theme="dark"] .survey-paper-list .survey-paper__title a {
   margin-top: 0.48rem;
 }
 
+#-publications,
 .publication-catalog > #preprints {
   scroll-margin-top: 5rem;
 }
@@ -831,29 +844,37 @@ html[data-theme="dark"] .publication-empty-state {
   line-height: 1.2;
 }
 
-.publication-topic[data-topic="auc-ranking"] {
-  border-color: #aab9f6;
-  background: #edf1ff;
-  color: #2948a5;
-}
+// Use the same ink and soft tint for a topic across all four paper sections.
+// Each pair is chosen for legibility on the light and dark surfaces respectively.
+$publication-inks: (
+  "auc-ranking":          (#304da9, #acbeff),
+  "visual-understanding": (#00675e, #83dfcf),
+  "representation":       (#8e4b0c, #f6c183),
+  "multimodal-learning":  (#12618b, #86cdf8),
+  "trustworthy-genai":    (#23673d, #96dda5),
+  "ai-safety":            (#a3364c, #ffa5b1),
+  "llm-reasoning":        (#00667a, #7edbea),
+  "llm-evaluation":       (#805c00, #ebcd77),
+  "efficient-inference":  (#6840a6, #cdb0ff),
+  "recommendation":       (#9b4224, #f8ae90),
+  "llm-agents":           (#6540a7, #cdb0ff),
+  "decision-making":      (#8e4b0c, #f6c183)
+);
 
-.publication-topic[data-topic="visual-recognition"] {
-  border-color: #e6b86e;
-  background: #fff3df;
-  color: #8a4b12;
-}
+@each $topic, $inks in $publication-inks {
+  .publication-topic[data-topic="#{$topic}"] {
+    $ink: nth($inks, 1);
+    color: $ink;
+    background: mix($ink, #fff, 7%);
+    border-color: mix($ink, #fff, 28%);
+  }
 
-.publication-topic[data-topic="multimodal-learning"],
-.publication-topic[data-topic="visual-representation"] {
-  border-color: #84c9bd;
-  background: #eaf8f5;
-  color: #176d62;
-}
-
-.publication-topic[data-topic="trustworthy-genai"] {
-  border-color: #c8a0e8;
-  background: #f7edff;
-  color: #733aa1;
+  html[data-theme="dark"] .publication-topic[data-topic="#{$topic}"] {
+    $ink: nth($inks, 2);
+    color: $ink;
+    background: mix($ink, #0c1120, 11%);
+    border-color: mix($ink, #0c1120, 32%);
+  }
 }
 
 .page__content .resource-link {
@@ -2204,6 +2225,10 @@ a.alumni-card__portrait:focus-visible {
     font-size: var(--homepage-type-content-title);
   }
 
+  .publication-filter-group {
+    gap: 0.38rem;
+  }
+
   .publication-filter-label {
     flex: 0 0 100%;
     margin-bottom: 0.08rem;
@@ -2211,7 +2236,7 @@ a.alumni-card__portrait:focus-visible {
 
   .publication-filter {
     min-height: 1.9rem;
-    padding: 0.26rem 0.6rem;
+    padding: 0.26rem 0.47rem;
     font-size: var(--homepage-type-control);
   }
 
@@ -2687,6 +2712,10 @@ html[data-theme="dark"] .publication-catalog > ul > li:hover {
   background: linear-gradient(90deg, #171d35 0%, rgba(18, 26, 46, 0) 88%);
 }
 
+html[data-theme="dark"] .paper-box-image .badge {
+  color: #142044;
+}
+
 html[data-theme="dark"] .publication-filter {
   border-color: #35415d;
   background: #141c31;
@@ -2701,7 +2730,7 @@ html[data-theme="dark"] .publication-filter:focus-visible {
 
 html[data-theme="dark"] .publication-filter.is-active {
   border-color: transparent;
-  background: linear-gradient(135deg, #416fc4, #7e6cd2);
+  background: linear-gradient(135deg, #3965b6, #705bc6);
   color: #ffffff;
 }
 
@@ -2712,32 +2741,12 @@ html[data-theme="dark"] .alumni-card__destination span {
   color: #8f9bb3;
 }
 
-html[data-theme="dark"] .publication-topic,
 html[data-theme="dark"] .page__content .resource-link,
 html[data-theme="dark"] .alumni-card__honors a,
 html[data-theme="dark"] .alumni-card__honors span {
   border-color: #3b4968 !important;
   background: #182238;
   color: #b7c7ef !important;
-}
-
-html[data-theme="dark"] .publication-topic[data-topic="visual-recognition"] {
-  border-color: #6f5a35 !important;
-  background: #2d2418;
-  color: #efc989 !important;
-}
-
-html[data-theme="dark"] .publication-topic[data-topic="multimodal-learning"],
-html[data-theme="dark"] .publication-topic[data-topic="visual-representation"] {
-  border-color: #35655f !important;
-  background: #142b2a;
-  color: #8dd8cc !important;
-}
-
-html[data-theme="dark"] .publication-topic[data-topic="trustworthy-genai"] {
-  border-color: #624b7b !important;
-  background: #271c34;
-  color: #d0a9f0 !important;
 }
 
 html[data-theme="dark"] .page__content .resource-link--video {

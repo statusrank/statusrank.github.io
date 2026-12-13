@@ -3,7 +3,6 @@
 {% if survey_lang == "zh" %}{% assign survey_is_zh = true %}{% endif %}
 {% assign published_surveys = site.data.surveys | where: "published", true %}
 {% assign survey_alt_key = "alt_" | append: survey_lang %}
-{% assign survey_keywords_key = "keywords_" | append: survey_lang %}
 <div class="survey-paper-list" markdown="0">
   {% for survey in published_surveys %}
   <article class="paper-box survey-paper" id="survey-{{ survey.id }}" aria-labelledby="survey-title-{{ survey.id }}">
@@ -25,7 +24,7 @@
         {% endif %}
         <a class="resource-link resource-link--code" data-icon="&lt;/&gt;" href="{{ survey.url }}" aria-label="{{ survey.title | escape }} {% if survey_is_zh %}文献仓库{% else %}repository{% endif %}">{% if survey_is_zh %}文献仓库{% else %}Repository{% endif %}</a>
       </div>
-      <div class="publication-meta" aria-label="{% if survey_is_zh %}研究标签{% else %}Research keywords{% endif %}">{% for keyword in survey[survey_keywords_key] %}<span class="publication-topic">{{ keyword | escape }}</span>{% endfor %}</div>
+      {% include publication-topics.html topics=survey.topics lang=survey_lang %}
       </div>
     </div>
   </article>

@@ -3,188 +3,118 @@
 
   var isChinese = document.documentElement.lang.toLowerCase().indexOf("zh") === 0;
 
-  var TOPIC_LABELS = {
-    "auc-ranking": isChinese ? "AUC 优化" : "AUC Optimization",
-    "visual-representation": isChinese ? "视觉表征学习" : "Visual Representation",
-    "visual-recognition": isChinese ? "视觉识别" : "Visual Recognition",
-    "multimodal-learning": isChinese ? "多模态学习" : "Multimodal Learning",
-    "efficient-inference": isChinese ? "高效推理" : "Efficient Inference",
-    "trustworthy-genai": isChinese ? "生成模型安全" : "Generative AI Safety",
-    "recommendation": isChinese ? "推荐系统" : "Recommender Systems",
-    "llm-evaluation-reasoning": isChinese ? "大模型评测与推理" : "LLM Evaluation & Reasoning"
-  };
-
-  var KEYWORD_LABELS = {
-    "auc-optimization": { zh: "AUC 优化", en: "AUC Optimization", topic: "auc-ranking" },
-    "partial-auc": { zh: "局部 AUC 优化", en: "Partial AUC Optimization", topic: "auc-ranking" },
-    "stochastic-optimization": { zh: "随机优化", en: "Stochastic Optimization", topic: "auc-ranking" },
-    "minimax-optimization": { zh: "极小极大优化", en: "Minimax Optimization", topic: "auc-ranking" },
-    "visual-representation": { zh: "视觉表征学习", en: "Visual Representation Learning", topic: "visual-representation" },
-    "contrastive-learning": { zh: "对比学习", en: "Contrastive Learning", topic: "visual-representation" },
-    "fine-grained-classification": { zh: "细粒度分类", en: "Fine-grained Classification", topic: "visual-recognition" },
-    "long-tailed-recognition": { zh: "长尾识别", en: "Long-tailed Recognition", topic: "visual-recognition" },
-    "label-shift": { zh: "标签分布偏移", en: "Label Shift", topic: "visual-recognition" },
-    "long-tailed-segmentation": { zh: "长尾语义分割", en: "Long-tailed Segmentation", topic: "visual-recognition" },
-    "salient-object-detection": { zh: "显著性目标检测", en: "Salient Object Detection", topic: "visual-recognition" },
-    "imbalanced-learning": { zh: "不平衡学习", en: "Imbalanced Learning", topic: "visual-recognition" },
-    "adversarial-training": { zh: "对抗训练", en: "Adversarial Training", topic: "auc-ranking" },
-    "certified-robustness": { zh: "可认证鲁棒性", en: "Certified Robustness", topic: "auc-ranking" },
-    "domain-adaptation": { zh: "域适应", en: "Domain Adaptation", topic: "auc-ranking" },
-    "multimodal-learning": { zh: "多模态学习", en: "Multimodal Learning", topic: "multimodal-learning" },
-    "boosting": { zh: "提升学习", en: "Boosting", topic: "multimodal-learning" },
-    "prompt-tuning": { zh: "提示调优", en: "Prompt Tuning", topic: "multimodal-learning" },
-    "open-world-recognition": { zh: "开放世界识别", en: "Open-world Recognition", topic: "multimodal-learning" },
-    "backdoor-detection": { zh: "后门检测", en: "Backdoor Detection", topic: "trustworthy-genai" },
-    "backdoor-attacks": { zh: "后门攻击", en: "Backdoor Attacks", topic: "trustworthy-genai" },
-    "text-to-image-generation": { zh: "文本到图像生成", en: "Text-to-Image Generation", topic: "trustworthy-genai" },
-    "bias-mitigation": { zh: "偏差消除", en: "Bias Mitigation", topic: "trustworthy-genai" },
-    "concept-erasure": { zh: "概念擦除", en: "Concept Erasure", topic: "trustworthy-genai" },
-    "diffusion-models": { zh: "扩散模型", en: "Diffusion Models", topic: "trustworthy-genai" },
-    "model-copyright": { zh: "模型版权保护", en: "Model Copyright Protection", topic: "trustworthy-genai" },
-    "recommender-systems": { zh: "推荐系统", en: "Recommender Systems", topic: "recommendation" },
-    "metric-learning": { zh: "度量学习", en: "Metric Learning", topic: "recommendation" }
-  };
-
   var PUBLICATION_METADATA = {
     "Pairwise AUC Optimization Needs Corrective Power: A Unified View": {
       kind: "conference",
-      topics: ["auc-ranking"],
-      keywords: ["auc-optimization", "stochastic-optimization"]
+      topics: ["auc-ranking"]
     },
     "When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning": {
       kind: "journal",
-      topics: ["visual-representation", "auc-ranking"],
-      keywords: ["visual-representation", "auc-optimization"]
+      topics: ["representation", "auc-ranking"]
     },
     "Guiding Diffusion-based Reconstruction with Contrastive Signals for Balanced Visual Representation": {
       kind: "conference",
-      topics: ["visual-representation"],
-      keywords: ["visual-representation", "contrastive-learning"]
+      topics: ["representation"]
     },
     "BlackMirror: Black-Box Backdoor Detection for Text-to-Image Models via Instruction-Response Deviation": {
       kind: "conference",
-      topics: ["trustworthy-genai"],
-      keywords: ["backdoor-detection", "text-to-image-generation"]
+      topics: ["ai-safety"]
     },
     "Closing the Approximation Gap of Partial AUC Optimization: A Tale of Two Formulations": {
       kind: "journal",
-      topics: ["auc-ranking"],
-      keywords: ["partial-auc", "minimax-optimization"]
+      topics: ["auc-ranking"]
     },
     "LightFair: Towards an Efficient Alternative for Fair T2I Diffusion via Debiasing Pre-trained Text Encoders": {
       kind: "conference",
-      topics: ["trustworthy-genai"],
-      keywords: ["bias-mitigation", "text-to-image-generation"]
+      topics: ["trustworthy-genai"]
     },
     "One Image is Worth a Thousand Words: A Usability Preservable Text-Image Collaborative Erasing Framework": {
       kind: "conference",
-      topics: ["trustworthy-genai"],
-      keywords: ["concept-erasure", "text-to-image-generation"]
+      topics: ["trustworthy-genai"]
     },
     "MixBridge: Heterogeneous Image-to-Image Backdoor Attack through Mixture of Schrödinger Bridges": {
       kind: "conference",
-      topics: ["trustworthy-genai"],
-      keywords: ["backdoor-attacks", "diffusion-models"]
+      topics: ["ai-safety"]
     },
     "OpenworldAUC: Towards Unified Evaluation and Optimization for Open-world Prompt Tuning": {
       kind: "conference",
-      topics: ["multimodal-learning", "auc-ranking"],
-      keywords: ["prompt-tuning", "open-world-recognition", "auc-optimization"]
+      topics: ["multimodal-learning", "auc-ranking"]
     },
     "Bidirectional Logits Tree: Pursuing Granularity Reconcilement in Fine-Grained Classification": {
       kind: "conference",
-      topics: ["visual-recognition"],
-      keywords: ["fine-grained-classification"]
+      topics: ["visual-understanding"]
     },
     "AUCSeg: AUC-oriented Pixel-level Long-tail Semantic Segmentation": {
       kind: "conference",
-      topics: ["visual-recognition", "auc-ranking"],
-      keywords: ["long-tailed-segmentation", "auc-optimization"]
+      topics: ["visual-understanding", "auc-ranking"]
     },
     "ReconBoost: Boosting Can Achieve Modality Reconcilement": {
       kind: "conference",
-      topics: ["multimodal-learning"],
-      keywords: ["multimodal-learning", "boosting"]
+      topics: ["multimodal-learning"]
     },
     "Harnessing Hierarchical Label Distribution Variations in Test Agnostic Long-tail Recognition": {
       kind: "conference",
-      topics: ["visual-recognition"],
-      keywords: ["long-tailed-recognition", "label-shift"]
+      topics: ["visual-understanding"]
     },
     "Revisiting AUC-oriented Adversarial Training with Loss-Agnostic Perturbations": {
       kind: "journal",
-      topics: ["auc-ranking"],
-      keywords: ["auc-optimization", "adversarial-training"]
+      topics: ["auc-ranking", "ai-safety"]
     },
     "AUC-Oriented Domain Adaptation: From Theory to Algorithm": {
       kind: "journal",
-      topics: ["auc-ranking"],
-      keywords: ["auc-optimization", "domain-adaptation"]
+      topics: ["auc-ranking"]
     },
     "Asymptotically Unbiased Instance-wise Regularized Partial AUC Optimization: Theory and Algorithm": {
       kind: "conference",
-      topics: ["auc-ranking"],
-      keywords: ["partial-auc"]
+      topics: ["auc-ranking"]
     },
     "Optimizing Two-way Partial AUC with an End-to-end Framework": {
       kind: "journal",
-      topics: ["auc-ranking"],
-      keywords: ["partial-auc"]
+      topics: ["auc-ranking"]
     },
     "AdAUC: End-to-end Adversarial AUC Optimization Against Long-tail Problems": {
       kind: "conference",
-      topics: ["auc-ranking"],
-      keywords: ["auc-optimization", "adversarial-training"]
+      topics: ["auc-ranking", "ai-safety"]
     },
     "Learning with Multiclass AUC: Theory and Algorithms": {
       kind: "journal",
-      topics: ["auc-ranking"],
-      keywords: ["auc-optimization", "imbalanced-learning"]
+      topics: ["auc-ranking"]
     },
     "Collaborative Preference Embedding against Sparse Labels": {
       kind: "conference",
-      topics: ["recommendation"],
-      keywords: ["recommender-systems"]
+      topics: ["recommendation"]
     },
     "Towards Size-invariant Salient Object Detection: A Generic Evaluation and Optimization Approach": {
       kind: "journal",
-      topics: ["visual-recognition"],
-      keywords: ["salient-object-detection"]
+      topics: ["visual-understanding"]
     },
     "AUCPro: AUC-Oriented Provable Robustness Learning": {
       kind: "journal",
-      topics: ["auc-ranking"],
-      keywords: ["auc-optimization", "certified-robustness"]
+      topics: ["auc-ranking", "ai-safety"]
     },
     "Improved Diversity-Promoting Collaborative Metric Learning for Recommendation": {
       kind: "journal",
-      topics: ["recommendation", "auc-ranking"],
-      keywords: ["recommender-systems", "metric-learning", "partial-auc"]
+      topics: ["recommendation", "auc-ranking"]
     },
     "Rethinking Collaborative Metric Learning: Toward an Efficient Alternative without Negative Sampling": {
       kind: "journal",
-      topics: ["recommendation"],
-      keywords: ["recommender-systems", "metric-learning"]
+      topics: ["recommendation", "representation"]
     },
     "The Minority Matters: A Diversity-Promoting Collaborative Metric Learning Algorithm": {
       kind: "conference",
-      topics: ["recommendation"],
-      keywords: ["recommender-systems", "metric-learning"]
+      topics: ["recommendation", "representation"]
     },
     "GoodDiffusion: Proactive Copyright Protection for Diffusion Bridge Models via Learnable Sample-specific Signatures": {
       kind: "conference",
-      topics: ["trustworthy-genai"],
-      keywords: ["model-copyright", "diffusion-models"]
+      topics: ["trustworthy-genai"]
     },
     "When All We Need is a Piece of the Pie: A Generic Framework for Optimizing Two-way Partial AUC": {
       kind: "conference",
-      topics: ["auc-ranking"],
-      keywords: ["partial-auc"]
+      topics: ["auc-ranking"]
     },
     "Size-invariance Matters: Rethinking Metrics and Losses for Imbalanced Multi-object Salient Object Detection": {
       kind: "conference",
-      topics: ["visual-recognition"],
-      keywords: ["salient-object-detection"]
+      topics: ["visual-understanding"]
     }
   };
 
@@ -222,29 +152,30 @@
   function makeTopicTags(metadata) {
     var container = document.createElement("span");
     container.className = "publication-meta";
-    container.setAttribute("aria-label", isChinese ? "关键词" : "Keywords");
+    container.setAttribute("aria-label", isChinese ? "研究方向" : "Research topics");
 
-    metadata.keywords.forEach(function (keyword) {
-      var definition = KEYWORD_LABELS[keyword];
+    metadata.topics.forEach(function (topic) {
+      // Reuse the catalog's localized label, rendered from publication_topics.yml.
+      var filter = document.querySelector('[data-filter-group="topic"][data-filter-value="' + topic + '"]');
+      if (!filter) return;
       var tag = document.createElement("span");
       tag.className = "publication-topic";
-      tag.dataset.keyword = keyword;
-      tag.dataset.topic = definition.topic;
-      tag.textContent = definition[isChinese ? "zh" : "en"];
+      tag.dataset.topic = topic;
+      tag.textContent = filter.textContent;
       container.appendChild(tag);
     });
 
     return container;
   }
 
-  function enhanceHighlightKeywords() {
+  function enhanceHighlightTopics() {
     Array.prototype.forEach.call(
       document.querySelectorAll(".highlight-paper-list .paper-box-text"),
       function (item) {
         var titleElement = item.querySelector("a");
         if (!titleElement || item.querySelector(".publication-meta")) return;
         var metadata = PUBLICATION_METADATA[normalizeTitle(titleElement.textContent)];
-        if (metadata && metadata.keywords) item.appendChild(makeTopicTags(metadata));
+        if (metadata) item.appendChild(makeTopicTags(metadata));
       }
     );
   }
@@ -257,18 +188,8 @@
     var controls = catalog.querySelector(".publication-catalog__intro");
     var selected = { kind: "all", topic: "all" };
 
-    if (controls) {
-      Array.prototype.forEach.call(
-        controls.querySelectorAll('[data-filter-group="topic"]'),
-        function (button) {
-          var label = TOPIC_LABELS[button.dataset.filterValue];
-          if (label) button.textContent = label;
-        }
-      );
-    }
-
     items.forEach(function (item) {
-      // Preprints already have their filter attributes and keywords from YAML.
+      // Preprints already have their filters and tags from the same topic IDs.
       if (item.dataset.kind === "preprint") return;
       var titleElement = item.querySelector(".publication-title") || item.querySelector("a");
       if (!titleElement) return;
@@ -459,7 +380,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     enhancePublicationCatalog();
-    enhanceHighlightKeywords();
+    enhanceHighlightTopics();
     enhanceResourceLinks();
     markSectionTypography();
     enhanceExperienceTimeline();

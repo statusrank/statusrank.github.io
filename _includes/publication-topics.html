@@ -1,0 +1,5 @@
+<span class="publication-meta publication-keywords" aria-label="{% if include.lang == 'zh' %}研究方向{% else %}Research topics{% endif %}">
+  {% for topic in include.topics %}
+    <span class="publication-topic publication-keyword" data-topic="{{ topic }}">{{ site.data.publication_topics[topic][include.lang] | escape }}</span>
+  {% endfor %}
+</span>

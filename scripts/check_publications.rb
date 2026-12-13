@@ -5,12 +5,17 @@ require "uri"
 
 root = "." # Run from the repository root; avoid Windows locale conversion of the CJK path.
 preprints = YAML.safe_load_file(File.join(root, "_data", "preprints.yml"))
+labels = YAML.safe_load_file("_data/publication_topics.yml")
 config = YAML.safe_load_file(File.join(root, "_config.yml"))
 homepage_pages = ["index.html"]
 homepage_pages << "zh/index.html" if config["chinese_homepage_enabled"] != false
 
 def verify(condition, message)
   raise message unless condition
+end
+
+labels.each do |id, label|
+  verify(%w[en zh].all? { |lang| !label.fetch(lang).to_s.strip.empty? }, "Missing bilingual topic: #{id}")
 end
 
 expected_titles = {
@@ -39,7 +44,11 @@ homepage_pages.each do |page|
   entries = list.css("li.preprint-entry")
   verify(entries.length == preprints.length, "Wrong preprint count: #{page}")
   verify(preprints.map { |paper| paper.fetch("arxiv") }.uniq.length == entries.length, "Duplicate arXiv record: #{page}")
-  topic_ids = catalog.css('button[data-filter-group="topic"]').map { |button| button["data-filter-value"] } - ["all"]
+  language = page.start_with?("zh/") ? "zh" : "en"
+  filters = catalog.css('button[data-filter-group="topic"]').drop(1)
+  topic_ids = labels.reject { |_, label| label["filter"] == false }.keys
+  verify(filters.map { |button| button["data-filter-value"] } == topic_ids, "Unexpected topic controls: #{page}")
+  verify(filters.map(&:text) == topic_ids.map { |id| labels[id][language] }, "Wrong topic labels: #{page}")
 
   entries.zip(preprints).each do |entry, data|
     topics = entry["data-topics"].to_s.split
@@ -52,8 +61,9 @@ homepage_pages.each do |page|
     authors = data["authors"][0...-1].join(", ") + ", and " + data["authors"].last + "."
     verify(entry.at_css(".preprint-entry__authors").text.strip == authors, "Author order mismatch: #{page}")
     verify(entry.at_css(".preprint-entry__authors strong").text == "Shilong Bao", "Missing author emphasis: #{page}")
-    language = page.start_with?("zh/") ? "zh" : "en"
-    verify(entry.css(".publication-keyword").map(&:text) == data["keywords_#{language}"], "Keyword mismatch: #{page}")
+    badges = entry.css(".publication-keyword")
+    verify(badges.map { |tag| tag["data-topic"] } == topics, "Badges must match preprint filters: #{page}")
+    verify(badges.map(&:text) == topics.map { |id| labels[id][language] }, "Keyword mismatch: #{page}")
     verify(entry.at_css(".preprint-entry__year").text == data["year"].to_s, "Wrong preprint year: #{page}")
     verify(entry.at_css("a.publication-title").parent == entry, "Preprint title must use the standard list structure: #{page}")
     verify(entry.at_css(".preprint-entry__citation").text.include?("arXiv:#{data['arxiv']}, #{data['year']}."), "Missing inline citation: #{page}")
@@ -79,11 +89,14 @@ homepage_pages.each do |page|
   end
 
   compact_text = doc.css(".highlight-paper-list, .publication-catalog").text
+  verify(!compact_text.match?(/\(Accepted\)|（已录用）/i), "Unexpected acceptance suffix: #{page}")
   verify(!compact_text.match?(/PMLR \d+|Advances in Neural Information Processing Systems|International Conference on Machine Learning|AAAI Conference on Artificial Intelligence/), "Non-compact conference citation: #{page}")
   sod = doc.css(".highlight-paper-list .paper-box").find { |box| box.text.include?("Size-invariance Matters:") }
   verify(sod, "Missing SI-SOD: #{page}")
   verify(sod.css("a").none? { |a| a.text.match?(/\[(Video|Poster|Slides)\]/) }, "Mislabelled SI-SOD resources: #{page}")
-  %w[preprint llm-evaluation-reasoning].each do |value|
+  verify((topic_ids & %w[foundation-models image-generation]).empty?, "Obsolete topic controls: #{page}")
+  verify(labels.fetch("efficient-inference").fetch("en") == "Efficient Inference & Generation", "Expected merged topic")
+  %w[preprint llm-evaluation llm-reasoning visual-understanding efficient-inference ai-safety].each do |value|
     verify(catalog.css("button[data-filter-value='#{value}']").length == 1, "Missing filter: #{value}, #{page}")
   end
   catalog.css("a[href]").each { |a| verify(URI.parse(a["href"]).is_a?(URI::HTTPS), "Invalid publication URL: #{page}") }

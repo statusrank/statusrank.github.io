@@ -40,14 +40,7 @@ profile_location: "中国·北京"
   <div class="publication-filter-group" role="group" aria-label="按研究主题筛选">
     <span class="publication-filter-label">研究方向</span>
     <button class="publication-filter is-active" type="button" data-filter-group="topic" data-filter-value="all" aria-pressed="true">全部</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="auc-ranking" aria-pressed="false">AUC 优化</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="visual-representation" aria-pressed="false">视觉表征学习</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="visual-recognition" aria-pressed="false">视觉识别</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="multimodal-learning" aria-pressed="false">多模态学习</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="efficient-inference" aria-pressed="false">高效推理</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="trustworthy-genai" aria-pressed="false">生成模型安全</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="recommendation" aria-pressed="false">推荐系统</button>
-    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="llm-evaluation-reasoning" aria-pressed="false">大模型评测与推理</button>
+    {% include publication-topic-filters.html lang="zh" %}
   </div>
 </div>
 
@@ -57,7 +50,7 @@ profile_location: "中国·北京"
 
 ## 2026
 
-- [When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning](https://arxiv.org/abs/2611.22094) Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 2026（已录用）。 \| [\[PDF\]](https://arxiv.org/pdf/2611.22094)
+- [When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning](https://arxiv.org/abs/2611.22094) Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 2026. \| [\[PDF\]](https://arxiv.org/pdf/2611.22094)
 - [Pairwise AUC Optimization Needs Corrective Power: A Unified View](https://arxiv.org/abs/2610.21743) Jia Chen, Zhiyong Yang, **Shilong Bao**, Qianqian Xu, and Qingming Huang. **NeurIPS**, 2026. \| [\[PDF\]](https://arxiv.org/pdf/2610.21743) \| [\[Code\]](https://github.com/JiaShen-tech/pairwise-auc-corrective-power)
 - [Guiding Diffusion-based Reconstruction with Contrastive Signals for Balanced Visual Representation](https://openaccess.thecvf.com/content/CVPR2026/html/Han_Guiding_Diffusion-based_Reconstruction_with_Contrastive_Signals_for_Balanced_Visual_Representation_CVPR_2026_paper.html)  Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Ruochen Cui, Xilin Zhao, and Qingming Huang. **CVPR**, pp. 2369–2380, 2026. \|[\[Code\]](https://github.com/boyuh/DCR)\|
 - [BlackMirror: Black-Box Backdoor Detection for Text-to-Image Models via Instruction-Response Deviation](https://openaccess.thecvf.com/content/CVPR2026/html/Li_BlackMirror_Black-Box_Backdoor_Detection_for_Text-to-Image_Models_via_Instruction-Response_Deviation_CVPR_2026_paper.html)  Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Xilin Zhao, Xiaochun Cao, and Qingming Huang. **CVPR**, pp. 30098–30109, 2026. \|[\[Code\]](https://github.com/Ferry-Li/BlackMirror)\|

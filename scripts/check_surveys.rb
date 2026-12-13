@@ -19,6 +19,7 @@ rescue URI::InvalidURIError
 end
 
 surveys = YAML.safe_load_file("_data/surveys.yml")
+labels = YAML.safe_load_file("_data/publication_topics.yml")
 config = YAML.safe_load_file("_config.yml")
 homepage_pages = ["index.html"]
 homepage_pages << "zh/index.html" if config["chinese_homepage_enabled"] != false
@@ -105,8 +106,9 @@ homepage_pages.each do |page|
         verify(position, "Missing author or wrong author order: #{page}, #{id}, #{author}")
         offset = position + author.length
       end
-      verify(author_text.include?(survey["year"].to_s), "Missing survey year: #{page}, #{id}") if survey["year"]
-      verify(author_text.include?(survey.fetch("venue")), "Missing survey venue: #{page}, #{id}")
+      citation = [survey["venue"], survey.fetch("year")].compact.join(", ")
+      verify(author_text.tr("\u00a0", " ").end_with?("#{authors.last}. #{citation}."), "Wrong survey citation: #{page}, #{id}")
+      verify(!author_text.match?(/Preprints\.org/i), "Unexpected preprint host in citation: #{page}, #{id}")
       if authors.include?("Shilong Bao")
         emphasis = author_nodes.first.css("strong, b").select { |node| node.text.strip == "Shilong Bao" }
         verify(emphasis.length == 1, "Missing homepage-author emphasis: #{page}, #{id}")
@@ -124,7 +126,10 @@ homepage_pages.each do |page|
 
     keyword_rows = card.css(".publication-meta")
     verify(keyword_rows.length == 1, "Missing standard publication tag row: #{page}, #{id}")
-    verify(keyword_rows.first.css(".publication-topic").map(&:text) == survey["keywords_#{language}"], "Wrong localized publication tags: #{page}, #{id}")
+    topics = survey.fetch("topics")
+    tags = keyword_rows.first.css(".publication-topic")
+    verify(!topics.empty? && tags.map { |tag| tag["data-topic"] } == topics, "Wrong topic IDs: #{page}, #{id}")
+    verify(tags.map(&:text) == topics.map { |topic| labels.fetch(topic).fetch(language) }, "Wrong localized publication tags: #{page}, #{id}")
     verify(!card.text.match?(/coming soon|source.checked|author.verified|待核|核验|占位/i), "Public maintenance notes or placeholder: #{page}, #{id}")
     if survey["image_source"] && !allowed_urls.include?(survey["image_source"])
       verify(!card.to_html.include?(survey["image_source"]), "Maintenance metadata leaked: #{page}, #{id}")
