@@ -78,7 +78,7 @@ homepage_pages.each do |page|
     verify(title && title["id"] == "survey-title-#{id}" && doc.css("[id='survey-title-#{id}']").length == 1, "Missing unique survey title: #{page}, #{id}")
     verify(title.text.strip == survey["title"] && card["aria-labelledby"] == title["id"], "Wrong official survey title or accessible name: #{page}, #{id}")
     title_link = title.at_css("a")
-    verify(title_link && title_link["href"] == (survey["paper"] || survey["url"]), "Wrong survey title destination: #{page}, #{id}")
+    verify(title_link && title_link["href"] == survey.fetch("paper"), "Wrong survey title destination: #{page}, #{id}")
     verify(card.at_css(".survey-paper__description").nil?, "Compact survey paper cards should not repeat title/keyword summaries: #{page}, #{id}")
 
     allowed_urls = %w[url paper pdf image_full].filter_map { |key| survey[key] }.uniq
@@ -90,10 +90,7 @@ homepage_pages.each do |page|
     verify(resources, "Missing survey resource row: #{page}, #{id}")
     collection_links = resources.css("a.resource-link--code")
     verify(collection_links.length == 1 && collection_links.first["href"] == survey["url"], "Wrong survey repository resource: #{page}, #{id}")
-    paper_links = resources.css("a.resource-link--pdf")
-    paper_resource = survey["pdf"] || survey.fetch("paper")
-    verify(paper_links.length == 1 && paper_links.first["href"] == paper_resource, "Wrong survey paper resource: #{page}, #{id}")
-    verify(resources.css("a").length == collection_links.length + paper_links.length, "Unexpected survey resource control: #{page}, #{id}")
+    verify(card.css(".survey-paper__footer a").length == 1, "Only the repository link belongs in the survey footer: #{page}, #{id}")
 
     author_nodes = card.css(".survey-paper__authors")
     authors = survey["authors"] || []

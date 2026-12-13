@@ -17,14 +17,10 @@
       <h2 class="survey-paper__title" id="survey-title-{{ survey.id }}"><a href="{{ survey.paper | default: survey.url }}">{{ survey.title | escape }}</a></h2>
       {% if survey.authors %}<p class="survey-paper__authors">{% for author in survey.authors %}{% if forloop.last %}and {% endif %}{% if author == "Shilong Bao" %}<strong>{{ author }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}. {% if survey.venue %}{{ survey.venue | escape }},&nbsp;{% endif %}{{ survey.year }}.</p>{% endif %}
       <div class="survey-paper__footer">
-      <div class="survey-paper__resources" role="group" aria-label="{% if survey_is_zh %}论文与配套资源{% else %}Paper and resources{% endif %}">
-        {% if survey.pdf or survey.paper %}
-          {% capture paper_label %}{% if survey.pdf %}PDF{% elsif survey_is_zh %}论文{% else %}Paper{% endif %}{% endcapture %}
-          <a class="resource-link resource-link--pdf" data-icon="▤" href="{{ survey.pdf | default: survey.paper }}" aria-label="{{ paper_label }}: {{ survey.title | escape }}">{{ paper_label }}</a>
-        {% endif %}
-        <a class="resource-link resource-link--code" data-icon="&lt;/&gt;" href="{{ survey.url }}" aria-label="{{ survey.title | escape }} {% if survey_is_zh %}文献仓库{% else %}repository{% endif %}">{% if survey_is_zh %}文献仓库{% else %}Repository{% endif %}</a>
-      </div>
-      {% include publication-topics.html topics=survey.topics lang=survey_lang %}
+        <div class="survey-paper__resources">
+          <a class="resource-link resource-link--code" data-icon="&lt;/&gt;" href="{{ survey.url }}" aria-label="{{ survey.title | escape }} {% if survey_is_zh %}文献仓库{% else %}repository{% endif %}">{% if survey_is_zh %}文献仓库{% else %}Repository{% endif %}</a>
+        </div>
+        {% include publication-topics.html topics=survey.topics lang=survey_lang %}
       </div>
     </div>
   </article>
