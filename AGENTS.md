@@ -224,9 +224,14 @@ like a generic marketing landing page.
 
 ## Design Direction
 
-- Survey Papers is temporarily unpublished (`surveys_enabled: false`). Preserve
-  its source, data, and figures; keep both language section includes gated by
-  this flag. Do not enable the module without explicit user approval.
+- Survey Papers uses the `surveys_enabled` section switch and per-entry
+  `published: true` in `_data/surveys.yml`. Only display explicitly approved
+  entries. Preserve unpublished data and figures for recovery.
+- For new and existing Survey Papers cards, link the title to the paper
+  (`paper`). The footer contains only `Repository` (linking to `url`) and
+  2–3 distinct, established research tags. Never add a separate `Paper` or
+  `PDF` button, even when `pdf` is available. After building, verify with
+  `bundle exec ruby scripts/check_surveys.rb`.
 - Use the installed Taste Skill (`design-taste-frontend`) for substantial visual
   design work after restarting Codex so the new skill is loaded.
 - Aim for a modern academic homepage: restrained, crisp, professional, and easy
