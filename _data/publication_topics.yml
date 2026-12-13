@@ -1,5 +1,6 @@
 # Shared labels for publication filters and paper tags, in display order.
 auc-ranking:          { en: AUC Optimization, zh: AUC 优化 }
+learning-theory:      { en: Learning Theory, zh: 学习理论 }
 visual-understanding: { en: Visual Understanding, zh: 视觉理解 }
 representation:       { en: Representation Learning, zh: 表征学习 }
 multimodal-learning:  { en: Multimodal Learning, zh: 多模态学习 }
@@ -14,7 +15,6 @@ recommendation:       { en: Recommender Systems, zh: 推荐系统 }
 # describe another aspect of the work without adding more filter buttons.
 llm-agents:           { en: LLM Agents, zh: 大模型智能体, filter: false }
 decision-making:      { en: Decision Making, zh: 决策学习, filter: false }
-learning-theory:      { en: Learning Theory, zh: 学习理论, filter: false }
 imbalanced-learning:  { en: Imbalanced Learning, zh: 不平衡学习, filter: false }
 generative-models:    { en: Generative Models, zh: 生成模型, filter: false }
 test-time-scaling:    { en: Test-Time Scaling, zh: 测试时扩展, filter: false }

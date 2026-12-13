@@ -36,7 +36,11 @@ for (const language of languages) {
   const controls = [...html.matchAll(/data-filter-group="topic" data-filter-value="([^"]+)"/g)]
     .map(match => match[1]).filter(value => value !== "all");
   assert.equal(new Set(controls).size, controls.length, page + ": duplicate controls");
-  assert.equal(controls.length, 10, page + ": expected ten research filters");
+  assert.deepEqual(controls, [
+    "auc-ranking", "learning-theory", "visual-understanding", "representation",
+    "multimodal-learning", "llm-reasoning", "llm-evaluation", "efficient-inference",
+    "ai-safety", "trustworthy-genai", "recommendation"
+  ], page + ": unexpected research filters or display order");
   const catalog = html.slice(html.indexOf('<div class="publication-catalog"')).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const usedTopics = new Set([...html.matchAll(/data-topics="([^"]+)"/g)]
     .flatMap(m => m[1].split(" ")).filter(topic => controls.includes(topic)));

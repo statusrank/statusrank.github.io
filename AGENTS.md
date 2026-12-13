@@ -90,23 +90,27 @@ like a generic marketing landing page.
   volume, issue, pages, and publication date when available.
 - Preprints reuse the standard publication-list structure and styling, including
   borders, background, spacing, title hierarchy, and inline year/resources.
+  Cite arXiv entries as `arXiv:<identifier>, <year>.` without an extra
+  "arXiv preprint" prefix. Preserve the abstract and PDF links.
   Do not give them a separate rounded card or tinted container. Keyword pills
   use the existing publication-tag style.
 
 ## Academic Keywords
 
-- Choose community-standard, searchable task or subfield names at a moderate
-  level of specificity. Avoid umbrella disciplines, narrow implementation
-  details, and redundant synonyms. Do not force a fixed number of keywords.
+- Give every paper 2–3 distinct, community-standard research tags, including
+  new papers, highlights, surveys, and preprints. Choose two relevant, searchable
+  terms from the abstract or paper. Add a third only for a distinct contribution.
+  Avoid umbrella disciplines, implementation details, and redundant synonyms.
 - Prefer terms used by independent papers that readers could search on Google
   Scholar. If Scholar cannot be accessed, verify usage in primary publications
   and do not claim that Scholar indexing was directly checked.
-- Do not use a paper's newly coined method, metric, or acronym as a field keyword
-  unless the user requests it or it has independently become established.
-  Popular terms must still accurately describe the paper.
+- Never invent tags or use a paper-specific method, metric, or acronym as a
+  field term. If two relevant terms cannot be substantiated, ask for the abstract
+  or clarification before publishing. Do not pad the list.
 - These are editorial homepage tags, not replacements for official author
-  keywords. Use standard English search terms where useful on either language
-  page, and maintain the shared facts in `_data/preprints.yml`.
+  keywords. Reuse `_data/publication_topics.yml`. Keep Learning Theory alongside
+  the original 10 filters. Supporting tags use `filter: false`. Each catalog entry needs
+  at least one main filter. Verify the visible tag count and filter results.
 
 ## Honors And Awards Ordering
 

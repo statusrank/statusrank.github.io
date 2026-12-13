@@ -77,7 +77,7 @@ homepage_pages.each do |page|
     verify(badges.map(&:text) == topics.map { |id| labels[id][language] }, "Keyword mismatch: #{page}")
     verify(entry.at_css(".preprint-entry__year").text == data["year"].to_s, "Wrong preprint year: #{page}")
     verify(entry.at_css("a.publication-title").parent == entry, "Preprint title must use the standard list structure: #{page}")
-    verify(entry.at_css(".preprint-entry__citation").text.include?("arXiv:#{data['arxiv']}, #{data['year']}."), "Missing inline citation: #{page}")
+    verify(entry.at_css(".preprint-entry__citation").text.strip == "arXiv:#{data['arxiv']}, #{data['year']}.", "Expected only the arXiv ID and year: #{data['arxiv']}, #{page}")
     verify(entry.css(".publication-keyword").all? { |tag| tag["class"].split.include?("publication-topic") }, "Keywords must share the existing tag style: #{page}")
     verify(entry.at_css(".preprint-entry__heading, .preprint-entry__resources").nil?, "Preprints must not have a separate card layout: #{page}")
     %w[code dataset].each do |resource|
