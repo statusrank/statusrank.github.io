@@ -9,7 +9,7 @@
     - Boyu Han
     - Feiran Li
     - Qingming Huang
-  topics: [efficient-inference]
+  topics: [efficient-inference, generative-models]
   source: "https://arxiv.org/abs/2612.08149"
 
 - title: "When to End, Which to Invoke Next: Transition-Aware Tokenized Procedural Memory for LLMs"
@@ -22,7 +22,7 @@
     - Boyu Han
     - Zhiyong Yang
     - Qingming Huang
-  topics: [llm-reasoning]
+  topics: [llm-reasoning, llm-memory]
   source: "https://arxiv.org/abs/2612.01955"
 
 - title: "ScaleTrojan: Uncovering Backdoor Vulnerability in Visual Autoregressive Text-to-Image Generation"
@@ -35,7 +35,7 @@
     - Feiran Li
     - Boyu Han
     - Qingming Huang
-  topics: [ai-safety]
+  topics: [ai-safety, trustworthy-genai]
   source: "https://arxiv.org/abs/2612.01780"
 
 - title: "UtilityBench: Measuring Language Model Utility When Errors Have Different Costs"
@@ -49,7 +49,7 @@
     - Linchao Zhang
     - Qianqian Xu
     - Qingming Huang
-  topics: [llm-evaluation]
+  topics: [llm-evaluation, decision-making]
   code: "https://github.com/LQF39466/UtilityBench"
   dataset: "https://huggingface.co/datasets/leiqf/UtilityBench"
   source: "https://arxiv.org/html/2610.25924v1"
@@ -65,5 +65,5 @@
     - Shilong Bao
     - Linchao Zhang
     - Qingming Huang
-  topics: [llm-reasoning]
+  topics: [llm-reasoning, test-time-scaling]
   source: "https://arxiv.org/html/2610.18583v1"

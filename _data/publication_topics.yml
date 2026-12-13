@@ -10,6 +10,14 @@ ai-safety:            { en: AI Safety, zh: 人工智能安全 }
 trustworthy-genai:    { en: Trustworthy Generation, zh: 可信生成 }
 recommendation:       { en: Recommender Systems, zh: 推荐系统 }
 
-# Survey-only topics have no matches in the chronological catalog.
+# Use 2–3 distinct, established research terms per paper. Supporting tags
+# describe another aspect of the work without adding more filter buttons.
 llm-agents:           { en: LLM Agents, zh: 大模型智能体, filter: false }
 decision-making:      { en: Decision Making, zh: 决策学习, filter: false }
+learning-theory:      { en: Learning Theory, zh: 学习理论, filter: false }
+imbalanced-learning:  { en: Imbalanced Learning, zh: 不平衡学习, filter: false }
+generative-models:    { en: Generative Models, zh: 生成模型, filter: false }
+test-time-scaling:    { en: Test-Time Scaling, zh: 测试时扩展, filter: false }
+domain-adaptation:    { en: Domain Adaptation, zh: 域适应, filter: false }
+metric-learning:      { en: Metric Learning, zh: 度量学习, filter: false }
+llm-memory:           { en: LLM Memory, zh: 大模型记忆, filter: false }

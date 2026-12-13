@@ -19,7 +19,7 @@
   image_height: 1367
   alt_en: "How LM agents improve decisions, adapt from experience, and allocate resources at test time"
   alt_zh: "语言模型智能体在测试时改进决策、利用经验与分配资源的三类方法"
-  topics: [llm-agents, llm-reasoning]
+  topics: [llm-agents, llm-reasoning, test-time-scaling]
   source_checked: "2026-12-13"
   image_source: https://github.com/Ferry-Li/Awesome-Test-time-Agent/blob/main/assets/survey-overview.png
 
@@ -69,6 +69,6 @@
   description_zh: "从解码、条件计算与生成器设计出发，梳理自回归图像生成的推理加速方法。"
   figure_en: "Methods & timeline"
   figure_zh: "加速方法与发展时间线"
-  topics: [efficient-inference]
+  topics: [efficient-inference, generative-models]
   source_checked: "2026-11-26"
   image_source: https://github.com/statusrank/awesome-ar-image-generation-acceleration/blob/main/assets/ar-image-acceleration-timeline.png

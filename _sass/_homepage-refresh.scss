@@ -858,7 +858,14 @@ $publication-inks: (
   "efficient-inference":  (#6840a6, #cdb0ff),
   "recommendation":       (#9b4224, #f8ae90),
   "llm-agents":           (#6540a7, #cdb0ff),
-  "decision-making":      (#8e4b0c, #f6c183)
+  "decision-making":      (#894075, #eba9d4),
+  "learning-theory":      (#78500f, #f4c682),
+  "imbalanced-learning":  (#8a3c61, #f2aed1),
+  "generative-models":    (#12618b, #86cdf8),
+  "test-time-scaling":    (#9b4224, #f8ae90),
+  "domain-adaptation":    (#00675e, #83dfcf),
+  "metric-learning":      (#12618b, #86cdf8),
+  "llm-memory":           (#7c408e, #dfb6fd)
 );
 
 @each $topic, $inks in $publication-inks {

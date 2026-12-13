@@ -1,4 +1,5 @@
 # Run after Jekyll builds: bundle exec ruby scripts/check_publications.rb
+require "json"
 require "nokogiri"
 require "yaml"
 require "uri"
@@ -6,6 +7,7 @@ require "uri"
 root = "." # Run from the repository root; avoid Windows locale conversion of the CJK path.
 preprints = YAML.safe_load_file(File.join(root, "_data", "preprints.yml"))
 labels = YAML.safe_load_file("_data/publication_topics.yml")
+topic_script = File.read("_site/assets/js/homepage-interactions.js", encoding: "UTF-8")
 config = YAML.safe_load_file(File.join(root, "_config.yml"))
 homepage_pages = ["index.html"]
 homepage_pages << "zh/index.html" if config["chinese_homepage_enabled"] != false
@@ -47,13 +49,22 @@ homepage_pages.each do |page|
   language = page.start_with?("zh/") ? "zh" : "en"
   filters = catalog.css('button[data-filter-group="topic"]').drop(1)
   topic_ids = labels.reject { |_, label| label["filter"] == false }.keys
+  rendered_labels = JSON.parse(catalog.at_css("#publication-topic-labels").text)
+  verify(rendered_labels == labels.transform_values { |label| label.fetch(language) }, "Wrong topic dictionary: #{page}")
+  verify(rendered_labels.values.uniq.length == labels.length, "Duplicate topic labels: #{page}")
+  # Check the reverse direction too: a new listing must not silently lack metadata.
+  doc.css(".highlight-paper-list .paper-box-text, .publication-catalog li:not(.preprint-entry)").each do |item|
+    title = (item.at_css(".publication-title") || item.at_css("a")).text.gsub(/[[:space:]]+/, " ").strip.sub(/\.$/, "")
+    verify(topic_script.include?("#{title.to_json}:"), "Missing paper topic metadata: #{title}, #{page}")
+  end
   verify(filters.map { |button| button["data-filter-value"] } == topic_ids, "Unexpected topic controls: #{page}")
   verify(filters.map(&:text) == topic_ids.map { |id| labels[id][language] }, "Wrong topic labels: #{page}")
 
   entries.zip(preprints).each do |entry, data|
     topics = entry["data-topics"].to_s.split
     verify(entry["data-kind"] == "preprint" && topics == data.fetch("topics"), "Wrong preprint filters: #{data['arxiv']}")
-    verify(!topics.empty? && (topics - topic_ids).empty?, "Missing or unknown preprint topic: #{data['arxiv']}")
+    verify((2..3).cover?(topics.size) && topics.uniq == topics, "Expected 2–3 distinct tags: #{data['arxiv']}")
+    verify((topics - labels.keys).empty? && !(topics & topic_ids).empty?, "Unknown or unfilterable preprint topics: #{data['arxiv']}")
     verify(!topics.include?("auc-ranking"), "Spurious AUC category for Compare to Correct") if data["arxiv"] == "2610.18583"
     title = entry.at_css("a.publication-title")
     verify(title.text == data["title"], "Preprint title mismatch: #{page}")
@@ -94,7 +105,7 @@ homepage_pages.each do |page|
   sod = doc.css(".highlight-paper-list .paper-box").find { |box| box.text.include?("Size-invariance Matters:") }
   verify(sod, "Missing SI-SOD: #{page}")
   verify(sod.css("a").none? { |a| a.text.match?(/\[(Video|Poster|Slides)\]/) }, "Mislabelled SI-SOD resources: #{page}")
-  verify((topic_ids & %w[foundation-models image-generation]).empty?, "Obsolete topic controls: #{page}")
+  verify((labels.keys & %w[foundation-models image-generation salient-object-detection]).empty?, "Obsolete topic labels: #{page}")
   verify(labels.fetch("efficient-inference").fetch("en") == "Efficient Inference & Generation", "Expected merged topic")
   %w[preprint llm-evaluation llm-reasoning visual-understanding efficient-inference ai-safety].each do |value|
     verify(catalog.css("button[data-filter-value='#{value}']").length == 1, "Missing filter: #{value}, #{page}")
