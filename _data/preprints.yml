@@ -1,5 +1,50 @@
-# Primary sources checked 2026-10-26: the arXiv abstract and HTML pages below.
 # Keywords are editorial index terms based on the abstracts, not author keywords.
+# Topics are filter IDs shared with the publication catalog.
+- title: "The Shape of Speculation: Efficient Draft Topology for Speculative Jacobi Decoding in Autoregressive Image Generation"
+  arxiv: "2612.08149"
+  year: 2026
+  authors:
+    - Yuhai Li
+    - Qianqian Xu
+    - Shilong Bao
+    - Boyu Han
+    - Feiran Li
+    - Qingming Huang
+  topics: [efficient-inference]
+  keywords_en: ["Speculative Decoding", "Autoregressive Image Generation"]
+  keywords_zh: ["推测解码", "自回归图像生成"]
+  source: "https://arxiv.org/abs/2612.08149"
+
+- title: "When to End, Which to Invoke Next: Transition-Aware Tokenized Procedural Memory for LLMs"
+  arxiv: "2612.01955"
+  year: 2026
+  authors:
+    - Ruochen Cui
+    - Qianqian Xu
+    - Shilong Bao
+    - Boyu Han
+    - Zhiyong Yang
+    - Qingming Huang
+  topics: [llm-evaluation-reasoning]
+  keywords_en: ["Procedural Memory", "Multi-step Reasoning"]
+  keywords_zh: ["程序性记忆", "多步推理"]
+  source: "https://arxiv.org/abs/2612.01955"
+
+- title: "ScaleTrojan: Uncovering Backdoor Vulnerability in Visual Autoregressive Text-to-Image Generation"
+  arxiv: "2612.01780"
+  year: 2026
+  authors:
+    - Bin Cui
+    - Qianqian Xu
+    - Shilong Bao
+    - Feiran Li
+    - Boyu Han
+    - Qingming Huang
+  topics: [trustworthy-genai]
+  keywords_en: ["Backdoor Attacks", "Text-to-Image Generation", "Visual Autoregressive Models"]
+  keywords_zh: ["后门攻击", "文本到图像生成", "视觉自回归模型"]
+  source: "https://arxiv.org/abs/2612.01780"
+
 - title: "UtilityBench: Measuring Language Model Utility When Errors Have Different Costs"
   arxiv: "2610.25924"
   year: 2026
@@ -11,6 +56,7 @@
     - Linchao Zhang
     - Qianqian Xu
     - Qingming Huang
+  topics: [llm-evaluation-reasoning]
   keywords_en: ["LLM Benchmarks", "LLM Abstention"]
   keywords_zh: ["LLM Benchmarks", "LLM Abstention"]
   code: "https://github.com/LQF39466/UtilityBench"
@@ -28,6 +74,7 @@
     - Shilong Bao
     - Linchao Zhang
     - Qingming Huang
+  topics: [llm-evaluation-reasoning]
   keywords_en: ["LLM Reasoning", "Test-time Scaling", "Self-Consistency"]
   keywords_zh: ["LLM Reasoning", "Test-time Scaling", "Self-Consistency"]
   source: "https://arxiv.org/html/2610.18583v1"

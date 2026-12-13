@@ -1,10 +1,39 @@
+# Only explicitly published entries appear on the homepage.
+- id: lm-agents
+  published: true
+  venue: Preprints.org
+  year: 2026
+  title: "A Survey of LM Agents with Test-Time Improvements"
+  url: https://github.com/Ferry-Li/Awesome-Test-time-Agent
+  paper: https://www.preprints.org/manuscript/202612.0426
+  pdf: https://github.com/Ferry-Li/Awesome-Test-time-Agent/blob/main/main.pdf
+  authors:
+    - Feiran Li
+    - Qianqian Xu
+    - Shilong Bao
+    - Zhiyong Yang
+    - Xiaochun Cao
+    - Qingming Huang
+  image: /images/surveys/lm-agents-overview.png
+  image_full: /images/surveys/lm-agents-overview.png
+  image_width: 2239
+  image_height: 1367
+  alt_en: "How LM agents improve decisions, adapt from experience, and allocate resources at test time"
+  alt_zh: "语言模型智能体在测试时改进决策、利用经验与分配资源的三类方法"
+  keywords_en: ["LLM Agents", "Agentic Reasoning", "Test-time Scaling"]
+  keywords_zh: ["大模型智能体", "智能体推理", "测试时扩展"]
+  source_checked: "2026-12-13"
+  image_source: https://github.com/Ferry-Li/Awesome-Test-time-Agent/blob/main/assets/survey-overview.png
+
 - id: jev
+  published: true
+  venue: Preprints.org
   topic_en: "Jev Decision Models"
   topic_zh: "Jev 决策模型"
   year: 2026
   title: "A Survey of Jev-Style Decision Models: Foundations, Architectures, and Applications"
   url: https://github.com/boyuh/Awesome-Jev
-  paper: https://github.com/boyuh/Awesome-Jev/blob/main/jev-survey.pdf
+  paper: https://www.preprints.org/manuscript/202611.2945
   authors:
     - Boyu Han
     - Qianqian Xu
@@ -28,10 +57,11 @@
   keywords_zh:
     - 决策模型
     - 概率校准
-  source_checked: "2026-11-26"
+  source_checked: "2026-12-13"
   image_source: https://github.com/boyuh/Awesome-Jev/blob/main/assets/awesome-jev/banner.svg
 
 - id: ar-image-acceleration
+  published: false
   topic_en: "Efficient Autoregressive Image Generation"
   topic_zh: "高效自回归图像生成"
   title: "A Survey of Efficient Autoregressive Image Generation: Foundations, Methods, and Future Directions"

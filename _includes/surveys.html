@@ -1,11 +1,11 @@
 {% assign survey_lang = include.lang | default: "en" %}
 {% assign survey_is_zh = false %}
 {% if survey_lang == "zh" %}{% assign survey_is_zh = true %}{% endif %}
-{% assign survey_description_key = "description_" | append: survey_lang %}
+{% assign published_surveys = site.data.surveys | where: "published", true %}
 {% assign survey_alt_key = "alt_" | append: survey_lang %}
 {% assign survey_keywords_key = "keywords_" | append: survey_lang %}
 <div class="survey-paper-list" markdown="0">
-  {% for survey in site.data.surveys %}
+  {% for survey in published_surveys %}
   <article class="paper-box survey-paper" id="survey-{{ survey.id }}" aria-labelledby="survey-title-{{ survey.id }}">
     <div class="paper-box-image">
       <div>
@@ -16,10 +16,13 @@
     </div>
     <div class="paper-box-text">
       <h2 class="survey-paper__title" id="survey-title-{{ survey.id }}"><a href="{{ survey.paper | default: survey.url }}">{{ survey.title | escape }}</a></h2>
-      {% if survey.authors %}<p class="survey-paper__authors">{% for author in survey.authors %}{% if forloop.last %}and {% endif %}{% if author == "Shilong Bao" %}<strong>{{ author }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}. {{ survey.year }}.</p>{% endif %}
+      {% if survey.authors %}<p class="survey-paper__authors">{% for author in survey.authors %}{% if forloop.last %}and {% endif %}{% if author == "Shilong Bao" %}<strong>{{ author }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}. {% if survey.venue %}{{ survey.venue | escape }},&nbsp;{% endif %}{{ survey.year }}.</p>{% endif %}
       <div class="survey-paper__footer">
       <div class="survey-paper__resources" role="group" aria-label="{% if survey_is_zh %}论文与配套资源{% else %}Paper and resources{% endif %}">
-        {% if survey.paper %}<a class="resource-link resource-link--pdf" data-icon="▤" href="{{ survey.paper }}" aria-label="{{ survey.title | escape }} {% if survey_is_zh %}论文{% else %}paper{% endif %}">{% if survey_is_zh %}论文{% else %}Paper{% endif %}</a>{% endif %}
+        {% if survey.pdf or survey.paper %}
+          {% capture paper_label %}{% if survey.pdf %}PDF{% elsif survey_is_zh %}论文{% else %}Paper{% endif %}{% endcapture %}
+          <a class="resource-link resource-link--pdf" data-icon="▤" href="{{ survey.pdf | default: survey.paper }}" aria-label="{{ paper_label }}: {{ survey.title | escape }}">{{ paper_label }}</a>
+        {% endif %}
         <a class="resource-link resource-link--code" data-icon="&lt;/&gt;" href="{{ survey.url }}" aria-label="{{ survey.title | escape }} {% if survey_is_zh %}文献仓库{% else %}repository{% endif %}">{% if survey_is_zh %}文献仓库{% else %}Repository{% endif %}</a>
       </div>
       <div class="publication-meta" aria-label="{% if survey_is_zh %}研究标签{% else %}Research keywords{% endif %}">{% for keyword in survey[survey_keywords_key] %}<span class="publication-topic">{{ keyword | escape }}</span>{% endfor %}</div>

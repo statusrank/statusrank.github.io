@@ -8,6 +8,7 @@
     "visual-representation": isChinese ? "视觉表征学习" : "Visual Representation",
     "visual-recognition": isChinese ? "视觉识别" : "Visual Recognition",
     "multimodal-learning": isChinese ? "多模态学习" : "Multimodal Learning",
+    "efficient-inference": isChinese ? "高效推理" : "Efficient Inference",
     "trustworthy-genai": isChinese ? "生成模型安全" : "Generative AI Safety",
     "recommendation": isChinese ? "推荐系统" : "Recommender Systems",
     "llm-evaluation-reasoning": isChinese ? "大模型评测与推理" : "LLM Evaluation & Reasoning"
@@ -45,14 +46,6 @@
   };
 
   var PUBLICATION_METADATA = {
-    "UtilityBench: Measuring Language Model Utility When Errors Have Different Costs": {
-      kind: "preprint",
-      topics: ["llm-evaluation-reasoning"]
-    },
-    "Compare to Correct: Pairwise-Guided Logit Adjustment for LLM Test-Time Scaling": {
-      kind: "preprint",
-      topics: ["llm-evaluation-reasoning"]
-    },
     "Pairwise AUC Optimization Needs Corrective Power: A Unified View": {
       kind: "conference",
       topics: ["auc-ranking"],
@@ -275,6 +268,8 @@
     }
 
     items.forEach(function (item) {
+      // Preprints already have their filter attributes and keywords from YAML.
+      if (item.dataset.kind === "preprint") return;
       var titleElement = item.querySelector(".publication-title") || item.querySelector("a");
       if (!titleElement) return;
 
@@ -301,7 +296,7 @@
 
       item.dataset.kind = metadata.kind;
       item.dataset.topics = metadata.topics.join(" ");
-      if (metadata.kind !== "preprint") item.appendChild(makeTopicTags(metadata));
+      item.appendChild(makeTopicTags(metadata));
     });
 
     var emptyState = document.createElement("p");

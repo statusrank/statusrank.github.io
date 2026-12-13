@@ -22,7 +22,9 @@ surveys = YAML.safe_load_file("_data/surveys.yml")
 config = YAML.safe_load_file("_config.yml")
 homepage_pages = ["index.html"]
 homepage_pages << "zh/index.html" if config["chinese_homepage_enabled"] != false
-verify(surveys.is_a?(Array) && surveys.length == 2, "Expected the two user-specified surveys")
+published, held = surveys.partition { |survey| survey["published"] == true }
+verify(published.map { |survey| survey.fetch("id") } == %w[lm-agents jev], "Only the two approved surveys may be displayed")
+verify(held.any? { |survey| survey["id"] == "ar-image-acceleration" }, "Retain the unpublished survey source")
 verify(surveys.map { |survey| survey["id"] }.uniq.length == surveys.length, "Duplicate survey IDs")
 verify(!File.file?("assets/js/survey-explorer.js"), "Removed survey explorer script remains in the source")
 
@@ -32,7 +34,11 @@ homepage_pages.each do |page|
   language = page.start_with?("zh/") ? "zh" : "en"
   content = doc.at_css(".page__content")
   verify(content, "Missing homepage content: #{page}")
-  if config["surveys_enabled"] == false
+  held.each do |survey|
+    %w[title url image].each { |key| verify(!html.include?(survey.fetch(key)), "Unpublished survey #{key} leaked: #{page}") }
+    verify(File.file?(survey.fetch("image").delete_prefix("/")), "Retain unpublished survey figure")
+  end
+  unless config["surveys_enabled"]
     verify(doc.css("#surveys, .survey-paper-list, .survey-paper").empty?, "Disabled survey section still published: #{page}")
     surveys.each do |survey|
       verify(!html.include?(survey.fetch("title")), "Disabled survey title leaked: #{page}")
@@ -55,12 +61,12 @@ homepage_pages.each do |page|
   verify(section_positions.all? && section_positions.each_cons(2).all? { |before, after| before < after }, "Wrong section order: #{page}")
 
   cards = list.css("article.paper-box.survey-paper")
-  verify(cards.length == surveys.length && cards.all? { |card| card.parent == list }, "Wrong survey paper structure or count: #{page}")
+  verify(cards.length == published.length && cards.all? { |card| card.parent == list }, "Wrong survey paper structure or count: #{page}")
   verify(list.css(".survey-paper__kind").empty?, "Redundant Survey Paper eyebrow must not appear in cards: #{page}")
   verify(!html.include?("survey-explorer.js"), "Orphan survey explorer script referenced: #{page}")
   verify(doc.css(".survey-list, .survey-switcher, .survey-panels, .survey-card, dialog.survey-viewer, [data-survey-explorer], [data-survey-zoom]").empty?, "Obsolete interactive survey markup remains: #{page}")
 
-  cards.zip(surveys).each do |card, survey|
+  cards.zip(published).each do |card, survey|
     id = survey.fetch("id")
     verify(card["id"] == "survey-#{id}" && doc.css("[id='survey-#{id}']").length == 1, "Wrong or duplicate survey paper ID: #{page}, #{id}")
     verify(!card.key?("hidden"), "Survey papers must be visible without JavaScript: #{page}, #{id}")
@@ -74,7 +80,7 @@ homepage_pages.each do |page|
     verify(title_link && title_link["href"] == (survey["paper"] || survey["url"]), "Wrong survey title destination: #{page}, #{id}")
     verify(card.at_css(".survey-paper__description").nil?, "Compact survey paper cards should not repeat title/keyword summaries: #{page}, #{id}")
 
-    allowed_urls = %w[url paper image_full].filter_map { |key| survey[key] }.uniq
+    allowed_urls = %w[url paper pdf image_full].filter_map { |key| survey[key] }.uniq
     allowed_urls.each { |url| verify_destination(url, "Invalid declared survey destination: #{page}, #{id}") }
     card.css("a[href]").each do |link|
       verify(allowed_urls.include?(link["href"]), "Undeclared survey destination: #{page}, #{id}, #{link['href']}")
@@ -84,8 +90,8 @@ homepage_pages.each do |page|
     collection_links = resources.css("a.resource-link--code")
     verify(collection_links.length == 1 && collection_links.first["href"] == survey["url"], "Wrong survey repository resource: #{page}, #{id}")
     paper_links = resources.css("a.resource-link--pdf")
-    verify(paper_links.length == (survey["paper"] ? 1 : 0), "Unexpected survey paper resource: #{page}, #{id}")
-    verify(paper_links.first["href"] == survey["paper"], "Wrong survey paper resource: #{page}, #{id}") if survey["paper"]
+    paper_resource = survey["pdf"] || survey.fetch("paper")
+    verify(paper_links.length == 1 && paper_links.first["href"] == paper_resource, "Wrong survey paper resource: #{page}, #{id}")
     verify(resources.css("a").length == collection_links.length + paper_links.length, "Unexpected survey resource control: #{page}, #{id}")
 
     author_nodes = card.css(".survey-paper__authors")
@@ -100,6 +106,7 @@ homepage_pages.each do |page|
         offset = position + author.length
       end
       verify(author_text.include?(survey["year"].to_s), "Missing survey year: #{page}, #{id}") if survey["year"]
+      verify(author_text.include?(survey.fetch("venue")), "Missing survey venue: #{page}, #{id}")
       if authors.include?("Shilong Bao")
         emphasis = author_nodes.first.css("strong, b").select { |node| node.text.strip == "Shilong Bao" }
         verify(emphasis.length == 1, "Missing homepage-author emphasis: #{page}, #{id}")

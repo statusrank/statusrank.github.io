@@ -44,6 +44,7 @@ profile_location: "中国·北京"
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="visual-representation" aria-pressed="false">视觉表征学习</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="visual-recognition" aria-pressed="false">视觉识别</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="multimodal-learning" aria-pressed="false">多模态学习</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="efficient-inference" aria-pressed="false">高效推理</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="trustworthy-genai" aria-pressed="false">生成模型安全</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="recommendation" aria-pressed="false">推荐系统</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="llm-evaluation-reasoning" aria-pressed="false">大模型评测与推理</button>
@@ -260,7 +261,7 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 
 </div>
 
-{% if site.surveys_enabled != false %}
+{% if site.surveys_enabled %}
 # 📚 综述论文 {#surveys}
 
 {% include surveys.html lang="zh" %}

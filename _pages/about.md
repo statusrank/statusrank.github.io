@@ -178,7 +178,7 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 </div>
 
 
-{% if site.surveys_enabled != false %}
+{% if site.surveys_enabled %}
 # 📚 Survey Papers {#surveys}
 
 {% include surveys.html lang="en" %}
@@ -203,6 +203,7 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="visual-representation" aria-pressed="false">Visual Representation</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="visual-recognition" aria-pressed="false">Visual Recognition</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="multimodal-learning" aria-pressed="false">Multimodal Learning</button>
+    <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="efficient-inference" aria-pressed="false">Efficient Inference</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="trustworthy-genai" aria-pressed="false">Generative AI Safety</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="recommendation" aria-pressed="false">Recommender Systems</button>
     <button class="publication-filter" type="button" data-filter-group="topic" data-filter-value="llm-evaluation-reasoning" aria-pressed="false">LLM Evaluation &amp; Reasoning</button>

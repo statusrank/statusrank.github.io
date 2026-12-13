@@ -36,11 +36,10 @@ for (const language of languages) {
 
   for (const [title, data] of Object.entries(papers)) {
     assert.ok(readable.includes(title), page + ": stale or missing title: " + title);
-    assert.ok(["journal", "conference", "preprint"].includes(data.kind), title + ": unknown kind");
+    assert.ok(["journal", "conference"].includes(data.kind), title + ": unknown kind");
     assert.ok(data.topics.length, title + ": missing filter topic");
     assert.equal(new Set(data.topics).size, data.topics.length, title + ": repeated topics");
     data.topics.forEach(topic => assert.ok(topics[topic], title + ": unknown topic " + topic));
-    if (data.kind === "preprint") continue; // Their visible keywords come from _data/preprints.yml.
     assert.ok(data.keywords.length, title + ": missing keywords");
     assert.equal(new Set(data.keywords).size, data.keywords.length, title + ": repeated keywords");
     data.keywords.forEach(keyword => {
@@ -55,8 +54,7 @@ for (const language of languages) {
     "Guiding Diffusion-based Reconstruction with Contrastive Signals for Balanced Visual Representation",
     "Bidirectional Logits Tree: Pursuing Granularity Reconcilement in Fine-Grained Classification",
     "Harnessing Hierarchical Label Distribution Variations in Test Agnostic Long-tail Recognition",
-    "Collaborative Preference Embedding against Sparse Labels",
-    "Compare to Correct: Pairwise-Guided Logit Adjustment for LLM Test-Time Scaling"
+    "Collaborative Preference Embedding against Sparse Labels"
   ];
   nonAucTitles.forEach(title => assert.ok(!papers[title].topics.includes("auc-ranking"), title + ": spurious AUC category"));
   console.log(page + ": PASS (localized taxonomy, metadata coverage, keyword definitions, and category regressions)");

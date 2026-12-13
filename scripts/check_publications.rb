@@ -38,8 +38,14 @@ homepage_pages.each do |page|
   verify(list["class"].to_s.split.include?("preprint-list"), "Missing preprint list: #{page}")
   entries = list.css("li.preprint-entry")
   verify(entries.length == preprints.length, "Wrong preprint count: #{page}")
+  verify(preprints.map { |paper| paper.fetch("arxiv") }.uniq.length == entries.length, "Duplicate arXiv record: #{page}")
+  topic_ids = catalog.css('button[data-filter-group="topic"]').map { |button| button["data-filter-value"] } - ["all"]
 
   entries.zip(preprints).each do |entry, data|
+    topics = entry["data-topics"].to_s.split
+    verify(entry["data-kind"] == "preprint" && topics == data.fetch("topics"), "Wrong preprint filters: #{data['arxiv']}")
+    verify(!topics.empty? && (topics - topic_ids).empty?, "Missing or unknown preprint topic: #{data['arxiv']}")
+    verify(!topics.include?("auc-ranking"), "Spurious AUC category for Compare to Correct") if data["arxiv"] == "2610.18583"
     title = entry.at_css("a.publication-title")
     verify(title.text == data["title"], "Preprint title mismatch: #{page}")
     verify(title["href"] == "https://arxiv.org/abs/#{data['arxiv']}", "Wrong arXiv link: #{page}")
