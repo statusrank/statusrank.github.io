@@ -865,7 +865,9 @@ $publication-inks: (
   "test-time-scaling":    (#9b4224, #f8ae90),
   "domain-adaptation":    (#00675e, #83dfcf),
   "metric-learning":      (#12618b, #86cdf8),
-  "llm-memory":           (#7c408e, #dfb6fd)
+  "llm-memory":           (#7c408e, #dfb6fd),
+  "knowledge-distillation": (#12618b, #86cdf8),
+  "molecular-property-prediction": (#23673d, #96dda5)
 );
 
 @each $topic, $inks in $publication-inks {

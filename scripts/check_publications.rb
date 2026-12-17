@@ -21,6 +21,10 @@ labels.each do |id, label|
 end
 
 expected_titles = {
+  "Many Steps, One Pass: Latent Trajectory Simulation for Efficient LiDAR Scene Completion" => "https://openreview.net/forum?id=cJlLf6k9Vc",
+  "Compare to Correct: Pairwise-Guided Logit Adjustment for LLM Test-Time Scaling" => "https://arxiv.org/abs/2610.18583",
+  "ScaleTrojan: Uncovering Backdoor Vulnerability in Visual Autoregressive Text-to-Image Generation" => "https://arxiv.org/abs/2612.01780",
+  "Learn Only What Helps: Task-Prioritized Distillation from Heterogeneous Teachers for 2D Molecular Property Prediction" => "https://openreview.net/forum?id=1HbtexNVt0",
   "When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning" => "https://arxiv.org/abs/2611.22094",
   "Pairwise AUC Optimization Needs Corrective Power: A Unified View" => "https://arxiv.org/abs/2610.21743",
   "GoodDiffusion: Proactive Copyright Protection for Diffusion Bridge Models via Learnable Sample-specific Signatures" => "https://proceedings.mlr.press/v306/qin26k.html",
@@ -30,6 +34,8 @@ expected_titles = {
 }
 
 expected_resources = {
+  "Compare to Correct:" => ["https://arxiv.org/pdf/2610.18583"],
+  "ScaleTrojan:" => ["https://arxiv.org/pdf/2612.01780"],
   "When AUC Meets Generative Reconstruction:" => ["https://arxiv.org/pdf/2611.22094"],
   "Pairwise AUC Optimization Needs Corrective Power:" => ["https://github.com/JiaShen-tech/pairwise-auc-corrective-power"],
   "Closing the Approximation Gap of Partial AUC Optimization:" => ["https://arxiv.org/pdf/2512.01213"],
@@ -46,6 +52,10 @@ homepage_pages.each do |page|
   entries = list.css("li.preprint-entry")
   verify(entries.length == preprints.length, "Wrong preprint count: #{page}")
   verify(preprints.map { |paper| paper.fetch("arxiv") }.uniq.length == entries.length, "Duplicate arXiv record: #{page}")
+  catalog_titles = catalog.css("li").map do |item|
+    (item.at_css(".publication-title") || item.at_css("a")).text.strip.sub(/\.$/, "")
+  end
+  verify(catalog_titles.uniq == catalog_titles, "Duplicate paper in preprints or publication lists: #{page}")
   language = page.start_with?("zh/") ? "zh" : "en"
   filters = catalog.css('button[data-filter-group="topic"]').drop(1)
   topic_ids = labels.reject { |_, label| label["filter"] == false }.keys
@@ -65,7 +75,6 @@ homepage_pages.each do |page|
     verify(entry["data-kind"] == "preprint" && topics == data.fetch("topics"), "Wrong preprint filters: #{data['arxiv']}")
     verify((2..3).cover?(topics.size) && topics.uniq == topics, "Expected 2–3 distinct tags: #{data['arxiv']}")
     verify((topics - labels.keys).empty? && !(topics & topic_ids).empty?, "Unknown or unfilterable preprint topics: #{data['arxiv']}")
-    verify(!topics.include?("auc-ranking"), "Spurious AUC category for Compare to Correct") if data["arxiv"] == "2610.18583"
     title = entry.at_css("a.publication-title")
     verify(title.text == data["title"], "Preprint title mismatch: #{page}")
     verify(title["href"] == "https://arxiv.org/abs/#{data['arxiv']}", "Wrong arXiv link: #{page}")

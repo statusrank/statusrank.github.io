@@ -55,6 +55,7 @@ My research primarily focuses on machine learning and AI safety, with particular
 # 🔥 News
 <div class="news-scroll" markdown="1">
 
+- *2026.12*: &nbsp;🎉🎉 Four of our papers have been accepted at **<font color='red'>ICLR 2027</font>**. Congratulations to Duoyou Chen, Cong Hua, Bin Cui, and Yujie Zhong!
 - *2026.11*: &nbsp;🎉 One paper on balanced visual representation learning has been accepted by **T-PAMI**. Congratulations to Boyu Han!
 - *2026.10.17*: &nbsp;🎉 I currently serve on the **<font color='red'>AI Security Governance Committee</font>** of the China Cyber Security Society (CCSS) and the **<font color='red'>Young Professional Committee</font>** of the Beijing Society of Image and Graphics (BSIG).
 - *2026.10.12*: &nbsp;🎉 I was invited to serve as an **<font color='red'>Associate Editor</font>** for [Pattern Recognition](https://shop.elsevier.com/journals/pattern-recognition/0031-3203).
@@ -206,6 +207,10 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 ## Preprints {#preprints}
 
 {% include preprints.html lang="en" %}
+
+## 2027
+
+{% include publications-2027.md %}
 
 ## 2026
 - [When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning](https://arxiv.org/abs/2611.22094) Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 2026. \| [\[PDF\]](https://arxiv.org/pdf/2611.22094)

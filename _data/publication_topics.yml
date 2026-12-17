@@ -21,3 +21,5 @@ test-time-scaling:    { en: Test-Time Scaling, zh: 测试时扩展, filter: fals
 domain-adaptation:    { en: Domain Adaptation, zh: 域适应, filter: false }
 metric-learning:      { en: Metric Learning, zh: 度量学习, filter: false }
 llm-memory:           { en: LLM Memory, zh: 大模型记忆, filter: false }
+knowledge-distillation: { en: Knowledge Distillation, zh: 知识蒸馏, filter: false }
+molecular-property-prediction: { en: Molecular Property Prediction, zh: 分子性质预测, filter: false }

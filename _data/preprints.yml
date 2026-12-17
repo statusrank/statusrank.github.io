@@ -25,19 +25,6 @@
   topics: [llm-reasoning, llm-memory]
   source: "https://arxiv.org/abs/2612.01955"
 
-- title: "ScaleTrojan: Uncovering Backdoor Vulnerability in Visual Autoregressive Text-to-Image Generation"
-  arxiv: "2612.01780"
-  year: 2026
-  authors:
-    - Bin Cui
-    - Qianqian Xu
-    - Shilong Bao
-    - Feiran Li
-    - Boyu Han
-    - Qingming Huang
-  topics: [ai-safety, trustworthy-genai]
-  source: "https://arxiv.org/abs/2612.01780"
-
 - title: "UtilityBench: Measuring Language Model Utility When Errors Have Different Costs"
   arxiv: "2610.25924"
   year: 2026
@@ -53,17 +40,3 @@
   code: "https://github.com/LQF39466/UtilityBench"
   dataset: "https://huggingface.co/datasets/leiqf/UtilityBench"
   source: "https://arxiv.org/html/2610.25924v1"
-
-- title: "Compare to Correct: Pairwise-Guided Logit Adjustment for LLM Test-Time Scaling"
-  arxiv: "2610.18583"
-  year: 2026
-  authors:
-    - Cong Hua
-    - Qianqian Xu
-    - Zitai Wang
-    - Zhiyong Yang
-    - Shilong Bao
-    - Linchao Zhang
-    - Qingming Huang
-  topics: [llm-reasoning, test-time-scaling]
-  source: "https://arxiv.org/html/2610.18583v1"

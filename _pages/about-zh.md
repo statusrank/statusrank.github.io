@@ -48,6 +48,10 @@ profile_location: "中国·北京"
 
 {% include preprints.html lang="zh" %}
 
+## 2027
+
+{% include publications-2027.md %}
+
 ## 2026
 
 - [When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning](https://arxiv.org/abs/2611.22094) Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 2026. \| [\[PDF\]](https://arxiv.org/pdf/2611.22094)
@@ -145,6 +149,7 @@ profile_location: "中国·北京"
 
 <div class="news-scroll" markdown="1">
 
+- *2026.12*: &nbsp;🎉🎉 四篇论文获 **<font color='red'>ICLR 2027</font>** 录用，祝贺陈铎友、华聪、崔斌和钟玉洁！
 - *2026.11*: &nbsp;🎉 一篇关于均衡视觉表征学习的论文获 **T-PAMI** 录用，祝贺韩博宇！
 - *2026.10.17*: &nbsp;🎉 现任中国网络空间安全学会**<font color='red'>人工智能安全治理专委会委员</font>**、北京图象图形学学会**<font color='red'>青年工作委员会委员</font>**。
 - *2026.10.12*: &nbsp;🎉 受邀担任 [Pattern Recognition](https://shop.elsevier.com/journals/pattern-recognition/0031-3203) 的 **<font color='red'>Associate Editor</font>**。

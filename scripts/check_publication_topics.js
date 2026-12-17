@@ -65,6 +65,7 @@ for (const language of languages) {
   assert.equal(papers[icml].topics.join("|"), "visual-understanding|imbalanced-learning");
   assert.equal(papers[focusTitle].topics.join("|"), "representation|auc-ranking|multimodal-learning");
   const nonAucTitles = [
+    "Compare to Correct: Pairwise-Guided Logit Adjustment for LLM Test-Time Scaling",
     "Guiding Diffusion-based Reconstruction with Contrastive Signals for Balanced Visual Representation",
     "Bidirectional Logits Tree: Pursuing Granularity Reconcilement in Fine-Grained Classification",
     "Harnessing Hierarchical Label Distribution Variations in Test Agnostic Long-tail Recognition",

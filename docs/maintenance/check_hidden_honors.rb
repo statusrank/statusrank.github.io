@@ -40,7 +40,7 @@ homepage_pages.each do |page|
   doc = Nokogiri::HTML(File.read(File.join("_site", page), encoding: "UTF-8"))
   news_lists = doc.css(".news-scroll > ul")
   verify(news_lists.length == 1, "News list split by comments: #{page}")
-  verify(news_lists.first.css("li").length == 26, "Unexpected retained News count: #{page}")
+  verify(news_lists.first.css("li").length == 27, "Unexpected retained News count: #{page}")
   heading = doc.css("h1").find { |h| h.text.match?(/Honors and Awards|荣誉与奖励/) }
   honors = heading&.next_element
   verify(honors && honors.name == "ul" && honors.css("li").length == 15, "Wrong retained honors list: #{page}")
