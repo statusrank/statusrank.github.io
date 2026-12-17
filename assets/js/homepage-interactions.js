@@ -19,7 +19,7 @@
     },
     "Learn Only What Helps: Task-Prioritized Distillation from Heterogeneous Teachers for 2D Molecular Property Prediction": {
       kind: "conference",
-      topics: ["representation", "knowledge-distillation", "molecular-property-prediction"]
+      topics: ["representation", "knowledge-distillation", "ai4sci"]
     },
     "Pairwise AUC Optimization Needs Corrective Power: A Unified View": {
       kind: "conference",

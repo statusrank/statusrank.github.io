@@ -867,7 +867,7 @@ $publication-inks: (
   "metric-learning":      (#12618b, #86cdf8),
   "llm-memory":           (#7c408e, #dfb6fd),
   "knowledge-distillation": (#12618b, #86cdf8),
-  "molecular-property-prediction": (#23673d, #96dda5)
+  "ai4sci": (#23673d, #96dda5)
 );
 
 @each $topic, $inks in $publication-inks {
