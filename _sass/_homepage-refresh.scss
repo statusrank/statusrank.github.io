@@ -1634,6 +1634,7 @@ ul.page-section-body--students > li:hover {
 
 .student-card {
   display: grid;
+  container-type: inline-size;
   grid-template-columns: 5.5rem minmax(0, 1fr);
   align-items: center;
   gap: 1rem;
@@ -1654,9 +1655,10 @@ ul.page-section-body--students > li:hover {
 
 .student-card__header {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-start;
   width: 100%;
-  gap: 0.7rem;
+  gap: 0.4rem 0.55rem;
 }
 
 .student-card__portrait {
@@ -1673,28 +1675,39 @@ ul.page-section-body--students > li:hover {
 }
 
 .student-card__identity {
-  flex: 1 1 0;
+  flex: 1 1 6rem;
   min-width: 0;
 }
 
 .page__content .student-card__papers {
   display: flex;
   flex: 0 0 auto;
-  flex-direction: column;
-  align-items: flex-end;
-  align-self: flex-start;
-  gap: 0.2rem;
-  margin: 0 0 0 auto;
+  gap: 0.3rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 
   .student-honor {
+    padding-inline: 0.35rem;
     border-color: #d5c7f2;
     background: linear-gradient(135deg, #eef1ff, #f4edff);
     box-shadow: 0 3px 8px rgba(107, 78, 177, 0.1);
     color: #6342b5;
     font-weight: 800;
     white-space: nowrap;
+  }
+}
+
+@container (max-width: 19rem) {
+  .student-card__content,
+  .student-card__header {
+    display: contents;
+  }
+
+  .student-card__papers,
+  .page__content .student-card__honor-details {
+    grid-column: 1 / -1;
+    margin-top: 0;
   }
 }
 
