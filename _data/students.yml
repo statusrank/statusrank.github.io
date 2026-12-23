@@ -62,6 +62,11 @@
   photo_class: student-photo--cong
   publications: ICML×2, ICLR×1
   honors:
+    - year: "2026"
+      zh: 北京电子学会学术年会高水平学术论文（ReconBoost）
+      en: High-Level Academic Paper (ReconBoost), Annual Conference of the Beijing Institute of Electronics
+      kind: award
+      source: user-confirmed, 2026-12-23
     - year: "2025"
       zh: 中国科协青年科技人才培育工程博士生专项计划
       en: CAST Young Scientific and Technological Talent Development Program (Doctoral Students)
