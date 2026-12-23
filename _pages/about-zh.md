@@ -54,11 +54,11 @@ profile_location: "中国·北京"
 
 ## 2026
 
-- [When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning](https://arxiv.org/abs/2611.22094) Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 2026. \| [\[PDF\]](https://arxiv.org/pdf/2611.22094)
-- [Pairwise AUC Optimization Needs Corrective Power: A Unified View](https://arxiv.org/abs/2610.21743) Jia Chen, Zhiyong Yang, **Shilong Bao**, Qianqian Xu, and Qingming Huang. **NeurIPS**, 2026. \| [\[PDF\]](https://arxiv.org/pdf/2610.21743) \| [\[Code\]](https://github.com/JiaShen-tech/pairwise-auc-corrective-power)
+- [When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning](https://arxiv.org/abs/2611.22094) Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 2026.
+- [Pairwise AUC Optimization Needs Corrective Power: A Unified View](https://arxiv.org/abs/2610.21743) Jia Chen, Zhiyong Yang, **Shilong Bao**, Qianqian Xu, and Qingming Huang. **NeurIPS**, 2026. \| [\[Code\]](https://github.com/JiaShen-tech/pairwise-auc-corrective-power)
 - [Guiding Diffusion-based Reconstruction with Contrastive Signals for Balanced Visual Representation](https://openaccess.thecvf.com/content/CVPR2026/html/Han_Guiding_Diffusion-based_Reconstruction_with_Contrastive_Signals_for_Balanced_Visual_Representation_CVPR_2026_paper.html)  Boyu Han, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Ruochen Cui, Xilin Zhao, and Qingming Huang. **CVPR**, pp. 2369–2380, 2026. \|[\[Code\]](https://github.com/boyuh/DCR)\|
 - [BlackMirror: Black-Box Backdoor Detection for Text-to-Image Models via Instruction-Response Deviation](https://openaccess.thecvf.com/content/CVPR2026/html/Li_BlackMirror_Black-Box_Backdoor_Detection_for_Text-to-Image_Models_via_Instruction-Response_Deviation_CVPR_2026_paper.html)  Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Xilin Zhao, Xiaochun Cao, and Qingming Huang. **CVPR**, pp. 30098–30109, 2026. \|[\[Code\]](https://github.com/Ferry-Li/BlackMirror)\|
-- [Closing the Approximation Gap of Partial AUC Optimization: A Tale of Two Formulations](https://doi.org/10.1109/TPAMI.2025.3637063)  Yangbangyan Jiang, Qianqian Xu, Huiyang Shao, Zhiyong Yang, **Shilong Bao**, Xiaochun Cao, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 48(3): 3482–3498, Mar. 2026. \| [\[PDF\]](https://arxiv.org/pdf/2512.01213)
+- [Closing the Approximation Gap of Partial AUC Optimization: A Tale of Two Formulations](https://doi.org/10.1109/TPAMI.2025.3637063)  Yangbangyan Jiang, Qianqian Xu, Huiyang Shao, Zhiyong Yang, **Shilong Bao**, Xiaochun Cao, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 48(3): 3482–3498, Mar. 2026.
 
 ## 2025
 
@@ -197,7 +197,7 @@ profile_location: "中国·北京"
 
 [Towards Size-invariant Salient Object Detection: A Generic Evaluation and Optimization Approach](https://doi.org/10.1109/TPAMI.2025.3609882).
 
-**Shilong Bao**, Qianqian Xu, Feiran Li, Boyu Han, Zhiyong Yang, Xiaochun Cao, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 48(2): 1115–1132, Feb. 2026. \| [\[Code\]](https://github.com/Ferry-Li/SI-SOD) \| [\[PDF\]](https://arxiv.org/pdf/2509.15573)
+**Shilong Bao**, Qianqian Xu, Feiran Li, Boyu Han, Zhiyong Yang, Xiaochun Cao, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 48(2): 1115–1132, Feb. 2026. \| [\[Code\]](https://github.com/Ferry-Li/SI-SOD)
 </div></div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">T-PAMI 2025</div><img src='/images/AUCPro.png' alt="AUCPro" width="100%"></div></div>
@@ -213,7 +213,7 @@ profile_location: "中国·北京"
 
 [Improved Diversity-Promoting Collaborative Metric Learning for Recommendation](https://doi.org/10.1109/TPAMI.2024.3412687).
 
-**Shilong Bao**, Qianqian Xu, Zhiyong Yang, Yuan He, Xiaochun Cao, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 46(12): 9004–9022, Dec. 2024. \| [\[Project\]](https://github.com/statusrank/LibCML) \| [\[PDF\]](https://arxiv.org/pdf/2409.01012)
+**Shilong Bao**, Qianqian Xu, Zhiyong Yang, Yuan He, Xiaochun Cao, and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 46(12): 9004–9022, Dec. 2024. \| [\[Code\]](https://github.com/statusrank/LibCML)
 </div></div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">T-PAMI 2023</div><img src='/images/TPAMI2023.png' alt="Rethinking Collaborative Metric Learning" width="100%"></div></div>
@@ -221,7 +221,7 @@ profile_location: "中国·北京"
 
 [Rethinking Collaborative Metric Learning: Toward an Efficient Alternative without Negative Sampling](https://doi.org/10.1109/TPAMI.2022.3141095).
 
-**Shilong Bao**, Qianqian Xu, Zhiyong Yang, Xiaochun Cao and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 45(1): 1017-1035, Jan. 2023. \|[\[Code\]](https://github.com/statusrank/SFCML)\| [\[PDF\]](https://arxiv.org/pdf/2206.11549)
+**Shilong Bao**, Qianqian Xu, Zhiyong Yang, Xiaochun Cao and Qingming Huang. IEEE Transactions on Pattern Analysis and Machine Intelligence (**T-PAMI**), 45(1): 1017-1035, Jan. 2023. \|[\[Code\]](https://github.com/statusrank/SFCML)
 </div></div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">NeurIPS 2022 (Oral)</div><img src='/images/dpcml_nips22.png' alt="The Minority Matters" width="100%"></div></div>
@@ -229,7 +229,7 @@ profile_location: "中国·北京"
 
 [The Minority Matters: A Diversity-Promoting Collaborative Metric Learning Algorithm](https://proceedings.neurips.cc/paper_files/paper/2022/hash/109cf25cbc36037deecdbeabfa199956-Abstract-Conference.html).
 
-**Shilong Bao**, Qianqian Xu, Zhiyong Yang, Yuan He, Xiaochun Cao, and Qingming Huang. **NeurIPS**, pp. 2451–2464, 2022. **<font color='red'>(Oral, 1.7%)</font>** \| [\[Code\]](https://github.com/statusrank/DPCML)\| [\[Video\]](https://nips.cc/virtual/2022/poster/55412) \| [\[Poster\]](https://nips.cc/media/PosterPDFs/NeurIPS%202022/55412.png?t=1668477709.8846257) \| [\[PDF\]](https://arxiv.org/pdf/2209.15292)
+**Shilong Bao**, Qianqian Xu, Zhiyong Yang, Yuan He, Xiaochun Cao, and Qingming Huang. **NeurIPS**, pp. 2451–2464, 2022. **<font color='red'>(Oral, 1.7%)</font>** \| [\[Code\]](https://github.com/statusrank/DPCML)\| [\[Video\]](https://nips.cc/virtual/2022/poster/55412) \| [\[Poster\]](https://nips.cc/media/PosterPDFs/NeurIPS%202022/55412.png?t=1668477709.8846257)
 </div></div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICML 2026 (Oral)</div><img src='/images/gooddiffusion.png' alt="GoodDiffusion" width="100%"></div></div>
@@ -237,7 +237,7 @@ profile_location: "中国·北京"
 
 [GoodDiffusion: Proactive Copyright Protection for Diffusion Bridge Models via Learnable Sample-specific Signatures](https://proceedings.mlr.press/v306/qin26k.html).
 
-Shixi Qin, Zhiyong Yang, **Shilong Bao**, Zitai Wang, Qianqian Xu, and Qingming Huang. **ICML**, pp. 101756–101784, 2026. **<font color='red'>(Oral, 0.69%)</font>** \| [\[Code\]](https://github.com/qsx830/GoodDiffusion) \| [\[PDF\]](https://arxiv.org/pdf/2606.29759)
+Shixi Qin, Zhiyong Yang, **Shilong Bao**, Zitai Wang, Qianqian Xu, and Qingming Huang. **ICML**, pp. 101756–101784, 2026. **<font color='red'>(Oral, 0.69%)</font>** \| [\[Code\]](https://github.com/qsx830/GoodDiffusion)
 </div></div>
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICML 2021 (Long Talk)</div><img src='/images/tpauc_icml21.png' alt="Two-way Partial AUC" width="100%"></div></div>

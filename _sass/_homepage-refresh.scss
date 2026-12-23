@@ -379,6 +379,16 @@
   }
 }
 
+.highlight-paper-list .paper-box-text > p:first-child,
+.survey-paper-list .survey-paper__title,
+.publication-catalog li > a:first-child,
+.publication-catalog li > p:first-child > a:first-child,
+.publication-catalog .publication-title {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+}
+
 .paper-box-text {
   min-width: 0;
 }
@@ -678,7 +688,7 @@ html[data-theme="dark"] .survey-paper-list .survey-paper__title a {
   li > a:first-child,
   li > p:first-child > a:first-child,
   .publication-title {
-    display: table;
+    display: block;
     margin-bottom: 0.28rem;
     color: var(--homepage-blue-deep);
     font-size: var(--homepage-type-content-title);

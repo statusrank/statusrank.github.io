@@ -34,18 +34,21 @@ expected_titles = {
 }
 
 expected_resources = {
-  "Compare to Correct:" => ["https://arxiv.org/pdf/2610.18583"],
-  "ScaleTrojan:" => ["https://arxiv.org/pdf/2612.01780"],
-  "When AUC Meets Generative Reconstruction:" => ["https://arxiv.org/pdf/2611.22094"],
+  "Many Steps, One Pass:" => ["https://github.com/Chandery/LiTE-LiDAR-Trajectory-Evolution"],
+  "ScaleTrojan:" => ["https://github.com/huahuo321/ScaleTrojan"],
   "Pairwise AUC Optimization Needs Corrective Power:" => ["https://github.com/JiaShen-tech/pairwise-auc-corrective-power"],
-  "Closing the Approximation Gap of Partial AUC Optimization:" => ["https://arxiv.org/pdf/2512.01213"],
-  "GoodDiffusion:" => ["https://arxiv.org/pdf/2606.29759"]
+  "GoodDiffusion:" => ["https://github.com/qsx830/GoodDiffusion"]
 }
 
 homepage_pages.each do |page|
   doc = Nokogiri::HTML(File.read(File.join(root, "_site", page), encoding: "UTF-8"))
   catalog = doc.at_css(".publication-catalog")
   verify(catalog, "Missing publication catalog: #{page}")
+  doc.css(".highlight-paper-list .paper-box-text, .publication-catalog li, .survey-paper-list .paper-box-text").each do |entry|
+    title = entry.at_css(".publication-title, .survey-paper__title a") || entry.at_css("a")
+    verify(title && (title.name == "span" || title["href"].to_s.start_with?("https://")), "Invalid paper title: #{page}")
+    verify(entry.css("a").none? { |a| ["PDF", "[PDF]"].include?(a.text.strip.upcase) }, "Duplicate PDF button: #{page}")
+  end
   verify(doc.css("#preprints").length == 1, "Duplicate preprints anchor: #{page}")
   list = doc.at_css("#preprints").next_element
   verify(list["class"].to_s.split.include?("preprint-list"), "Missing preprint list: #{page}")
@@ -94,7 +97,6 @@ homepage_pages.each do |page|
       verify(links.length == (data[resource] ? 1 : 0), "Unexpected #{resource} resource: #{page}")
       verify(links.first["href"] == data[resource], "Wrong #{resource} resource: #{page}") if data[resource]
     end
-    verify(entry.at_css(".resource-link--pdf")["href"] == "https://arxiv.org/pdf/#{data['arxiv']}", "Wrong PDF: #{page}")
   end
 
   expected_titles.each do |title, url|
