@@ -131,57 +131,25 @@ document.addEventListener("DOMContentLoaded",()=>{
  });
  const catalog=$(".publication-catalog");
  const controls=$(".publication-catalog__intro");
- const labels=JSON.parse($("#publication-topic-labels").textContent);
- // Research areas are navigation, not extra keywords on a paper.
- const areas=[
-  ["personalization","Personalized Intelligence",["recommendation"]],
-  ["safety","AI Safety & Robustness",["ai-safety","trustworthy-genai","adversarial-robustness"]],
-  ["reasoning","LLM Reasoning & Efficient Inference",["llm-reasoning","llm-evaluation","efficient-inference"]],
-  ["science","AI for Science (AI4SCI)",["ai4sci"]],
-  ["foundations","AUC Optimization & Learning Theory",["auc-ranking","learning-theory"]],
-  ["vision","Visual & Multimodal Learning",["visual-understanding","multimodal-learning","representation"]]
- ];
  const rows=Array.from(catalog.querySelectorAll(":scope > ul > li"));
- const terms=new Map(rows.map(row=>[row,row.dataset.topics.split(" ")]));
- const memberships=new Map(rows.map(row=>{
-  const ids=terms.get(row);
-  const matches=areas.filter(([id,,topics])=>{
-   if(id==="vision"&&ids.includes("recommendation"))return false;
-   return topics.some(t=>ids.includes(t));
-  });
-  return [row,new Set(matches.map(([id])=>id))];
- }));
  const buttons=new Map(all("[data-filter-group=topic]").map(t=>[t.dataset.filterValue,t]));
  buttons.get("all").closest(".publication-filter-group").hidden=true;
- const area=document.createElement("select");
- area.setAttribute("aria-label","Research area");
- area.add(new Option("All Research Areas","all"));
- for(const [id,label] of areas)area.add(new Option(label,id));
  const topic=document.createElement("select");
  topic.setAttribute("aria-label","Research topic");
  const count=document.createElement("output");
  count.className="result-count";
  const selectors=document.createElement("div");
  selectors.className="research-selectors";
- selectors.append(area,topic);
+ selectors.append(topic);
  controls.append(selectors,count);
- const inArea=row=>area.value==="all"||memberships.get(row).has(area.value);
- function loadTopics(){
-  const pool=rows.filter(inArea);
-  topic.replaceChildren(new Option("All Topics","all"));
-  for(const [id,button] of buttons){
-   if(id==="all")continue;
-   const n=pool.filter(row=>terms.get(row).includes(id)).length;
-   if(n>0&&n<pool.length)topic.add(new Option(button.textContent,id));
-  }
-  topic.hidden=topic.options.length===1;
+ for(const [id,button] of buttons){
+  topic.add(new Option(id==="all"?"All Topics":button.textContent,id));
  }
- // The shared catalog handles publication type and topic first. Apply the area
- // intersection afterwards so highlighted papers appear exactly once per search.
  function updateResults(){
-  const filtered=area.value!=="all"||!!$(".publication-filter.is-active:not([data-filter-value=all])");
-  for(const row of rows){
-   if(!inArea(row)||(!filtered&&row.classList.contains("highlight-result")))row.hidden=true;
+  const filtered=!!$(".publication-filter.is-active:not([data-filter-value=all])");
+  // Highlights are already shown above the unfiltered catalog.
+  if(!filtered)for(const row of rows){
+   if(row.classList.contains("highlight-result"))row.hidden=true;
   }
   for(const header of catalog.querySelectorAll(":scope > h2")){
    const list=header.nextElementSibling;
@@ -193,9 +161,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   count.textContent=filtered?total+(total===1?" paper":" papers"):"";
  }
  controls.addEventListener("click",e=>{if(e.target.closest(".publication-filter"))updateResults()});
- area.onchange=()=>{loadTopics();buttons.get("all").click()};
  topic.onchange=()=>buttons.get(topic.value).click();
- loadTopics();
  updateResults();
 
  const links=all("nav a");
