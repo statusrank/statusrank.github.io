@@ -9,7 +9,11 @@ const chineseHomepageFlag = configSource.match(/^\s*chinese_homepage_enabled\s*:
 assert.ok(chineseHomepageFlag, "Expected an explicit chinese_homepage_enabled boolean in _config.yml");
 const chineseHomepageEnabled = chineseHomepageFlag[1] === "true";
 const head = fs.readFileSync("_includes/head.html", "utf8");
-const bootstrap = head.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+const folio = fs.readFileSync("_layouts/folio.html", "utf8");
+const init = fs.readFileSync("_includes/theme-init.html", "utf8");
+for (const template of [head, folio]) assert.ok(template.includes("{% include theme-init.html %}"));
+assert.ok(folio.includes("/assets/js/site-preferences.js"));
+const bootstrap = init.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const preferences = fs.readFileSync("assets/js/site-preferences.js", "utf8");
 const englishPage = fs.readFileSync("_pages/about.md", "utf8");
 const chinesePage = fs.readFileSync("_pages/about-zh.md", "utf8");
@@ -20,11 +24,12 @@ function checkTheme(saved, options = {}) {
   const attributes = {};
   const store = new Map(saved === undefined ? [] : [["site-theme", saved]]);
   const handlers = {};
-  const icon = {};
+  const icon = { setAttribute: (name, value) => { attributes["icon:" + name] = value; } };
   const label = {};
   const toggle = {
+    id: options.folio ? "theme" : "",
     dataset: { labelDark: "Dark", labelLight: "Light" },
-    querySelector: selector => selector.endsWith("__icon") ? icon : label,
+    querySelector: selector => selector === "use" || selector.endsWith("__icon") ? icon : label,
     setAttribute: (name, value) => { attributes["control:" + name] = value; },
     addEventListener: (name, listener) => { handlers[name] = listener; }
   };
@@ -36,7 +41,7 @@ function checkTheme(saved, options = {}) {
   const context = {
     document: {
       documentElement: root,
-      querySelector: selector => selector === ".theme-toggle" ? toggle : {
+      querySelector: selector => selector === ".theme-toggle" ? (options.folio ? null : toggle) : selector === "#theme" ? toggle : {
         setAttribute: (name, value) => { attributes["meta:" + name] = value; }
       }
     },
@@ -77,6 +82,23 @@ assert.equal(explicitLight.store.get("site-theme"), "light");
 const noStorage = checkTheme(undefined, { storageUnavailable: true });
 assert.doesNotThrow(() => noStorage.handlers.click());
 assert.equal(noStorage.attributes["data-theme"], "light");
+
+const reader = checkTheme(undefined, { folio: true });
+assert.equal(reader.attributes["data-theme"], "dark");
+assert.equal(reader.attributes["icon:href"], "#ui-sun");
+reader.handlers.click();
+assert.equal(reader.attributes["data-theme"], "light");
+const restored = checkTheme(reader.store.get("site-theme"), { folio: true });
+assert.equal(restored.attributes["data-theme"], "light");
+assert.equal(restored.attributes["control:aria-label"], "Switch to dark theme");
+assert.equal(restored.attributes["icon:href"], "#ui-moon");
+assert.equal(restored.attributes["meta:content"], "#f7f8fa");
+restored.handlers.click();
+assert.equal(restored.attributes["data-theme"], "dark");
+const blocked = checkTheme("light", { folio: true, storageUnavailable: true });
+assert.equal(blocked.attributes["data-theme"], "dark");
+blocked.handlers.click();
+assert.equal(blocked.attributes["data-theme"], "light");
 
 assert.match(englishPage, /^permalink: \/\r?$/m);
 assert.match(englishPage, /^lang: en\r?$/m);

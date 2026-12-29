@@ -16,6 +16,7 @@ recommendation:       { en: Recommender Systems, zh: 推荐系统 }
 llm-agents:           { en: LLM Agents, zh: 大模型智能体, filter: false }
 decision-making:      { en: Decision Making, zh: 决策学习, filter: false }
 imbalanced-learning:  { en: Imbalanced Learning, zh: 不平衡学习, filter: false }
+modality-competition: { en: Modality Competition, zh: 模态竞争, filter: false }
 generative-models:    { en: Generative Models, zh: 生成模型, filter: false }
 test-time-scaling:    { en: Test-Time Scaling, zh: 测试时扩展, filter: false }
 domain-adaptation:    { en: Domain Adaptation, zh: 域适应, filter: false }

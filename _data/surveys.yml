@@ -53,22 +53,51 @@
   image_source: "https://github.com/boyuh/Awesome-Jev/blob/f41239f59959a793df7ed19fea7c519916ff1206/jev-survey.pdf#page=6"
 
 - id: ar-image-acceleration
-  published: false
+  published: true
+  year: 2026
   topic_en: "Efficient Autoregressive Image Generation"
   topic_zh: "高效自回归图像生成"
   title: "A Survey of Efficient Autoregressive Image Generation: Foundations, Methods, and Future Directions"
   url: https://github.com/statusrank/awesome-ar-image-generation-acceleration
-  image: /images/surveys/ar-image-acceleration-timeline.png
-  image_full: /images/surveys/ar-image-acceleration-timeline.png
-  image_width: 6500
-  image_height: 2167
+  demo: https://statusrank.github.io/awesome-ar-image-generation-acceleration/
+  authors:
+    - Shilong Bao
+    - Qianqian Xu
+    - Zhiyong Yang
+    - Xiaochun Cao
+    - Nicu Sebe
+    - Qingming Huang
+  image: /images/surveys/ar-image-acceleration-figure-1.png
+  image_full: /images/surveys/ar-image-acceleration-figure-1.png
+  image_width: 6000
+  image_height: 4000
   image_style: diagram
-  alt_en: "Timeline of autoregressive image-generation acceleration: sampling and decoding, conditional computation, and efficient generators"
-  alt_zh: "自回归图像生成加速时间线：采样与解码、条件计算及高效生成器"
+  alt_en: "Figure 1. Three approaches to faster autoregressive image generation: accelerating sampling and decoding, reducing conditional computation, and designing efficient generators."
+  alt_zh: "图 1：自回归图像生成加速的三条路径：加速采样与解码、减少条件计算、设计高效生成器。"
   description_en: "Decoding, conditional computation, and generator design for faster autoregressive image generation."
   description_zh: "从解码、条件计算与生成器设计出发，梳理自回归图像生成的推理加速方法。"
-  figure_en: "Methods & timeline"
-  figure_zh: "加速方法与发展时间线"
+  figure_en: "Figure 1. Organization of the survey"
+  figure_zh: "图 1：综述框架"
   topics: [efficient-inference, generative-models]
-  source_checked: "2026-11-26"
-  image_source: https://github.com/statusrank/awesome-ar-image-generation-acceleration/blob/main/assets/ar-image-acceleration-timeline.png
+  source_checked: "2026-12-29"
+  image_source: "Figure 1, author manuscript, figures/refined_20261221/Fig1.png"
+
+- id: modality-competition
+  published: true
+  year: 2026
+  title: "A Survey of Modality Competition in Multimodal Learning: From Task-Specific Models to Foundation Models"
+  authors:
+    - Cong Hua
+    - Qianqian Xu
+    - Shilong Bao
+    - Zhiyong Yang
+    - Nicu Sebe
+    - Qingming Huang
+  image: /images/surveys/modality-competition-overview.png
+  image_full: /images/surveys/modality-competition-overview.png
+  image_width: 1922
+  image_height: 1047
+  alt_en: "How modalities compete for shared resources in task-specific models and during pretraining, post-training and deployment of multimodal foundation models."
+  alt_zh: "任务专用模型和多模态基础模型在训练与部署中的模态竞争机制及平衡方法。"
+  topics: [multimodal-learning, modality-competition]
+  image_source: "Figure 1, author-provided manuscript, 2026-12-21"

@@ -3,7 +3,7 @@
 
   var STORAGE_KEY = "site-theme";
   var root = document.documentElement;
-  var toggle = document.querySelector(".theme-toggle");
+  var toggle = document.querySelector(".theme-toggle") || document.querySelector("#theme");
   var themeColor = document.querySelector("#theme-color-meta");
 
   function currentTheme() {
@@ -14,6 +14,13 @@
     if (!toggle) return;
 
     var nextTheme = theme === "dark" ? "light" : "dark";
+    if (toggle.id === "theme") {
+      var action = "Switch to " + nextTheme + " theme";
+      toggle.querySelector("use").setAttribute("href", nextTheme === "light" ? "#ui-sun" : "#ui-moon");
+      toggle.setAttribute("title", action);
+      toggle.setAttribute("aria-label", action);
+      return;
+    }
     var icon = toggle.querySelector(".theme-toggle__icon");
     var label = toggle.querySelector(".theme-toggle__label");
     var nextLabel = nextTheme === "dark" ? toggle.dataset.labelDark : toggle.dataset.labelLight;
@@ -26,7 +33,10 @@
 
   function applyTheme(theme, persist) {
     root.setAttribute("data-theme", theme);
-    if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#0b1020" : "#f5f9ff");
+    var palette = toggle && toggle.id === "theme"
+      ? { dark: "#0c121e", light: "#f7f8fa" }
+      : { dark: "#0b1020", light: "#f5f9ff" };
+    if (themeColor) themeColor.setAttribute("content", palette[theme]);
     updateControl(theme);
 
     if (persist) {

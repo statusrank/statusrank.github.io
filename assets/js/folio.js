@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   svg.querySelector("use").setAttribute("href","#ui-"+name);
   return svg;
  }
- const resources={code:"code",video:"player-play",poster:"photo",slides:"presentation",
+ const resources={code:"code",github:"github",video:"player-play",poster:"photo",slides:"presentation",
                   project:"external-link",website:"world",dataset:"database",pdf:"file-text"};
  all(".resource-link").forEach(link=>{
   const kind=Object.keys(resources).find(k=>link.classList.contains("resource-link--"+k));
@@ -47,28 +47,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   link.removeAttribute("data-icon");
   link.prepend(icon(resources[kind]));
  });
- function toggleLabel(button,open,label){
-  button.setAttribute("aria-expanded",open);
-  button.replaceChildren(label,icon("chevron-down"));
- }
- theme.onclick=()=>{
-  const root=document.documentElement,light=root.dataset.theme==="dark";
-  root.dataset.theme=light?"light":"dark";
-  theme.querySelector("use").setAttribute("href",light?"#ui-moon":"#ui-sun");
-  theme.title=light?"Switch to dark theme":"Switch to light theme";
-  theme.setAttribute("aria-label",theme.title)
- };
- const news=$(".reader-news ul");
- const moreNews=document.createElement("button");
- news.id="news-updates";
- moreNews.setAttribute("aria-controls",news.id);
- $("#-news").append(moreNews);
- function showNews(open){
-  toggleLabel(moreNews,open,open?"Show fewer":"View all "+news.children.length+" updates");
-  Array.from(news.children).forEach((item,i)=>item.hidden=!open&&i>=6);
- }
- moreNews.onclick=()=>showNews(moreNews.getAttribute("aria-expanded")!=="true");
- const highlights=$(".highlight-paper-list");
  all(".reader-news li").forEach(li=>{
   const stamp=li.querySelector("em");
   const date=document.createElement("time");
@@ -99,8 +77,6 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(copy.firstChild?.nodeType===Node.TEXT_NODE)copy.firstChild.nodeValue=copy.firstChild.nodeValue.trimStart();
   row.replaceChildren(date," ",copy);
  }
- highlights.insertBefore(highlights.children[5],highlights.children[2]);
- showNews(false);
  all(".highlight-paper-list .paper-box").forEach(card=>{
   const body=card.querySelector(".paper-box-text");
   const stamp=card.querySelector(".badge");
@@ -117,7 +93,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    feature.className="paper-distinction";
    const label=distinction.textContent.trim().replace(/^\(|\)$/g,"").replace(/,\s*/," · ");
    feature.append(icon("star"),label);
-   line.append(feature);
+   line.append(" ",feature);
    distinction.parentElement.remove();
   }
   const parts=stamp.textContent.trim().match(/^(.+) (\d{4})$/);
@@ -127,7 +103,6 @@ document.addEventListener("DOMContentLoaded",()=>{
    stamp.replaceChildren(parts[1]+" ",year);
   }
   body.prepend(line);
-  card.querySelector("img").alt="Figure from "+card.querySelector(".paper-box-text a").textContent;
  });
  const catalog=$(".publication-catalog");
  const controls=$(".publication-catalog__intro");
@@ -141,7 +116,22 @@ document.addEventListener("DOMContentLoaded",()=>{
  const selectors=document.createElement("div");
  selectors.className="research-selectors";
  selectors.append(topic);
- controls.append(selectors,count);
+ controls.append(selectors);
+ const heading=$("#-publications");
+ heading.setAttribute("aria-label",heading.textContent.trim());
+ heading.append(count);
+ const empty=catalog.querySelector(".publication-empty-state");
+ const reset=document.createElement("button");
+ reset.type="button";
+ reset.textContent="Clear filters";
+ reset.onclick=()=>{
+  const allTypes=controls.querySelector('[data-filter-group="kind"][data-filter-value="all"]');
+  topic.value="all";
+  buttons.get("all").click();
+  allTypes.click();
+  allTypes.focus();
+ };
+ empty.replaceChildren("No publications match these filters. ",reset);
  for(const [id,button] of buttons){
   topic.add(new Option(id==="all"?"All Topics":button.textContent,id));
  }
@@ -156,23 +146,25 @@ document.addEventListener("DOMContentLoaded",()=>{
    header.hidden=list.hidden=!list.querySelector("li:not([hidden])");
   }
   const total=rows.filter(row=>!row.hidden).length;
-  catalog.querySelector(".publication-empty-state").hidden=total!==0;
-  count.hidden=!filtered;
-  count.textContent=filtered?total+(total===1?" paper":" papers"):"";
+  empty.hidden=total!==0;
+  count.hidden=!filtered||!total;
+  count.textContent=count.hidden?"":total+(total===1?" paper":" papers");
  }
  controls.addEventListener("click",e=>{if(e.target.closest(".publication-filter"))updateResults()});
  topic.onchange=()=>buttons.get(topic.value).click();
  updateResults();
 
  const links=all("nav a");
+ const navigation=$("nav");
  const sections=all("#about-me,.page__content > h1");
  for(const link of links){
   const section=document.getElementById(link.hash.slice(1));
   if(section.classList.contains("page-section-heading"))section.textContent=link.title;
  }
+ let tracker, readingLine;
  function markSection(){
-  const top=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+12;
-  const current=sections.filter(s=>s.getBoundingClientRect().top<=top).pop()||sections[0];
+  const atEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-1;
+  const current=atEnd?sections[sections.length-1]:sections.filter(s=>s.getBoundingClientRect().top<=readingLine).pop()||sections[0];
   links.forEach(a=>{
    if(a.hash==="#"+current.id)a.setAttribute("aria-current","location");
    else a.removeAttribute("aria-current");
@@ -187,15 +179,27 @@ document.addEventListener("DOMContentLoaded",()=>{
   markSection();
  }
  window.addEventListener("hashchange",go);
- const tracker=new IntersectionObserver(markSection,{threshold:[0,1]});
- sections.forEach(s=>tracker.observe(s));
- all(".page__content > h1 + *, .profile-links").forEach(s=>tracker.observe(s));
- window.addEventListener("resize",markSection);
+ function watchHeadings(){
+  // Respect minimum font sizes without making the normal phone header three rows tall.
+  const root=document.documentElement;
+  root.classList.remove("nav-wrap");
+  if(matchMedia("(max-width:555px)").matches && navigation.scrollWidth>navigation.clientWidth){
+   root.classList.add("nav-wrap");
+  }
+  readingLine=parseFloat(getComputedStyle(root).scrollPaddingTop)+12;
+  tracker?.disconnect();
+  // Trigger as each heading enters the strip above the reading line, in either direction.
+  tracker=new IntersectionObserver(markSection,{rootMargin:"0px 0px "+Math.min(0,readingLine-innerHeight)+"px"});
+  sections.forEach(s=>tracker.observe(s));
+  markSection();
+ }
+ watchHeadings();
+ window.addEventListener("resize",watchHeadings);
  document.addEventListener("scrollend",markSection);
- links.forEach(a=>a.addEventListener("click",event=>{
+ all("nav a,.skip-to-content,.signature,footer a").forEach(a=>a.addEventListener("click",event=>{
   if(a.hash!==location.hash||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
   go();
  }));
- go();markSection()
+ go();
 });

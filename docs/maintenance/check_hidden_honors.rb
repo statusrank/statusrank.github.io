@@ -38,18 +38,24 @@ end
 
 homepage_pages.each do |page|
   doc = Nokogiri::HTML(File.read(File.join("_site", page), encoding: "UTF-8"))
-  news_lists = doc.css(".news-scroll > ul")
+  news_lists = doc.css(".reader-news > ul, .news-scroll > ul")
   verify(news_lists.length == 1, "News list split by comments: #{page}")
   verify(news_lists.first.css("li").length == 27, "Unexpected retained News count: #{page}")
   heading = doc.css("h1").find { |h| h.text.match?(/Honors and Awards|荣誉与奖励/) }
   honors = heading&.next_element
   verify(honors && honors.name == "ul" && honors.css("li").length == 15, "Wrong retained honors list: #{page}")
+  years = honors.css("li").map do |item|
+    year = item.at_css("em:first-child")&.text.to_s.strip
+    verify(year.match?(/\A\d{4}\z/), "Missing award year: #{page}, #{item.text.strip}")
+    year.to_i
+  end
+  verify(years == years.sort.reverse, "Awards must be newest first across all categories: #{page}, #{years}")
   (news_lists.first.css("li") + honors.css("li")).each { |li| verify(!li.text.strip.empty?, "Empty list item: #{page}") }
   %w[GoldReviewer NotableReviewer].each do |name|
     verify(normalize(honors.text).include?(name.downcase), "Unrelated reviewer honor removed: #{page}")
   end
   verify(honors.text.include?("National Scholarship") || honors.text.include?("国家奖学金"), "Unrelated scholarship removed: #{page}")
-  verify(honors.text.include?("FishEye Traffic Violation") && honors.text.include?("Meritorious Winner Award"), "Competition result removed: #{page}")
+  verify(honors.text.include?("FishEye Traffic Violation") && honors.at_css('a[href*="/competitions/12650/"]'), "Competition result removed: #{page}")
   if page.start_with?("zh/")
     bio = normalize(doc.at_css(".about-copy").text)
     ["竞赛冠军7项", "先后主持国家自然科学基金青年基金C类", "Associate Editor", "Action Editor"].each do |text|

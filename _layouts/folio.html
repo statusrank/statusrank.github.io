@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% include seo.html %}
+{% include theme-init.html %}
 {% include head/custom.html %}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}">
 <script src="{{ '/assets/js/homepage-interactions.js' | relative_url }}"></script>
 </head>
 <body id="reader">
+<a class="skip-to-content" href="#about-me">Skip to content</a>
 {% include folio-icons.html %}
 <header><div class="masthead">
 <a class="signature" aria-label="Shilong Bao, home" href="#about-me">Shilong Bao</a>
@@ -32,6 +34,7 @@
 </section>
 <footer><a href="#about-me">Back to top<svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-arrow-up"></use></svg></a></footer></main>
 
+<script src="{{ '/assets/js/site-preferences.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/folio.js' | relative_url }}"></script>
 </body>
 </html>

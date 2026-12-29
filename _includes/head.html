@@ -8,16 +8,8 @@
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-  (function () {
-    try {
-      var savedTheme = localStorage.getItem('site-theme');
-      var initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
-      document.documentElement.setAttribute('data-theme', initialTheme);
-    } catch (error) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-  })();
 </script>
+{% include theme-init.html %}
 
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">

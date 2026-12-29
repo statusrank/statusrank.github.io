@@ -24,8 +24,8 @@ config = YAML.safe_load_file("_config.yml")
 homepage_pages = ["index.html"]
 homepage_pages << "zh/index.html" if config["chinese_homepage_enabled"] != false
 published, held = surveys.partition { |survey| survey["published"] == true }
-verify(published.map { |survey| survey.fetch("id") } == %w[lm-agents jev], "Only the two approved surveys may be displayed")
-verify(held.any? { |survey| survey["id"] == "ar-image-acceleration" }, "Retain the unpublished survey source")
+approved = %w[lm-agents jev ar-image-acceleration modality-competition]
+verify(published.map { |survey| survey.fetch("id") } == approved, "Only the approved surveys may be displayed, in order")
 verify(surveys.map { |survey| survey["id"] }.uniq.length == surveys.length, "Duplicate survey IDs")
 verify(!File.file?("assets/js/survey-explorer.js"), "Removed survey explorer script remains in the source")
 
@@ -36,7 +36,9 @@ homepage_pages.each do |page|
   content = doc.at_css(".page__content")
   verify(content, "Missing homepage content: #{page}")
   held.each do |survey|
-    %w[title url image].each { |key| verify(!html.include?(survey.fetch(key)), "Unpublished survey #{key} leaked: #{page}") }
+    %w[title url paper demo image].each do |key|
+      verify(!html.include?(survey[key]), "Unpublished survey #{key} leaked: #{page}") if survey[key]
+    end
     verify(File.file?(survey.fetch("image").delete_prefix("/")), "Retain unpublished survey figure")
   end
   unless config["surveys_enabled"]
@@ -78,19 +80,30 @@ homepage_pages.each do |page|
     verify(title && title["id"] == "survey-title-#{id}" && doc.css("[id='survey-title-#{id}']").length == 1, "Missing unique survey title: #{page}, #{id}")
     verify(title.text.strip == survey["title"] && card["aria-labelledby"] == title["id"], "Wrong official survey title or accessible name: #{page}, #{id}")
     title_link = title.at_css("a")
-    verify(title_link && title_link["href"] == survey.fetch("paper"), "Wrong survey title destination: #{page}, #{id}")
+    if survey["paper"]
+      verify(title_link && title_link["href"] == survey["paper"] && ![survey["url"], survey["demo"]].include?(survey["paper"]), "Wrong survey title destination: #{page}, #{id}")
+    else
+      verify(%w[ar-image-acceleration modality-competition].include?(id) && !title_link && title.at_css("span.publication-title"), "Unexpected missing or linked paper title: #{page}, #{id}")
+    end
     verify(card.at_css(".survey-paper__description").nil?, "Compact survey paper cards should not repeat title/keyword summaries: #{page}, #{id}")
 
-    allowed_urls = %w[url paper pdf image_full].filter_map { |key| survey[key] }.uniq
+    allowed_urls = %w[url paper demo pdf image_full].filter_map { |key| survey[key] }.uniq
     allowed_urls.each { |url| verify_destination(url, "Invalid declared survey destination: #{page}, #{id}") }
     card.css("a[href]").each do |link|
       verify(allowed_urls.include?(link["href"]), "Undeclared survey destination: #{page}, #{id}, #{link['href']}")
     end
-    resources = card.at_css(".survey-paper__resources")
-    verify(resources, "Missing survey resource row: #{page}, #{id}")
-    collection_links = resources.css("a.resource-link--code")
-    verify(collection_links.length == 1 && collection_links.first["href"] == survey["url"], "Wrong survey repository resource: #{page}, #{id}")
-    verify(card.css(".survey-paper__footer a").length == 1, "Only the repository link belongs in the survey footer: #{page}, #{id}")
+    footer = card.at_css(".survey-paper__footer")
+    verify(footer && footer.at_css(".publication-meta"), "Missing survey footer tags: #{page}, #{id}")
+    if id == "ar-image-acceleration"
+      verify(survey["image"] == "/images/surveys/ar-image-acceleration-figure-1.png" && survey["image_full"] == survey["image"], "AR survey must use Figure 1: #{page}")
+      links = footer.css("a").map { |link| [link.text.strip, link["href"]] }
+      verify(links == [["GitHub", survey.fetch("url")], ["Demo", survey.fetch("demo")]] && survey["url"] != survey["demo"], "Expected distinct AR GitHub and Demo links: #{page}")
+    elsif survey["url"]
+      repository = footer.at_css(".survey-paper__resources a.resource-link--code")
+      verify(repository && repository["href"] == survey["url"] && footer.css("a").length == 1, "Expected only the repository link in the survey footer: #{page}, #{id}")
+    else
+      verify(id == "modality-competition" && footer.css("a, .survey-paper__resources").empty?, "Expected a tags-only survey footer: #{page}, #{id}")
+    end
 
     author_nodes = card.css(".survey-paper__authors")
     authors = survey["authors"] || []

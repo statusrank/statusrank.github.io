@@ -12,7 +12,9 @@
     <div class="student-card__content">
       <div class="student-card__header">
         <div class="student-card__identity">
-          <h3 class="student-card__name" id="student-{{ student.id }}">{% if student.url %}<a href="{{ student.url | escape }}" target="_blank" rel="noopener noreferrer">{{ student.name }}</a>{% else %}{{ student.name }}{% endif %}{% if student_lang == 'en' %}<span lang="en">{{ student.name_en }}</span>{% endif %}</h3>
+          <h3 class="student-card__name" id="student-{{ student.id }}">
+            {% if student.url %}<a href="{{ student.url | escape }}" target="_blank" rel="noopener noreferrer">{% endif %}{{ student.name }}{% if student_lang == 'en' %}<span lang="en">{{ student.name_en }}</span>{% endif %}{% if student.url %}</a>{% endif %}
+          </h3>
           <p class="student-card__role">{% if student.degree == 'phd' %}{% if student_lang == 'zh' %}博士研究生{% else %}Ph.D. Student{% endif %}{% else %}{% if student_lang == 'zh' %}硕士研究生{% else %}Master's Student{% endif %}{% endif %}</p>
         </div>
         {% if student.publications %}
