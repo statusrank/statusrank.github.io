@@ -9,7 +9,7 @@
     - Boyu Han
     - Feiran Li
     - Qingming Huang
-  topics: [efficient-inference, generative-models]
+  topics: [efficient-inference, speculative-decoding]
   source: "https://arxiv.org/abs/2612.08149"
 
 - title: "When to End, Which to Invoke Next: Transition-Aware Tokenized Procedural Memory for LLMs"
@@ -36,7 +36,7 @@
     - Linchao Zhang
     - Qianqian Xu
     - Qingming Huang
-  topics: [llm-evaluation, decision-making]
+  topics: [llm-evaluation, selective-prediction]
   code: "https://github.com/LQF39466/UtilityBench"
   dataset: "https://huggingface.co/datasets/leiqf/UtilityBench"
   source: "https://arxiv.org/html/2610.25924v1"

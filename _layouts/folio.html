@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include seo.html %}
+{% include head/custom.html %}
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}">
+<script src="{{ '/assets/js/homepage-interactions.js' | relative_url }}"></script>
+</head>
+<body id="reader">
+{% include folio-icons.html %}
+<header><div class="masthead">
+<a class="signature" aria-label="Shilong Bao, home" href="#about-me">Shilong Bao</a>
+<nav aria-label="Main">
+<a aria-label="About Me" title="About Me" href="#about-me" aria-current="location"><svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-user"></use></svg>About</a>
+<a aria-label="Publications" title="Publications" href="#-publications"><svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-file-text"></use></svg>Publications</a>
+<a aria-label="Students" title="Students" href="#-students"><svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-school"></use></svg>Students</a>
+<a aria-label="Academic Service" title="Academic Service" href="#-services"><svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-users"></use></svg>Service</a>
+<a aria-label="Honors &amp; Awards" title="Honors &amp; Awards" href="#-honors-and-awards"><svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-award"></use></svg>Awards</a>
+<a aria-label="Education &amp; Employment" title="Education &amp; Employment" href="#-educations--work-experience"><svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-building-bank"></use></svg>Experience</a>
+<a aria-label="Invited Talks" title="Invited Talks" href="#-invited-talks"><svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-microphone"></use></svg>Talks</a>
+<a aria-label="Grants &amp; Projects" title="Grants &amp; Projects" href="#-fundings-and-project"><svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-folder"></use></svg>Projects</a>
+<button type="button" id="theme" aria-label="Switch to light theme" title="Switch to light theme"><svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-sun"></use></svg><span>Theme</span></button>
+</nav></div></header>
+<main>
+
+{% include profile.html %}
+<section class="page__content">
+{{ content }}
+</section>
+<footer><a href="#about-me">Back to top<svg class="ui-icon" aria-hidden="true" focusable="false" width="20" height="20"><use href="#ui-arrow-up"></use></svg></a></footer></main>
+
+<script src="{{ '/assets/js/folio.js' | relative_url }}"></script>
+</body>
+</html>

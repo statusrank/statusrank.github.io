@@ -39,7 +39,7 @@ for (const language of languages) {
   assert.deepEqual(controls, [
     "auc-ranking", "learning-theory", "visual-understanding", "representation",
     "multimodal-learning", "llm-reasoning", "llm-evaluation", "efficient-inference",
-    "ai-safety", "trustworthy-genai", "recommendation"
+    "ai-safety", "trustworthy-genai", "recommendation", "ai4sci"
   ], page + ": unexpected research filters or display order");
   const catalog = html.slice(html.indexOf('<div class="publication-catalog"')).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   const usedTopics = new Set([...html.matchAll(/data-topics="([^"]+)"/g)]
@@ -63,7 +63,7 @@ for (const language of languages) {
   const icml = "Size-invariance Matters: Rethinking Metrics and Losses for Imbalanced Multi-object Salient Object Detection";
   assert.equal(papers[tpami].topics.join("|"), "visual-understanding|imbalanced-learning");
   assert.equal(papers[icml].topics.join("|"), "visual-understanding|imbalanced-learning");
-  assert.equal(papers[focusTitle].topics.join("|"), "representation|auc-ranking|multimodal-learning");
+  assert.equal(papers[focusTitle].topics.join("|"), "representation|auc-ranking|generative-models");
   const nonAucTitles = [
     "Compare to Correct: Pairwise-Guided Logit Adjustment for LLM Test-Time Scaling",
     "Guiding Diffusion-based Reconstruction with Contrastive Signals for Balanced Visual Representation",

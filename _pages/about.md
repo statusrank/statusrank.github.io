@@ -2,36 +2,13 @@
 permalink: /
 title: ""
 excerpt: ""
-author_profile: true
+layout: folio
 lang: en
-redirect_from: 
+redirect_from:
   - /about/
   - /about.html
   - /zh/
 ---
-
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
-
-# About Me
-
-<span class='anchor' id='about-me'></span>
-
-<div class="about-copy" markdown="1">
-
-Hi! I'm Shilong Bao (包世龙, E-mail: baoshilong@ict.ac.cn). I am currently an Assistant Research Fellow at the **Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)**. I received my Ph.D. degree from the **Institute of Information Engineering, Chinese Academy of Sciences (IIE, CAS)**, supervised by Prof. [Qingming Huang (黄庆明)](https://qmhuang-ucas.github.io/) (IEEE Fellow). I am also fortunate to collaborate with [Qianqian Xu (许倩倩)](https://qianqianxu010.github.io/) (Professor at ICT, CAS), [Xiaochun Cao (操晓春)](https://scst.sysu.edu.cn/teacher/CaoXiaochun) (Dean of the School of Cyber Science and Technology, Sun Yat-sen University), and [Zhiyong Yang (杨智勇)](https://joshuaas.github.io/) (Tenure-track Assistant Professor at UCAS). I serve on the AI Security Governance Committee of the China Cyber Security Society (CCSS) and the Young Professional Committee of the Beijing Society of Image and Graphics (BSIG).
-
-My research primarily focuses on machine learning and AI safety, with particular interests in:
-- **Trustworthy Machine Learning** <span class="research-interest-detail">(Robust Learning, Imbalanced Learning, and Ranking &amp; AUC Optimization)</span>
-- **Safe and Reliable Generative AI** <span class="research-interest-detail">(Safety, Fairness, Robustness, and Copyright Protection)</span>
-
-</div>
-
------
 
 {% comment %}
 <p style="text-align: justify; text-justify: inter-word;">
@@ -39,66 +16,53 @@ My research primarily focuses on machine learning and AI safety, with particular
 </p>
 {% endcomment %}
 
-<div class="opportunity-stack">
-  <div class="opportunity-card opportunity-card--merged">
-    <div class="opportunity-item">
-      <strong>欢迎加入科研实习（可远程）</strong>
-      <p>招募本科生和研究生，开展可信机器学习与安全可靠生成式人工智能研究，欢迎通过 <a href="mailto:baoshilong@ict.ac.cn">邮件</a> 联系。</p>
-    </div>
-    <div class="opportunity-item">
-      <strong>欢迎学术界与工业界交流合作</strong>
-      <p>欢迎学术界与工业界围绕相关方向交流合作，可通过 <a href="mailto:baoshilong@ict.ac.cn">邮件</a> 联系。</p>
-    </div>
-  </div>
-</div>
-
-# 🔥 News
-<div class="news-scroll" markdown="1">
-
-- *2026.12*: &nbsp;🎉🎉 Four of our papers have been accepted at **<font color='red'>ICLR 2027</font>**. Congratulations to Duoyou Chen, Cong Hua, Bin Cui, and Yujie Zhong!
-- *2026.11*: &nbsp;🎉 One paper on balanced visual representation learning has been accepted by **T-PAMI**. Congratulations to Boyu Han!
-- *2026.10.17*: &nbsp;🎉 I currently serve on the **<font color='red'>AI Security Governance Committee</font>** of the China Cyber Security Society (CCSS) and the **<font color='red'>Young Professional Committee</font>** of the Beijing Society of Image and Graphics (BSIG).
-- *2026.10.12*: &nbsp;🎉 I was invited to serve as an **<font color='red'>Associate Editor</font>** for [Pattern Recognition](https://shop.elsevier.com/journals/pattern-recognition/0031-3203).
-- *2026.10.01*: &nbsp;🎉 I was invited to serve as an **<font color='red'>Action Editor</font>** for the journal Transactions on Machine Learning Research (TMLR).
-- *2026.09.26*: &nbsp;🎉🎉 One paper has been accepted by NeurIPS. Congratulations to Jia Chen!
-- *2026.09.26*: &nbsp;🎉🎉 Our team received the **<font color='red'>Meritorious Winner Award</font>** in the Embedding Aggregation Optimization Track (Vision-only Track) of the [CVPR Workshop Challenge on Foundation Models for General CT Image Diagnosis](https://www.codabench.org/competitions/12650/) for "Disease-Adaptive Multi-Representation Fusion for General CT Diagnosis."
-- *2026.09.17*: &nbsp;🎉🎉 I was invited to serve as an **<font color='red'>Area Chair</font>** for ICLR 2027.
-- *2026.09.08*: &nbsp;🎉🎉 Our team (MR-CAS) won the **<font color='red'>1st Place Award</font>** on the FishEye Traffic Violation (FETV) leaderboard of Track 3 at the [10th AI City Challenge](https://www.aicitychallenge.org/2026-track3/), held with ECCV.
+<h1 id="-news">News</h1>
+<div class="reader-news">
+  <ul>
+    <li><em>2026.12</em> Four of our papers were accepted at <strong><font color="red">ICLR 2027</font></strong>. Congratulations to Duoyou Chen, Cong Hua, Bin Cui, and Yujie Zhong!</li>
+    <li><em>2026.11</em> Our paper on balanced visual representation learning was accepted by <strong>T-PAMI</strong>. Congratulations to Boyu Han!</li>
+    <li><em>2026.10.17</em> I serve on the <strong>AI Security Governance Committee</strong> of CCSS and the <strong>Young Professional Committee</strong> of BSIG.</li>
+    <li><em>2026.10.12</em> I was invited to serve as an <strong><font color="red">Associate Editor</font></strong> for <a href="https://shop.elsevier.com/journals/pattern-recognition/0031-3203">Pattern Recognition</a>.</li>
+    <li><em>2026.10.01</em> I was invited to serve as an <strong><font color="red">Action Editor</font></strong> for the journal Transactions on Machine Learning Research (TMLR).</li>
+    <li><em>2026.09.26</em> One paper has been accepted by NeurIPS. Congratulations to Jia Chen!</li>
+    <li><em>2026.09.26</em> Our team received the <strong><font color="red">Meritorious Winner Award</font></strong> in the Embedding Aggregation Optimization Track (Vision-only Track) of the <a href="https://www.codabench.org/competitions/12650/">CVPR Workshop Challenge on Foundation Models for General CT Image Diagnosis</a> for “Disease-Adaptive Multi-Representation Fusion for General CT Diagnosis.”</li>
+    <li><em>2026.09.17</em> I was invited to serve as an <strong><font color="red">Area Chair</font></strong> for ICLR 2027.</li>
+    <li><em>2026.09.08</em> Our team (MR-CAS) won the <strong><font color="red">1st Place Award</font></strong> on the FishEye Traffic Violation (FETV) leaderboard of Track 3 at the <a href="https://www.aicitychallenge.org/2026-track3/">10th AI City Challenge</a>, held with ECCV.</li>
 {% comment %}
 - *2026.08.25*: &nbsp;🎉🎉 I am honored to have been selected for the [Young Talent Support and Incentive Program of the China Graphics Society (CGS)](https://www.cgn.net.cn/cms/news/100000/0000000390/07c84df2fe9a41a886ebdbba464b5e0e.shtml) as one of four recipients nationwide.
 {% endcomment -%}
-- *2026.08.05*: &nbsp;🎉🎉 I was invited to **<font color='red'>chair</font>** the [Forum on Efficient Training and Inference of Large Models](http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x8.html) and give an invited talk, ["A Brief Discussion on Representation Reconcilement Learning in Multimodal Models"](http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x11.html), at the CSIG Young Scientists Conference.
-- *2026.08.05*: &nbsp;🎉🎉 I was invited to serve as an **<font color='red'>Area Chair</font>** for [GroundLM](https://groundlm.github.io/grouplm_emnlp2026/), an EMNLP Workshop.
-- *2026.07.16*: &nbsp;🎉🎉 I joined the Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS) as an Assistant Research Fellow.
-- *2026.06.03*: &nbsp;🎉🎉 Our team won the **<font color='red'> 1st Place Award </font>** in the CVPR Vision-based Assistants in the Real World Workshop, AI Coach Challenge (Cooking Track).
-- *2026.06.03*: &nbsp;🎉🎉 Our team won the **<font color='red'> 1st Place Award </font>** in CVPR EgoVis HoloAssist Challenges for Fine-grained Video Understanding (Mistake Detection Track), successfully defending our 2025 title in the same track.
-- *2026.05.14*: &nbsp;🎉🎉 I have been recognized as an ICML **<font color='red'>Gold Reviewer</font>**.
-- *2026.04.28*: &nbsp;🎉🎉 One paper has been accepted by ICML with **<font color='red'>Oral presentation (0.69%)</font>**. Congratulations to Shixi!
-- *2026.02.21*: &nbsp;🎉🎉 Two papers have been accepted by CVPR. Congratulations to Boyu and Feiran!
-- *2025.11.15*: One paper has been accepted by T-PAMI!
+    <li><em>2026.08.05</em> I was invited to <strong><font color="red">chair</font></strong> the <a href="http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x8.html">Forum on Efficient Training and Inference of Large Models</a> and give an invited talk, <a href="http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x11.html">“A Brief Discussion on Representation Reconcilement Learning in Multimodal Models”</a>, at the CSIG Young Scientists Conference.</li>
+    <li><em>2026.08.05</em> I was invited to serve as an <strong><font color="red">Area Chair</font></strong> for <a href="https://groundlm.github.io/grouplm_emnlp2026/">GroundLM</a>, an EMNLP Workshop.</li>
+    <li><em>2026.07.16</em> I joined the Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS) as an Assistant Research Fellow.</li>
+    <li><em>2026.06.03</em> Our team won the <strong><font color="red"> 1st Place Award </font></strong> in the CVPR Vision-based Assistants in the Real World Workshop, AI Coach Challenge (Cooking Track).</li>
+    <li><em>2026.06.03</em> Our team won the <strong><font color="red"> 1st Place Award </font></strong> in CVPR EgoVis HoloAssist Challenges for Fine-grained Video Understanding (Mistake Detection Track), successfully defending our 2025 title in the same track.</li>
+    <li><em>2026.05.14</em> I have been recognized as an ICML <strong><font color="red">Gold Reviewer</font></strong>.</li>
+    <li><em>2026.04.28</em> One paper has been accepted by ICML with <strong><font color="red">Oral presentation (0.69%)</font></strong>. Congratulations to Shixi!</li>
+    <li><em>2026.02.21</em> Two papers have been accepted by CVPR. Congratulations to Boyu and Feiran!</li>
+    <li><em>2025.11.15</em> One paper has been accepted by T-PAMI!</li>
 {% comment %}
 - *2025.10.12*: &nbsp;🎉🎉 My PhD Thesis "Toward Efficient and Generalizable Collaborative Metric Learning Algorithms" (in Chinese) has been selected as the ACM China Excellent Doctoral Dissertation Award Nomination (totally 5 papers in China) (ACM China 优博奖提名)
 {% endcomment -%}
-- *2025.09.20*: &nbsp;🎉🎉 One paper has been accepted by NeurIPS!
-- *2025.09.15*: &nbsp;🎉🎉 One paper has been accepted by T-PAMI!
-- *2025.09.13*: &nbsp;🎉🎉 I was invited to **<font color='red'>co-chair</font>** the forum "Efficient Training and Inference of Large Models" at the [CSIG Young Scientists Conference](https://mp.weixin.qq.com/s/NYc2zJeq2iWjHNANvg8qiA).
-- *2025.08.01*: &nbsp;🎉🎉 Our team won the **<font color='red'> 1st Place Award </font>** in the ICCV Competition for High-Quality Face Dataset Generation (DataCV Challenge), with one paper accepted by the ICCV workshop!
+    <li><em>2025.09.20</em> One paper has been accepted by NeurIPS!</li>
+    <li><em>2025.09.15</em> One paper has been accepted by T-PAMI!</li>
+    <li><em>2025.09.13</em> I was invited to <strong><font color="red">co-chair</font></strong> the forum “Efficient Training and Inference of Large Models” at the <a href="https://mp.weixin.qq.com/s/NYc2zJeq2iWjHNANvg8qiA">CSIG Young Scientists Conference</a>.</li>
+    <li><em>2025.08.01</em> Our team won the <strong><font color="red"> 1st Place Award </font></strong> in the ICCV Competition for High-Quality Face Dataset Generation (DataCV Challenge), with one paper accepted by the ICCV workshop!</li>
 {% comment %}
 - *2025.06.30*: &nbsp;🎉🎉 My PhD Thesis "Toward Efficient and Generalizable Collaborative Metric Learning Algorithms" (in Chinese) has been selected as the Distinguished Dissertation Award of Chinese Academy of Sciences (totally 100 papers) (中国科学院百篇优博论文)
 {% endcomment -%}
-- *2025.06.18*: &nbsp;🎉🎉 Our team (MR-CAS) won the **<font color='red'> 1st Place Award </font>** in the CVPR Workshop on Compositional 3D Vision (C3DV 3DCoMPaT-200, Coarse-Grained GCR Track)
-- *2025.06.12*: &nbsp;🎉🎉 Our team (MR-CAS) won the **<font color='red'> 1st Place Award </font>** in the CVPR Competition for Fine-grained Video Understanding (EgoVis HoloAssist Challenges: Mistake Detection Track).
-- *2025.05.20*: &nbsp;🎉🎉 I have been nominated as an ICLR **<font color='red'>Notable Reviewer</font>**.
-- *2025.05.02*: &nbsp;🎉🎉 Three papers have been accepted by ICML.
-- *2025.02.20*: &nbsp;🎉🎉 One paper has been accepted by T-PAMI.
-
+    <li><em>2025.06.18</em> Our team (MR-CAS) won the <strong><font color="red"> 1st Place Award </font></strong> in the CVPR Workshop on Compositional 3D Vision (C3DV 3DCoMPaT-200, Coarse-Grained GCR Track)</li>
+    <li><em>2025.06.12</em> Our team (MR-CAS) won the <strong><font color="red"> 1st Place Award </font></strong> in the CVPR Competition for Fine-grained Video Understanding (EgoVis HoloAssist Challenges: Mistake Detection Track).</li>
+    <li><em>2025.05.20</em> I have been nominated as an ICLR <strong><font color="red">Notable Reviewer</font></strong>.</li>
+    <li><em>2025.05.02</em> Three papers have been accepted by ICML.</li>
+    <li><em>2025.02.20</em> One paper has been accepted by T-PAMI.</li>
+  </ul>
 </div>
 
 <!-- - *2024.06.08*: &nbsp;🎉🎉 One paper has been accepted by T-PAMI 2024. Congrats to all! -->
 <!-- - *2024.05.02*: &nbsp;🎉🎉 Three papers have been accepted by ICML 2024 (One is Spotlight). Congrats to all! -->
 
 
-# ✨ Highlight Papers
+<h1 id="-highlight-papers">Highlight Papers</h1>
 
 <div class="highlight-paper-list" markdown="1">
 
@@ -180,12 +144,12 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 
 
 {% if site.surveys_enabled %}
-# 📚 Survey Papers {#surveys}
+# Survey Papers {#surveys}
 
 {% include surveys.html lang="en" %}
 {% endif %}
 
-# 📝 Publications 
+<h1 id="-publications">Publications</h1>
 
 <div class="publication-catalog" markdown="1">
 
@@ -259,7 +223,7 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 
 </div>
 
-# 📖 Services
+<h1 id="-services">Services</h1>
 
 ### Conferences
  - *ICLR 2027*: Area Chair
@@ -293,7 +257,7 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 - *2025.11* &nbsp; **Program Chair** of Beijing Youth Science and Technology Salon: Multimodal Intelligent Perception and Cross-modal Computing [(北京青年科技沙龙)](https://mp.weixin.qq.com/s/pbxasNprMey2aul4Tx_TOg)
 - *2025.08* &nbsp;  **Co-chair** of Efficient Training and Inference of Large Models at the [CSIG Young Scientists Conference](https://mp.weixin.qq.com/s/NYc2zJeq2iWjHNANvg8qiA)
 
-# 🎖 Honors and Awards
+<h1 id="-honors-and-awards">Honors and Awards</h1>
 
 {% comment %}
 - *2026* [Young Talent Support and Incentive Program of the China Graphics Society (CGS)](https://www.cgn.net.cn/cms/news/100000/0000000390/07c84df2fe9a41a886ebdbba464b5e0e.shtml) (<font color='red'>4 recipients nationwide</font>)
@@ -331,7 +295,7 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 
 <span class='anchor' id='educations-work-experience'></span>
 
-# 🎓 Educations & Work Experience
+<h1 id="-educations--work-experience">Educations &amp; Work Experience</h1>
 
 <div class="experience-timeline">
 
@@ -379,73 +343,65 @@ Qingdao University (QDU), Qingdao.
 
 </div>
 
-# 💬 Invited Talks
+
+<h1 id="-invited-talks">Invited Talks</h1>
 
 {% comment %}User-provided official conference visual; see the forum page linked below.{% endcomment %}
-<div class='paper-box'><div class='paper-box-image'><div><img src='/images/CSIG2026学术新星.png' alt="Official visual for the Academic Rising Stars Forum at the CSIG Young Scientists Conference 2026" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
+<div class="paper-box"><div class="paper-box-image"><div><img loading="lazy" src="/images/CSIG2026学术新星.png" alt="Invited talk poster: CSIG Young Scientists Conference 2026 · Academic Rising Stars Forum, 2026.08.05" width="100%" /></div></div>
+<div class="paper-box-text">
+    <h2 class="talk-title"><a href="http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x11.html">A Brief Discussion on Representation Reconcilement Learning in Multimodal Models</a></h2>
+    <div class="talk-links"><a href="http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x11.html">[Website]</a></div>
 
-*2026.08.05*: &nbsp; [A Brief Discussion on Representation Reconcilement Learning in Multimodal Models](http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x11.html). [\[Website\]](http://youth.csig.org.cn/CSIG2026/views/meeting/8-5-x11.html)
-
-**Abstract**: Large-scale pretraining gives visual, language, and audio encoders strong general-purpose representation capabilities, supporting multimodal fusion, visual representation enhancement, and conditional generation. Yet differences among pretraining objectives, representation granularity, and downstream requirements create adaptation challenges when these representations are transferred, combined, or reused. Centered on multimodal representation reconcilement learning, this talk examines how conflicts among representation signals can be identified and mitigated through optimization. It discusses modality competition in multimodal fusion, objective conflicts in pretrained visual representations, and the effect of text-encoder bias on generative fairness, showing why effective reuse requires downstream-oriented representation reconcilement and adaptation.
-</div></div>
+    <p><strong>Abstract</strong>: Large-scale pretraining gives visual, language, and audio encoders strong general-purpose representation capabilities, supporting multimodal fusion, visual representation enhancement, and conditional generation. Yet differences among pretraining objectives, representation granularity, and downstream requirements create adaptation challenges when these representations are transferred, combined, or reused. Centered on multimodal representation reconcilement learning, this talk examines how conflicts among representation signals can be identified and mitigated through optimization. It discusses modality competition in multimodal fusion, objective conflicts in pretrained visual representations, and the effect of text-encoder bias on generative fairness, showing why effective reuse requires downstream-oriented representation reconcilement and adaptation.</p>
+  </div></div>
 
 {% comment %}Image source: existing project-owned talk asset; conference page: https://mlnlp.org/mlnlp2025/{% endcomment %}
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">MLNLP 2025 · Large Model Safety</div><img src='/images/Talk_at_MLNLP_2025.png' alt="MLNLP 2025 invited talk visual" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
+<div class="paper-box"><div class="paper-box-image"><div><img loading="lazy" src="/images/Talk_at_MLNLP_2025.png" alt="Invited talk poster: MLNLP 2025 · Large Model Safety, 2025.11" width="100%" /></div></div>
+<div class="paper-box-text">
+    <h2 class="talk-title"><a href="https://github.com/statusrank/statusrank.github.io/blob/main/docs/MLNLP2025.pdf">Towards Harmless Multimodal Generation: Challenges and Preliminary Pathways</a></h2>
+    <div class="talk-links"><a href="https://mlnlp.org/mlnlp2025/">[Website]</a> <a href="https://www.bilibili.com/video/BV1QCScB1EtP/?spm_id_from=333.1387.favlist.content.click&amp;vd_source=7592ab667b6943a549ce3810b5d1166e">[Video]</a></div>
 
-*2025.11*:  &nbsp;  [Towards Harmless Multimodal Generation: Challenges and Preliminary Pathways
-](https://github.com/statusrank/statusrank.github.io/blob/main/docs/MLNLP2025.pdf). [\[Website\]](https://mlnlp.org/mlnlp2025/) \| [\[Video\]](https://www.bilibili.com/video/BV1QCScB1EtP/?spm_id_from=333.1387.favlist.content.click&vd_source=7592ab667b6943a549ce3810b5d1166e)
-
-**Abstract**: Generative AI is reshaping digital content creation, but its capacity to produce harmful content remains a major obstacle to real-world deployment. This talk presents our preliminary exploration of harmless generation along three directions. Targeted model unlearning is used to reduce harmful outputs, lightweight fairness interventions are introduced to mitigate generation bias, and analyses of backdoor vulnerabilities provide evidence for more robust defenses. Experimental results show that these approaches achieve encouraging effects while largely preserving model utility, offering concrete directions for further research on safer multimodal generation.
-</div>
+    <p><strong>Abstract</strong>: Generative AI is reshaping digital content creation, but its capacity to produce harmful content remains a major obstacle to real-world deployment. This talk presents our preliminary exploration of harmless generation along three directions. Targeted model unlearning is used to reduce harmful outputs, lightweight fairness interventions are introduced to mitigate generation bias, and analyses of backdoor vulnerabilities provide evidence for more robust defenses. Experimental results show that these approaches achieve encouraging effects while largely preserving model utility, offering concrete directions for further research on safer multimodal generation.</p>
+  </div>
 </div>
 
 {% comment %}Image source: existing project-owned talk asset; conference page: https://ccf.org.cn/ChinaMM2025/news_d_3177{% endcomment %}
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ChinaMM 2025 Special Forum 22 · Trustworthy Multimedia Learning</div><img src='/images/ChinaMM2025.png' alt="ChinaMM 2025 invited talk visual" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
+<div class="paper-box"><div class="paper-box-image"><div><img loading="lazy" src="/images/ChinaMM2025.png" alt="Invited talk poster: ChinaMM 2025 Special Forum 22 · Trustworthy Multimedia Learning, 2025.08" width="100%" /></div></div>
+<div class="paper-box-text">
+    <h2 class="talk-title"><a href="https://github.com/statusrank/statusrank.github.io/blob/main/docs/ChinaMM25.pdf">Efficient, Generalizable, and Robust Collaborative Ranking Learning</a></h2>
+    <div class="talk-links"><a href="https://ccf.org.cn/ChinaMM2025/news_d_3177">[Website]</a></div>
 
-*2025.08*:  &nbsp;  [Efficient, Generalizable, and Robust Collaborative Ranking Learning](https://github.com/statusrank/statusrank.github.io/blob/main/docs/ChinaMM25.pdf). [\[Website\]](https://ccf.org.cn/ChinaMM2025/news_d_3177)
-
-**Abstract**: Collaborative ranking is a fundamental technique supporting representation learning, content retrieval, and multimedia recommendation. When applied to large-scale, low-value-density, and highly diverse web data, it often faces limited representational capacity, low computational efficiency, and inadequate robustness, which constrain model generalization. Existing studies mainly focus on model architecture design and accelerated loss optimization, while systematic theoretical analysis of generalization remains limited. This talk introduces a theoretical framework for analyzing the generalization of collaborative ranking and uses the resulting theory to guide the design and optimization of ranking algorithms toward efficient, robust, and generalizable collaborative ranking.
+    <p><strong>Abstract</strong>: Collaborative ranking is a fundamental technique supporting representation learning, content retrieval, and multimedia recommendation. When applied to large-scale, low-value-density, and highly diverse web data, it often faces limited representational capacity, low computational efficiency, and inadequate robustness, which constrain model generalization. Existing studies mainly focus on model architecture design and accelerated loss optimization, while systematic theoretical analysis of generalization remains limited. This talk introduces a theoretical framework for analyzing the generalization of collaborative ranking and uses the resulting theory to guide the design and optimization of ranking algorithms toward efficient, robust, and generalizable collaborative ranking.</p>
+  </div>
 </div>
-</div>
 
-*2023.02*: &nbsp; AI TIME Youth PhD Talk, NeurIPS 2022 session. [\[Video\]](https://www.bilibili.com/video/BV1624y1G7un/?spm_id_from=333.999.0.0&vd_source=356f7336a633368638ff41a90a11197b).
+<p class="talk-brief"><time datetime="2023-02">2023.02</time> <span>AI TIME Youth PhD Talk, NeurIPS 2022 session. <a href="https://www.bilibili.com/video/BV1624y1G7un/?spm_id_from=333.999.0.0&amp;vd_source=356f7336a633368638ff41a90a11197b">Video</a></span></p>
 
-*2022.11*: &nbsp; Oral presentation at NeurIPS 2022. [\[Video\]](https://nips.cc/virtual/2022/poster/55412).
+<p class="talk-brief"><time datetime="2022-11">2022.11</time> <span>Oral presentation at NeurIPS 2022. <a href="https://nips.cc/virtual/2022/poster/55412">Video</a></span></p>
 
+<h1 id="-fundings-and-project">Fundings and Project</h1>
 
-# 💻 Fundings and Project
-
-- *2025.08*: &nbsp; Young Scientists Fund of the National Natural Science Foundation of China (NSFC青年基金C类, No.62502496, <font color='red'> PI </font>)
-- *2025.07*: &nbsp; General Program of the Chinese Postdoctoral Science Foundation (中国博士后科学基金面上资助, No.2025M771492, <font color='red'> PI </font>) (Completed)
-- *2025.06*: &nbsp; CAS Special Research Assistant Talent Support Program (中国科学院特别研究助理资助项目, <font color='red'> PI </font>)
-- *2025.07*: &nbsp; Beijing Youth Science and Technology Salon (北京青年科技沙龙项目, <font color='red'> PI </font>) (Completed)
-- *2025.01*: &nbsp; National Natural Science Foundation of China (NSFC), Special Project (NSFC专项项目, No. 62441232, <font color='red'> Core Member </font>)
-- *2024.07*: &nbsp; Postdoctoral Fellowship Program of the Chinese Postdoctoral Science Foundation (中国博士后科学基金会国家资助博士后研究人员计划（B档）, No.GZB20240729, <font color='red'> PI </font>) (Completed)
- 
-
-<!-- <div class='school-box'>
-<div><img src='images/Xcurve.png' alt="sym" width="80"></div>
-<div class='school-box-text' markdown="1"> -->
+- *2025.08* Young Scientists Fund of the National Natural Science Foundation of China (NSFC青年基金C类, No. 62502496, <font color='red'> PI </font>)
+- *2025.07* General Program of the Chinese Postdoctoral Science Foundation (中国博士后科学基金面上资助, No. 2025M771492, <font color='red'> PI </font>) (Completed)
+- *2025.06* CAS Special Research Assistant Talent Support Program (中国科学院特别研究助理资助项目, <font color='red'> PI </font>)
+- *2025.07* Beijing Youth Science and Technology Salon (北京青年科技沙龙项目, <font color='red'> PI </font>) (Completed)
+- *2025.01* National Natural Science Foundation of China (NSFC), Special Project (NSFC专项项目, No. 62441232, <font color='red'> Core Member </font>)
+- *2024.07* Postdoctoral Fellowship Program of the Chinese Postdoctoral Science Foundation (中国博士后科学基金会国家资助博士后研究人员计划（B档）, No. GZB20240729, <font color='red'> PI </font>) (Completed)
 
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">XCurve</div><img src='images/xcurve_4.png' alt="sym" width="120%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-*2020.02 - now*: &nbsp; **<font color='red'> As a core member, </font>** I participated in the development of [XCurve: Machine Learning with Decision-Invariant Metrics](https://github.com/statusrank/XCurve). 
+<p class="project-period"><time datetime="2020-02">2020.02</time> - now</p>
+
+**As a core member,** I participated in the development of [XCurve: Machine Learning with Decision-Invariant Metrics](https://github.com/statusrank/XCurve).
 
 - Machine learning and deep learning technologies have recently been successfully employed in many complicated high-stake decision-making applications. The goal of Xcurve learning is to learn high-quality models that can adapt to different decision conditions, which provides a systematic solution to optimize the area under different kinds of performance curves. Welcome to try now and give us feedback!
 </div>
 </div>
 
-<!-- - *2020.02 - 至今*: &nbsp; As core member, I participated in the developments of X as [XCurve: Machine Learning with X-Curve Metrics](https://github.com/statusrank/XCurve). 
-
-XCurve focuses on **the design criteria of the objective function for ML tasks**, which can be formulated as a series of X-metric (say AUROC, AUPRC, AUTKC) optimization problems considering the **average performance of all decision thresholds** during the training phase. Welcome to try now and give us feedback! -->
-
 <span class='anchor' id='students'></span>
 
-# 🎓 Students
+<h1 id="-students">Students</h1>
 
 ## Current Students
 

@@ -7,7 +7,7 @@
   var PUBLICATION_METADATA = {
     "Many Steps, One Pass: Latent Trajectory Simulation for Efficient LiDAR Scene Completion": {
       kind: "conference",
-      topics: ["visual-understanding", "efficient-inference"]
+      topics: ["efficient-inference", "visual-understanding", "knowledge-distillation"]
     },
     "Compare to Correct: Pairwise-Guided Logit Adjustment for LLM Test-Time Scaling": {
       kind: "conference",
@@ -15,11 +15,11 @@
     },
     "ScaleTrojan: Uncovering Backdoor Vulnerability in Visual Autoregressive Text-to-Image Generation": {
       kind: "conference",
-      topics: ["ai-safety", "trustworthy-genai"]
+      topics: ["ai-safety", "text-to-image"]
     },
     "Learn Only What Helps: Task-Prioritized Distillation from Heterogeneous Teachers for 2D Molecular Property Prediction": {
       kind: "conference",
-      topics: ["representation", "knowledge-distillation", "ai4sci"]
+      topics: ["ai4sci", "knowledge-distillation"]
     },
     "Pairwise AUC Optimization Needs Corrective Power: A Unified View": {
       kind: "conference",
@@ -27,15 +27,15 @@
     },
     "When AUC Meets Generative Reconstruction: A Unified Principle for Balanced Visual Representation Learning": {
       kind: "journal",
-      topics: ["representation", "auc-ranking", "multimodal-learning"]
+      topics: ["representation", "auc-ranking", "generative-models"]
     },
     "Guiding Diffusion-based Reconstruction with Contrastive Signals for Balanced Visual Representation": {
       kind: "conference",
-      topics: ["representation", "multimodal-learning"]
+      topics: ["representation", "contrastive-learning", "multimodal-learning"]
     },
     "BlackMirror: Black-Box Backdoor Detection for Text-to-Image Models via Instruction-Response Deviation": {
       kind: "conference",
-      topics: ["ai-safety", "trustworthy-genai"]
+      topics: ["ai-safety", "text-to-image"]
     },
     "Closing the Approximation Gap of Partial AUC Optimization: A Tale of Two Formulations": {
       kind: "journal",
@@ -43,15 +43,15 @@
     },
     "LightFair: Towards an Efficient Alternative for Fair T2I Diffusion via Debiasing Pre-trained Text Encoders": {
       kind: "conference",
-      topics: ["trustworthy-genai", "multimodal-learning"]
+      topics: ["trustworthy-genai", "fairness"]
     },
     "One Image is Worth a Thousand Words: A Usability Preservable Text-Image Collaborative Erasing Framework": {
       kind: "conference",
-      topics: ["trustworthy-genai", "ai-safety", "multimodal-learning"]
+      topics: ["trustworthy-genai", "multimodal-learning"]
     },
     "MixBridge: Heterogeneous Image-to-Image Backdoor Attack through Mixture of Schrödinger Bridges": {
       kind: "conference",
-      topics: ["ai-safety", "generative-models"]
+      topics: ["ai-safety", "diffusion-models"]
     },
     "OpenworldAUC: Towards Unified Evaluation and Optimization for Open-world Prompt Tuning": {
       kind: "conference",
@@ -75,11 +75,11 @@
     },
     "Revisiting AUC-oriented Adversarial Training with Loss-Agnostic Perturbations": {
       kind: "journal",
-      topics: ["auc-ranking", "ai-safety"]
+      topics: ["auc-ranking", "adversarial-robustness"]
     },
     "AUC-Oriented Domain Adaptation: From Theory to Algorithm": {
       kind: "journal",
-      topics: ["auc-ranking", "domain-adaptation"]
+      topics: ["auc-ranking", "domain-adaptation", "learning-theory"]
     },
     "Asymptotically Unbiased Instance-wise Regularized Partial AUC Optimization: Theory and Algorithm": {
       kind: "conference",
@@ -91,7 +91,7 @@
     },
     "AdAUC: End-to-end Adversarial AUC Optimization Against Long-tail Problems": {
       kind: "conference",
-      topics: ["auc-ranking", "ai-safety", "imbalanced-learning"]
+      topics: ["auc-ranking", "adversarial-robustness", "imbalanced-learning"]
     },
     "Learning with Multiclass AUC: Theory and Algorithms": {
       kind: "journal",
@@ -107,7 +107,7 @@
     },
     "AUCPro: AUC-Oriented Provable Robustness Learning": {
       kind: "journal",
-      topics: ["auc-ranking", "ai-safety"]
+      topics: ["auc-ranking", "adversarial-robustness"]
     },
     "Improved Diversity-Promoting Collaborative Metric Learning for Recommendation": {
       kind: "journal",
@@ -123,7 +123,7 @@
     },
     "GoodDiffusion: Proactive Copyright Protection for Diffusion Bridge Models via Learnable Sample-specific Signatures": {
       kind: "conference",
-      topics: ["trustworthy-genai", "generative-models"]
+      topics: ["trustworthy-genai", "copyright-protection", "diffusion-models"]
     },
     "When All We Need is a Piece of the Pie: A Generic Framework for Optimizing Two-way Partial AUC": {
       kind: "conference",

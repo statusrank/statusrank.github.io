@@ -22,4 +22,12 @@ domain-adaptation:    { en: Domain Adaptation, zh: 域适应, filter: false }
 metric-learning:      { en: Metric Learning, zh: 度量学习, filter: false }
 llm-memory:           { en: LLM Memory, zh: 大模型记忆, filter: false }
 knowledge-distillation: { en: Knowledge Distillation, zh: 知识蒸馏, filter: false }
-ai4sci: { en: AI4SCI, zh: AI4SCI, filter: false }
+ai4sci: { en: AI4SCI, zh: AI4SCI }
+adversarial-robustness: { en: Adversarial Robustness, zh: 对抗鲁棒性, filter: false }
+contrastive-learning: { en: Contrastive Learning, zh: 对比学习, filter: false }
+copyright-protection: { en: Copyright Protection, zh: 版权保护, filter: false }
+diffusion-models: { en: Diffusion Models, zh: 扩散模型, filter: false }
+fairness: { en: Algorithmic Fairness, zh: 算法公平性, filter: false }
+selective-prediction: { en: Selective Prediction, zh: 选择性预测, filter: false }
+speculative-decoding: { en: Speculative Decoding, zh: 推测解码, filter: false }
+text-to-image: { en: Text-to-Image Generation, zh: 文生图, filter: false }
