@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   while(li.childNodes.length>1)copy.append(li.childNodes[1]);
   const celebration=document.createElement("span");
   celebration.setAttribute("aria-hidden","true");
-  celebration.textContent=copy.textContent.includes("Congratulations")?"🎉💐":"🎉";
+  celebration.textContent="🎉";
   copy.prepend(celebration);
   li.append(" ",copy);
  });
