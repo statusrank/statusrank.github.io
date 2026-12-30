@@ -181,8 +181,8 @@ html[data-theme=dark] #reader .reader-news{--ice:#84d7ff;--violet:#c3a6ff;--rose
  --spark:var(--ice);position:absolute;left:.5px;top:13px;transform:translate(-50%,-50%);
  width:32px;height:32px;justify-content:center;border-radius:50%;overflow:visible;
 }
-#reader .reader-news li:nth-child(2) .news-star{--spark:var(--violet)}
-#reader .reader-news li:nth-child(3) .news-star{--spark:var(--rose)}
+#reader .reader-news li:nth-child(3n+2) .news-star{--spark:var(--violet)}
+#reader .reader-news li:nth-child(3n) .news-star{--spark:var(--rose)}
 #reader .news-star::before{
  content:"✦";color:var(--spark);font:20px/20px "Segoe UI Symbol",sans-serif;
  background:var(--paper);border-radius:50%;width:20px;text-align:center;

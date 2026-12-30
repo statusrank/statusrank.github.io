@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const copy=document.createElement("span");
   while(li.childNodes.length>1)copy.append(li.childNodes[1]);
   li.append(" ",copy);
-  if(index<3)attachFirework(li,copy,date.textContent,index);
+  if(index<6)attachFirework(li,copy,date.textContent,index);
  });
  function attachFirework(row,copy,date,index){
   const star=document.createElement("button");
