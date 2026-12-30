@@ -224,6 +224,12 @@ like a generic marketing landing page.
 
 ## Design Direction
 
+- News: retain history in source, but display only the six latest public
+  entries in reverse chronological order. No expand button, arrow or archive
+  link. Verify visible rows on desktop and mobile, not the total DOM count.
+  Every visible News row gets staggered fireworks. Verify playback on each
+  row at both widths. Preserve static stars for reduced motion.
+
 - Survey Papers uses the `surveys_enabled` section switch and per-entry
   `published: true` in `_data/surveys.yml`. Only display explicitly approved
   entries. Preserve unpublished data and figures for recovery.
