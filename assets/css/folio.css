@@ -174,6 +174,25 @@ html:has(dialog[open]){overflow:hidden}
 #reader .reader-news li:is(:nth-child(6),:last-child)>span{padding-bottom:0}
 #reader .reader-news li:is(:nth-child(6),:last-child)>span::before{content:none}
 #reader .reader-news li strong,#reader .reader-news li font{color:var(--key);font-weight:600}
+#reader .reader-news{--ice:#385dd6;--violet:#7845d5;--rose:#c33576}
+html[data-theme=dark] #reader .reader-news{--ice:#84d7ff;--violet:#c3a6ff;--rose:#ff94be}
+#reader .reader-news li>span:has(.news-star)::after{content:none}
+#reader .reader-news .news-star{
+ --spark:var(--ice);position:absolute;left:.5px;top:13px;transform:translate(-50%,-50%);
+ width:32px;height:32px;justify-content:center;border-radius:50%;overflow:visible;
+}
+#reader .reader-news li:nth-child(2) .news-star{--spark:var(--violet)}
+#reader .reader-news li:nth-child(3) .news-star{--spark:var(--rose)}
+#reader .news-star::before{
+ content:"✦";color:var(--spark);font:20px/20px "Segoe UI Symbol",sans-serif;
+ background:var(--paper);border-radius:50%;width:20px;text-align:center;
+}
+#reader .news-star canvas{position:absolute;width:48px;height:48px;max-width:none;pointer-events:none}
+#reader .reader-news .news-star:disabled{cursor:default;opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ #reader .news-star::before{transition:transform .25s ease-out}
+ #reader .news-star:is(:hover,:focus-visible)::before{transform:rotate(20deg) scale(1.12)}
+}
 #reader .resource-link .ui-icon{width:16px;height:16px}
 #reader .resource-link:not([data-icon])::before{content:none}
 /* The shared resource-link component sets typography and spacing with !important. */
@@ -537,6 +556,8 @@ html[data-theme=dark] #reader .school-box img[src$=".png"]{background:#f2f5fb;pa
  #reader .reader-news li>span{padding:0 0 19px;position:static}
  #reader .reader-news li>span::before{left:4px;top:10px;bottom:-10px}
  #reader .reader-news li>span::after{left:0;top:6px}
+ #reader .reader-news .news-star{left:4.5px;top:10px}
+ #reader .news-star canvas{width:36px;height:36px}
  #reader .page__content>h1{font-size:28px;gap:6px}
  #reader .publication-catalog__intro{gap:9px}
  #reader .publication-filter-group{gap:6px}

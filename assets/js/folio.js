@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   link.removeAttribute("data-icon");
   link.prepend(icon(resources[kind]));
  });
- all(".reader-news li").forEach(li=>{
+ all(".reader-news li").forEach((li,index)=>{
   const stamp=li.querySelector("em");
   const date=document.createElement("time");
   date.dateTime=stamp.textContent.replaceAll(".","-");
@@ -57,12 +57,77 @@ document.addEventListener("DOMContentLoaded",()=>{
   stamp.replaceWith(date);
   const copy=document.createElement("span");
   while(li.childNodes.length>1)copy.append(li.childNodes[1]);
-  const celebration=document.createElement("span");
-  celebration.setAttribute("aria-hidden","true");
-  celebration.textContent="🎉";
-  copy.prepend(celebration);
   li.append(" ",copy);
+  if(index<3)attachFirework(li,copy,date.textContent,index);
  });
+ function attachFirework(row,copy,date,index){
+  const star=document.createElement("button");
+  star.type="button";
+  star.className="news-star";
+  star.setAttribute("aria-label","Replay fireworks for "+date);
+  const canvas=document.createElement("canvas");
+  canvas.width=canvas.height=144;
+  canvas.setAttribute("aria-hidden","true");
+  const ctx=canvas.getContext("2d");
+  if(!ctx)return;
+  ctx.setTransform(3,0,0,3,72,72);
+  ctx.lineCap="round";
+  star.append(canvas);
+  copy.prepend(star);
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  let visible=false,timer,frame;
+  function burst(){
+   if(reduce.matches || document.hidden)return;
+   cancelAnimationFrame(frame);
+   const style=getComputedStyle(star);
+   const colors=["--ice","--violet","--rose"].map(c=>style.getPropertyValue(c));
+   const start=performance.now();
+   const rays=Array.from({length:23},(_,i)=>{
+    const angle=(i+Math.random()*.5)*Math.PI*2/23;
+    return {x:Math.cos(angle),y:Math.sin(angle),reach:15+Math.random()*7,delay:Math.random()*.15};
+   });
+   function paint(now){
+    ctx.clearRect(-24,-24,48,48);
+    const phase=(now-start)/1300;
+    if(phase>=1)return;
+    rays.forEach(({x,y,reach,delay},i)=>{
+     const t=(phase-delay)/.85;
+     if(t<=0 || t>=1)return;
+     const r=6+(reach-6)*(1-(1-t)**3);
+     const tail=r-(i%3===0?5:3)*(1-t);
+     const drop=2*t*t;
+     ctx.globalAlpha=Math.min(1,10*t,2*(1-t));
+     ctx.strokeStyle=colors[(i+index)%3];
+     ctx.lineWidth=i%4===0?1.7:1.2;
+     ctx.beginPath();
+     ctx.moveTo(x*tail,y*tail+drop);
+     ctx.lineTo(x*r,y*r+drop);
+     ctx.stroke();
+    });
+    frame=requestAnimationFrame(paint);
+   }
+   frame=requestAnimationFrame(paint);
+  }
+  function schedule(){
+   clearTimeout(timer);
+   cancelAnimationFrame(frame);
+   ctx.clearRect(-24,-24,48,48);
+   star.disabled=reduce.matches;
+   if(!visible || document.hidden || reduce.matches)return;
+   timer=setTimeout(function replay(){
+    burst();
+    timer=setTimeout(replay,13500);
+   },260+index*540);
+  }
+  row.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")burst()});
+  star.addEventListener("click",burst);
+  reduce.addEventListener("change",schedule);
+  document.addEventListener("visibilitychange",schedule);
+  new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   schedule();
+  }).observe(star);
+ }
  // The timeline is split into separate spans by homepage-interactions.
  // Keep text boundaries when copying a row as plain text, too.
  all(".experience-period,.experience-role").forEach(label=>label.after(" "));
