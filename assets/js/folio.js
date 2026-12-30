@@ -156,7 +156,12 @@ document.addEventListener("DOMContentLoaded",()=>{
 
  const links=all("nav a");
  const navigation=$("nav");
- const sections=all("#about-me,.page__content > h1");
+ // Group headings without their own buttons under the matching navigation link.
+ const sectionLinks=new Map(links.map(a=>[a.hash.slice(1),a]));
+ sectionLinks.set("-news",sectionLinks.get("about-me"));
+ sectionLinks.set("-highlight-papers",sectionLinks.get("-publications"));
+ sectionLinks.set("surveys",sectionLinks.get("-publications"));
+ const sections=all("#about-me,.page__content > h1").filter(s=>sectionLinks.get(s.id));
  for(const link of links){
   const section=document.getElementById(link.hash.slice(1));
   if(section.classList.contains("page-section-heading"))section.textContent=link.title;
@@ -165,8 +170,9 @@ document.addEventListener("DOMContentLoaded",()=>{
  function markSection(){
   const atEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-1;
   const current=atEnd?sections[sections.length-1]:sections.filter(s=>s.getBoundingClientRect().top<=readingLine).pop()||sections[0];
+  const active=sectionLinks.get(current.id);
   links.forEach(a=>{
-   if(a.hash==="#"+current.id)a.setAttribute("aria-current","location");
+   if(a===active)a.setAttribute("aria-current","location");
    else a.removeAttribute("aria-current");
   });
  }
