@@ -226,8 +226,8 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
 <h1 id="-services">Services</h1>
 
 ### Conferences
- - *ICLR 2027*: Area Chair
- - *GroundLM 2026 (EMNLP 2026 Workshop)*: Area Chair
+ - *ICLR 2027*: **Area Chair**
+ - *GroundLM 2026 (EMNLP 2026 Workshop)*: **Area Chair**
  - *ICML*: PC Member (2022-2026)
  - *ICLR*: Reviewer (2024-2026)
  - *NeurIPS*: PC Member (2023-2026)
@@ -238,8 +238,8 @@ Feiran Li, Qianqian Xu, **Shilong Bao**, Zhiyong Yang, Runmin Cong, Xiaochun Cao
  - *AISTATS*: PC Member (2025-2026)
 
 ### Journals
-- Pattern Recognition: Associate Editor (invited, 2026)
-- Transactions on Machine Learning Research (TMLR): Action Editor (2026-)
+- Pattern Recognition: **Associate Editor** (invited, 2026)
+- Transactions on Machine Learning Research (TMLR): **Action Editor** (2026-)
 - IEEE Transactions on Pattern Analysis and Machine Intelligence (<abbr>T-PAMI</abbr>): Reviewer
 - IEEE Transactions on Multimedia (<abbr>T-MM</abbr>): Reviewer
 - IEEE Transactions on Circuits and Systems for Video Technology (<abbr>T-CSVT</abbr>): Reviewer

@@ -142,6 +142,26 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(copy.firstChild?.nodeType===Node.TEXT_NODE)copy.firstChild.nodeValue=copy.firstChild.nodeValue.trimStart();
   row.replaceChildren(date," ",copy);
  }
+ // Pair the two venue lists, keeping their existing anchors and reading order.
+ const conference=$("#conferences"), journal=$("#journals");
+ if(conference?.nextElementSibling?.matches("ul") && journal?.nextElementSibling?.matches("ul") &&
+    conference.nextElementSibling===journal.previousElementSibling){
+  const columns=document.createElement("div");
+  columns.className="service-columns";
+  conference.before(columns);
+  for(const title of [conference,journal]){
+   const group=document.createElement("div");
+   const list=title.nextElementSibling;
+   group.append(title,list);
+   columns.append(group);
+  }
+ }
+ for(const item of all(".page-section-body--honors li")){
+  const previous=item.previousElementSibling;
+  if(previous && previous.querySelector("time")?.textContent!==item.querySelector("time")?.textContent){
+   item.classList.add("year-start");
+  }
+ }
  all(".highlight-paper-list .paper-box").forEach(card=>{
   const body=card.querySelector(".paper-box-text");
   const stamp=card.querySelector(".badge");
@@ -170,8 +190,25 @@ document.addEventListener("DOMContentLoaded",()=>{
   body.prepend(line);
  });
  const catalog=$(".publication-catalog");
+ // The heading spans its own grid row, bounding its sticky label to that year.
+ for(const heading of catalog.querySelectorAll(":scope > h2")){
+  const label=document.createElement("span");
+  label.append(...heading.childNodes);
+  heading.append(label);
+ }
  const controls=$(".publication-catalog__intro");
  const rows=Array.from(catalog.querySelectorAll(":scope > ul > li"));
+ // Keep citation text uninterrupted. Reuse the existing links, including
+ // those indexed from Highlights, so filtering never changes their targets.
+ for(const entry of [...all(".highlight-paper-list .paper-box-text"),...rows]){
+  const topics=entry.querySelector(".publication-meta");
+  const links=entry.querySelectorAll("a.resource-link");
+  if(!topics || !links.length)continue;
+  const footer=document.createElement("div");
+  footer.className="paper-tools";
+  topics.before(footer);
+  footer.append(...links,topics);
+ }
  const buttons=new Map(all("[data-filter-group=topic]").map(t=>[t.dataset.filterValue,t]));
  buttons.get("all").closest(".publication-filter-group").hidden=true;
  const topic=document.createElement("select");
