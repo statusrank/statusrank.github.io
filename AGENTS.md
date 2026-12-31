@@ -1,5 +1,9 @@
 # AGENTS.md
 
+## Persistent Memory
+
+Use the approved navigation, typography, publication catalog and academic service layout from 543d789 unless explicitly changed. Preserve newer content. Ordinary updates, synchronization, or redesign do not authorize restoring held honors.
+
 ## Repository Purpose
 
 This is Shilong Bao's academic personal homepage, built with Jekyll/GitHub Pages
@@ -27,6 +31,9 @@ like a generic marketing landing page.
   user changes; do not revert or overwrite changes you did not make.
 - Keep edits scoped. Prefer content changes in `_pages/about.md`, metadata in
   `_config.yml`, and design changes in `_sass/_custom.scss`.
+- For the live folio layout, use `assets/css/folio.css` and `assets/js/folio.js`.
+  Check navigation highlighting, year grouping and responsive service columns
+  against the approved layout when changing these files.
 - Avoid editing vendor/theme files under `_sass/vendor/` unless there is no
   practical alternative.
 - Preserve GitHub Pages compatibility. Do not add unsupported Jekyll plugins or
@@ -108,8 +115,9 @@ like a generic marketing landing page.
   field term. If two relevant terms cannot be substantiated, ask for the abstract
   or clarification before publishing. Do not pad the list.
 - These are editorial homepage tags, not replacements for official author
-  keywords. Reuse `_data/publication_topics.yml`. Keep Learning Theory alongside
-  the original 10 filters. Supporting tags use `filter: false`. Each catalog entry needs
+  keywords. Reuse `_data/publication_topics.yml`. Keep all 12 main topics, including
+  Learning Theory and AI4SCI, in a single All Topics dropdown alongside the four
+  publication type buttons. Supporting tags use `filter: false`. Each catalog entry needs
   at least one main filter. Verify the visible tag count and filter results.
 
 ## Honors And Awards Ordering
